@@ -1,0 +1,2543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theo Dõi Tiến Trình Làm Bài</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+
+      /* Progress tiers */
+      --tier-zero: #64748b;
+      --tier-zero-bg: #e2e8f0;
+      --tier-low: #d97706;
+      --tier-low-bg: rgba(245, 158, 11, 0.14);
+      --tier-mid: #2563eb;
+      --tier-mid-bg: rgba(37, 99, 235, 0.14);
+      --tier-done: #059669;
+      --tier-done-bg: rgba(5, 150, 105, 0.14);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #172033;
+      --surface-hover: #1e293b;
+      --border: #243044;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+
+      --tier-zero: #94a3b8;
+      --tier-zero-bg: #243044;
+      --tier-low: #f59e0b;
+      --tier-low-bg: rgba(245, 158, 11, 0.18);
+      --tier-mid: #3b82f6;
+      --tier-mid-bg: rgba(59, 130, 246, 0.18);
+      --tier-done: #10b981;
+      --tier-done-bg: rgba(16, 185, 129, 0.18);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .pill-offline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--tier-done-bg);
+      color: var(--tier-done);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      filter: brightness(0.92);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+      border-color: transparent;
+    }
+
+    .btn-icon {
+      padding: 7px;
+      width: 34px;
+      height: 34px;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+    }
+
+    /* Dashboard */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ring-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 156px;
+      height: 156px;
+    }
+
+    .ring-svg {
+      width: 156px;
+      height: 156px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--tier-zero-bg);
+      stroke-width: 12;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 12;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.45s ease, stroke 0.25s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .ring-label {
+      font-size: 0.76rem;
+      color: var(--text-subtle);
+      margin-top: 3px;
+    }
+
+    .ring-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .dashboard-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-meta {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+    }
+
+    .subjects-card {
+      padding: 16px 18px;
+      flex: 1;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .section-hint {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+    }
+
+    .subject-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .subject-item {
+      text-align: left;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .subject-item:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .subject-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .subject-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+    }
+
+    .subject-name {
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .subject-pct {
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .subject-meta {
+      margin-top: 5px;
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--tier-zero-bg);
+      overflow: hidden;
+    }
+
+    .progress-track-lg {
+      height: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease, background-color 0.2s ease;
+    }
+
+    .tier-zero { color: var(--tier-zero); }
+    .tier-low { color: var(--tier-low); }
+    .tier-mid { color: var(--tier-mid); }
+    .tier-done { color: var(--tier-done); }
+
+    .fill-zero { background-color: var(--tier-zero); }
+    .fill-low { background-color: var(--tier-low); }
+    .fill-mid { background-color: var(--tier-mid); }
+    .fill-done { background-color: var(--tier-done); }
+
+    /* Toolbar */
+    .toolbar {
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+      background: var(--surface);
+    }
+
+    .search-box .input {
+      padding-left: 34px;
+    }
+
+    .toolbar-select {
+      width: auto;
+      min-width: 170px;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .pill-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Task list */
+    .task-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(345px, 1fr));
+      gap: 14px;
+    }
+
+    .task-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .task-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .task-card.is-done {
+      border-color: rgba(5, 150, 105, 0.32);
+    }
+
+    .task-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge-subject {
+      background: var(--primary-soft);
+      border-color: transparent;
+      color: var(--primary);
+    }
+
+    .badge-prio-high {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger);
+    }
+
+    .badge-prio-medium {
+      background: var(--tier-low-bg);
+      border-color: transparent;
+      color: var(--tier-low);
+    }
+
+    .badge-prio-low {
+      background: var(--surface-2);
+      color: var(--text-subtle);
+    }
+
+    .badge-overdue {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger);
+    }
+
+    .badge-soon {
+      background: var(--tier-low-bg);
+      border-color: transparent;
+      color: var(--tier-low);
+    }
+
+    .badge-done {
+      background: var(--tier-done-bg);
+      border-color: transparent;
+      color: var(--tier-done);
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .task-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .task-note {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .progress-mode-label {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+    }
+
+    .progress-percent-lg {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Mode controls inside card */
+    .mode-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .subtask-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .subtask-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .subtask-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      flex: 1;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .subtask-label input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--tier-done);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .subtask-text {
+      word-break: break-word;
+    }
+
+    .subtask-item.done .subtask-text {
+      text-decoration: line-through;
+      color: var(--text-subtle);
+    }
+
+    .subtask-remove {
+      border: none;
+      background: transparent;
+      color: var(--text-subtle);
+      font-size: 1rem;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+
+    .subtask-remove:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .inline-add-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .inline-add-row .input {
+      padding: 6px 9px;
+      font-size: 0.84rem;
+      background: var(--surface);
+    }
+
+    /* Counter controls */
+    .counter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .counter-input-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .counter-num {
+      width: 72px;
+      text-align: center;
+      font-weight: 700;
+      padding: 5px 6px;
+      background: var(--surface);
+    }
+
+    .counter-unit {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .counter-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Slider controls */
+    .slider-range {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .preset-btn {
+      flex: 1 1 42px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .task-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+    }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 44px 20px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: 20px 22px;
+    }
+
+    .modal-sm {
+      max-width: 440px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .seg-btn {
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .seg-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .mode-panel {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .mode-panel.active {
+      display: block;
+    }
+
+    .form-error {
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      min-height: 18px;
+      margin-top: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      max-width: 340px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: toastIn 0.2s ease forwards;
+    }
+
+    @keyframes toastIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .footer-bar {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 960px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app-shell {
+        padding: 12px 12px 48px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .task-list {
+        grid-template-columns: 1fr;
+      }
+      .segmented {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>Theo Dõi Tiến Trình Làm Bài</h1>
+            <span class="pill-offline">Offline • Riêng tư</span>
+          </div>
+          <p class="brand-sub">Lưu trực tiếp trên trình duyệt, đo phần trăm từng bài và toàn bộ môn học.</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="btnAddTask">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Thêm bài làm
+        </button>
+        <button type="button" class="btn" id="btnExport" title="Tải xuống bản sao lưu JSON">
+          Xuất JSON
+        </button>
+        <button type="button" class="btn" id="btnImport" title="Khôi phục từ file JSON">
+          Nhập JSON
+        </button>
+        <button type="button" class="btn" id="btnCopyReport" title="Sao chép báo cáo tiến độ">
+          Sao chép báo cáo
+        </button>
+        <button type="button" class="btn btn-icon" id="btnTheme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
+        <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+      </div>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="dashboard-grid" aria-label="Tổng quan tiến độ">
+      <div class="card ring-card">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+            <circle class="ring-bg" cx="70" cy="70" r="56"></circle>
+            <circle class="ring-fg" id="ringCircle" cx="70" cy="70" r="56" stroke-dasharray="351.86" stroke-dashoffset="351.86"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-value" id="overallPercentText">0%</div>
+            <div class="ring-label">Tiến độ chung</div>
+          </div>
+        </div>
+        <div class="ring-sub" id="overallSubText">0 / 0 bài hoàn thành 100%</div>
+      </div>
+
+      <div class="dashboard-right">
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <span class="stat-label">Tiến độ trung bình</span>
+            <span class="stat-value" id="statAvg">0%</span>
+            <span class="stat-meta" id="statTotalTasks">0 bài tập</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Hoàn thành 100%</span>
+            <span class="stat-value tier-done" id="statDone">0</span>
+            <span class="stat-meta" id="statDonePct">0% số bài</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Đang thực hiện</span>
+            <span class="stat-value tier-mid" id="statInProgress">0</span>
+            <span class="stat-meta" id="statNotStarted">0 bài chưa làm</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Sắp hạn / Quá hạn</span>
+            <span class="stat-value tier-low" id="statUrgent">0</span>
+            <span class="stat-meta">Trong 3 ngày tới</span>
+          </div>
+        </div>
+
+        <div class="card subjects-card">
+          <div class="section-head">
+            <h2 class="section-title">Tiến độ theo môn học</h2>
+            <span class="section-hint">Nhấn vào môn để lọc nhanh</span>
+          </div>
+          <div class="subject-bars" id="subjectBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolbar -->
+    <section class="card toolbar" aria-label="Tìm kiếm và lọc bài làm">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" class="input" placeholder="Tìm theo tên bài, môn học, ghi chú, đầu việc..." />
+        </div>
+        <select id="subjectFilter" class="select toolbar-select" aria-label="Lọc theo môn học">
+          <option value="all">Tất cả môn học</option>
+        </select>
+        <select id="sortSelect" class="select toolbar-select" aria-label="Sắp xếp bài làm">
+          <option value="updated">Sắp xếp: Mới cập nhật</option>
+          <option value="due">Sắp xếp: Hạn nộp gần nhất</option>
+          <option value="pct_asc">Sắp xếp: Phần trăm tăng dần</option>
+          <option value="pct_desc">Sắp xếp: Phần trăm giảm dần</option>
+          <option value="priority">Sắp xếp: Độ ưu tiên</option>
+        </select>
+      </div>
+      <div class="toolbar-row">
+        <div class="status-pills" id="statusPills">
+          <button type="button" class="pill-btn active" data-status="all">Tất cả</button>
+          <button type="button" class="pill-btn" data-status="not_started">Chưa làm (0%)</button>
+          <button type="button" class="pill-btn" data-status="in_progress">Đang làm</button>
+          <button type="button" class="pill-btn" data-status="done">Hoàn thành (100%)</button>
+          <button type="button" class="pill-btn" data-status="overdue">Quá hạn</button>
+        </div>
+        <span class="section-hint" id="visibleCountText">0 bài</span>
+      </div>
+    </section>
+
+    <!-- Task List -->
+    <main class="task-list" id="taskList"></main>
+
+    <!-- Footer -->
+    <footer class="footer-bar">
+      <span>Dữ liệu được lưu cục bộ trong <code>localStorage</code> trên thiết bị này.</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnClearAll">Xóa toàn bộ dữ liệu</button>
+    </footer>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="taskModalTitle">Thêm bài làm mới</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="btnCloseTaskModal" aria-label="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="taskForm" novalidate>
+        <input type="hidden" id="fieldId" />
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="fieldTitle">Tên bài làm *</label>
+            <input type="text" id="fieldTitle" class="input" placeholder="Ví dụ: Đề cương ôn tập Giải tích chương 3" maxlength="140" required />
+          </div>
+
+          <div class="field">
+            <label for="fieldSubject">Môn học / Nhóm</label>
+            <input type="text" id="fieldSubject" class="input" list="subjectSuggestions" placeholder="Ví dụ: Giải tích" maxlength="60" />
+            <datalist id="subjectSuggestions"></datalist>
+          </div>
+
+          <div class="field">
+            <label for="fieldPriority">Độ ưu tiên</label>
+            <select id="fieldPriority" class="select">
+              <option value="high">Cao</option>
+              <option value="medium" selected>Trung bình</option>
+              <option value="low">Thấp</option>
+            </select>
+          </div>
+
+          <div class="field field-full">
+            <label for="fieldDueDate">Hạn nộp (không bắt buộc)</label>
+            <input type="date" id="fieldDueDate" class="input" />
+          </div>
+
+          <div class="field field-full">
+            <label>Cách đo phần trăm</label>
+            <div class="segmented" id="modeSegmented">
+              <button type="button" class="seg-btn active" data-mode="checklist">Danh sách đầu việc</button>
+              <button type="button" class="seg-btn" data-mode="counter">Đếm câu / trang</button>
+              <button type="button" class="seg-btn" data-mode="slider">Thanh kéo %</button>
+            </div>
+          </div>
+
+          <!-- Mode: Checklist -->
+          <div class="mode-panel active" id="panelChecklist">
+            <div class="field">
+              <label for="fieldChecklistLines">Mỗi dòng là một đầu việc (tự động tính % khi tích xong)</label>
+              <textarea id="fieldChecklistLines" class="textarea" rows="4" placeholder="Đọc lại lý thuyết&#10;Làm bài tập 1–10&#10;Kiểm tra đáp án"></textarea>
+            </div>
+          </div>
+
+          <!-- Mode: Counter -->
+          <div class="mode-panel" id="panelCounter">
+            <div class="form-grid">
+              <div class="field">
+                <label for="fieldCurrentCount">Đã làm</label>
+                <input type="number" id="fieldCurrentCount" class="input" min="0" value="0" />
+              </div>
+              <div class="field">
+                <label for="fieldTargetCount">Tổng mục tiêu *</label>
+                <input type="number" id="fieldTargetCount" class="input" min="1" value="10" />
+              </div>
+              <div class="field field-full">
+                <label for="fieldUnit">Đơn vị (câu, bài, trang, video...)</label>
+                <input type="text" id="fieldUnit" class="input" value="câu" maxlength="24" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode: Slider -->
+          <div class="mode-panel" id="panelSlider">
+            <div class="field">
+              <label for="fieldManualPercent">Phần trăm hiện tại: <strong id="fieldManualPercentLabel">0%</strong></label>
+              <input type="range" id="fieldManualPercent" class="slider-range" min="0" max="100" value="0" />
+            </div>
+          </div>
+
+          <div class="field field-full">
+            <label for="fieldNote">Ghi chú thêm</label>
+            <textarea id="fieldNote" class="textarea" rows="2" placeholder="Link tài liệu nội bộ, lưu ý của giảng viên..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-error" id="formError" role="alert"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btnCancelTaskModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu bài làm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm / Choice Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2 class="modal-title" id="confirmTitle">Xác nhận</h2>
+      </div>
+      <p id="confirmMessage" style="margin: 0; color: var(--text-muted); font-size: 0.92rem;"></p>
+      <div class="modal-actions" id="confirmActions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "study_progress_tracker_v1";
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 56; // 351.858...
+
+      const state = {
+        schemaVersion: 1,
+        theme: "light",
+        tasks: [],
+        filters: {
+          search: "",
+          subject: "all",
+          status: "all",
+          sort: "updated"
+        },
+        editingMode: "checklist",
+        editingSubtasksSnapshot: []
+      };
+
+      // ---------- Helpers ----------
+      function makeId(prefix) {
+        if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+          return prefix + "_" + crypto.randomUUID().slice(0, 8);
+        }
+        return prefix + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function clamp(num, min, max) {
+        const n = Number(num);
+        if (!Number.isFinite(n)) return min;
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function parseLocalDate(yyyyMmDd) {
+        if (!yyyyMmDd || typeof yyyyMmDd !== "string") return null;
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(yyyyMmDd.trim());
+        if (!m) return null;
+        const year = Number(m[1]);
+        const month = Number(m[2]);
+        const day = Number(m[3]);
+        const d = new Date(year, month - 1, day);
+        if (d.getFullYear() !== year || d.getMonth() !== month - 1 || d.getDate() !== day) {
+          return null;
+        }
+        return d;
+      }
+
+      function getTodayLocal() {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+
+      function getDaysDiffFromToday(yyyyMmDd) {
+        const due = parseLocalDate(yyyyMmDd);
+        if (!due) return null;
+        const today = getTodayLocal();
+        return Math.round((due.getTime() - today.getTime()) / 86400000);
+      }
+
+      function formatPercent(num) {
+        const rounded = Math.round(num * 10) / 10;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+      }
+
+      function getTaskPercent(task) {
+        if (!task || typeof task !== "object") return 0;
+        if (task.mode === "checklist") {
+          const list = Array.isArray(task.subtasks) ? task.subtasks : [];
+          if (list.length === 0) return 0;
+          const done = list.filter((s) => Boolean(s && s.done)).length;
+          return Math.round((done / list.length) * 100);
+        }
+        if (task.mode === "counter") {
+          const target = Math.max(1, Math.round(Number(task.targetCount) || 1));
+          const current = clamp(Math.round(Number(task.currentCount) || 0), 0, target);
+          return Math.round((current / target) * 100);
+        }
+        return Math.round(clamp(task.manualPercent, 0, 100));
+      }
+
+      function getTier(pct) {
+        if (pct >= 100) return "done";
+        if (pct >= 50) return "mid";
+        if (pct > 0) return "low";
+        return "zero";
+      }
+
+      function formatDateTimeVi(iso) {
+        if (!iso) return "";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "";
+        return d.toLocaleString("vi-VN", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      function getTodayFileStamp() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function addDaysIsoDate(days) {
+        const d = getTodayLocal();
+        d.setDate(d.getDate() + days);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function sanitizeTask(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const title = String(raw.title || "").trim();
+        if (!title) return null;
+
+        const mode = ["checklist", "counter", "slider"].includes(raw.mode) ? raw.mode : "checklist";
+        const priority = ["high", "medium", "low"].includes(raw.priority) ? raw.priority : "medium";
+        const dueDate = parseLocalDate(raw.dueDate) ? raw.dueDate.trim() : "";
+
+        const subtasks = Array.isArray(raw.subtasks)
+          ? raw.subtasks
+              .filter((s) => s && String(s.text || "").trim())
+              .map((s) => ({
+                id: String(s.id || makeId("sub")),
+                text: String(s.text).trim().slice(0, 160),
+                done: Boolean(s.done)
+              }))
+          : [];
+
+        const targetCount = Math.max(1, Math.round(Number(raw.targetCount) || 10));
+        const currentCount = clamp(Math.round(Number(raw.currentCount) || 0), 0, targetCount);
+        const unit = String(raw.unit || "câu").trim().slice(0, 24) || "câu";
+        const manualPercent = Math.round(clamp(raw.manualPercent, 0, 100));
+
+        const nowIso = new Date().toISOString();
+        return {
+          id: String(raw.id || makeId("task")),
+          title: title.slice(0, 140),
+          subject: String(raw.subject || "").trim().slice(0, 60),
+          priority,
+          dueDate,
+          note: String(raw.note || "").trim().slice(0, 600),
+          mode,
+          subtasks,
+          currentCount,
+          targetCount,
+          unit,
+          manualPercent,
+          createdAt: typeof raw.createdAt === "string" && raw.createdAt ? raw.createdAt : nowIso,
+          updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt ? raw.updatedAt : nowIso
+        };
+      }
+
+      function createSeedTasks() {
+        const now = new Date().toISOString();
+        return [
+          {
+            id: makeId("task"),
+            title: "Bài tập lớn: Xây dựng giao diện báo cáo",
+            subject: "Lập trình Web",
+            priority: "high",
+            dueDate: addDaysIsoDate(2),
+            note: "Kiểm tra hiển thị trên cả màn hình máy tính và điện thoại.",
+            mode: "checklist",
+            subtasks: [
+              { id: makeId("sub"), text: "Phân tích cấu trúc dữ liệu", done: true },
+              { id: makeId("sub"), text: "Thiết kế lưới thống kê tổng quan", done: true },
+              { id: makeId("sub"), text: "Viết chức năng xuất / nhập JSON", done: false },
+              { id: makeId("sub"), text: "Kiểm thử toàn bộ trường hợp biên", done: false }
+            ],
+            currentCount: 0,
+            targetCount: 10,
+            unit: "câu",
+            manualPercent: 0,
+            createdAt: now,
+            updatedAt: now
+          },
+          {
+            id: makeId("task"),
+            title: "Bộ 40 câu trắc nghiệm ôn thi giữa kỳ",
+            subject: "Giải tích",
+            priority: "medium",
+            dueDate: addDaysIsoDate(5),
+            note: "Tập trung phần tích phân suy rộng và chuỗi số.",
+            mode: "counter",
+            subtasks: [],
+            currentCount: 28,
+            targetCount: 40,
+            unit: "câu",
+            manualPercent: 0,
+            createdAt: now,
+            updatedAt: now
+          },
+          {
+            id: makeId("task"),
+            title: "Đọc và tóm tắt tài liệu Chương 4",
+            subject: "Tiếng Anh chuyên ngành",
+            priority: "low",
+            dueDate: "",
+            note: "Ghi chú lại các thuật ngữ mới vào sổ tay.",
+            mode: "slider",
+            subtasks: [],
+            currentCount: 0,
+            targetCount: 10,
+            unit: "trang",
+            manualPercent: 100,
+            createdAt: now,
+            updatedAt: now
+          }
+        ];
+      }
+
+      // ---------- Storage ----------
+      function saveState() {
+        try {
+          const payload = {
+            schemaVersion: 1,
+            theme: state.theme,
+            tasks: state.tasks
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          showToast("Không thể lưu vào trình duyệt (bộ nhớ đầy hoặc bị chặn).");
+        }
+      }
+
+      function loadState() {
+        const rawStr = localStorage.getItem(STORAGE_KEY);
+        if (rawStr === null) {
+          state.tasks = createSeedTasks();
+          saveState();
+          return;
+        }
+        try {
+          const parsed = JSON.parse(rawStr);
+          if (parsed && typeof parsed === "object") {
+            state.theme = parsed.theme === "dark" ? "dark" : "light";
+            if (Array.isArray(parsed.tasks)) {
+              state.tasks = parsed.tasks.map(sanitizeTask).filter(Boolean);
+            }
+          }
+        } catch (err) {
+          state.tasks = [];
+        }
+      }
+
+      // ---------- Theme ----------
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        const btn = document.getElementById("btnTheme");
+        if (state.theme === "dark") {
+          btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+          btn.title = "Chuyển sang giao diện sáng";
+        } else {
+          btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+          btn.title = "Chuyển sang giao diện tối";
+        }
+      }
+
+      // ---------- Toast & Confirm ----------
+      function showToast(message) {
+        const container = document.getElementById("toastContainer");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.remove();
+        }, 2800);
+      }
+
+      function openConfirmModal(title, message, buttons) {
+        const modal = document.getElementById("confirmModal");
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmMessage").textContent = message;
+        const actionsEl = document.getElementById("confirmActions");
+        actionsEl.innerHTML = "";
+
+        buttons.forEach((btnDef) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = btnDef.className || "btn";
+          btn.textContent = btnDef.label;
+          btn.addEventListener("click", () => {
+            modal.classList.remove("open");
+            if (typeof btnDef.onClick === "function") btnDef.onClick();
+          });
+          actionsEl.appendChild(btn);
+        });
+
+        modal.classList.add("open");
+      }
+
+      // ---------- Metrics & Render Dashboard ----------
+      function computeMetrics() {
+        const tasks = state.tasks;
+        const total = tasks.length;
+        let sumPct = 0;
+        let doneCount = 0;
+        let inProgressCount = 0;
+        let notStartedCount = 0;
+        let urgentCount = 0;
+        const subjectMap = new Map();
+
+        tasks.forEach((task) => {
+          const pct = getTaskPercent(task);
+          sumPct += pct;
+          if (pct === 100) doneCount += 1;
+          else if (pct > 0) inProgressCount += 1;
+          else notStartedCount += 1;
+
+          if (pct < 100 && task.dueDate) {
+            const diff = getDaysDiffFromToday(task.dueDate);
+            if (diff !== null && diff <= 3) {
+              urgentCount += 1;
+            }
+          }
+
+          const subjKey = task.subject || "Chưa phân loại";
+          if (!subjectMap.has(subjKey)) {
+            subjectMap.set(subjKey, { name: subjKey, sum: 0, count: 0, done: 0 });
+          }
+          const entry = subjectMap.get(subjKey);
+          entry.sum += pct;
+          entry.count += 1;
+          if (pct === 100) entry.done += 1;
+        });
+
+        const overallPercent = total === 0 ? 0 : sumPct / total;
+        const subjects = Array.from(subjectMap.values()).map((s) => ({
+          ...s,
+          avg: s.sum / s.count
+        }));
+
+        return {
+          total,
+          overallPercent,
+          doneCount,
+          doneRatioPct: total === 0 ? 0 : Math.round((doneCount / total) * 100),
+          inProgressCount,
+          notStartedCount,
+          urgentCount,
+          subjects
+        };
+      }
+
+      function renderDashboard() {
+        const m = computeMetrics();
+        const overallDisplay = formatPercent(m.overallPercent) + "%";
+        const tier = getTier(m.overallPercent);
+
+        const ringCircle = document.getElementById("ringCircle");
+        const offset = RING_CIRCUMFERENCE * (1 - clamp(m.overallPercent, 0, 100) / 100);
+        ringCircle.style.strokeDashoffset = String(offset);
+        ringCircle.style.stroke =
+          tier === "done"
+            ? "var(--tier-done)"
+            : tier === "mid"
+              ? "var(--tier-mid)"
+              : tier === "low"
+                ? "var(--tier-low)"
+                : "var(--tier-zero)";
+
+        const overallEl = document.getElementById("overallPercentText");
+        overallEl.textContent = overallDisplay;
+        overallEl.className = "ring-value tier-" + tier;
+
+        document.getElementById("overallSubText").textContent =
+          `${m.doneCount} / ${m.total} bài hoàn thành 100%`;
+
+        document.getElementById("statAvg").textContent = overallDisplay;
+        document.getElementById("statTotalTasks").textContent = `${m.total} bài tập`;
+        document.getElementById("statDone").textContent = String(m.doneCount);
+        document.getElementById("statDonePct").textContent = `${m.doneRatioPct}% số bài`;
+        document.getElementById("statInProgress").textContent = String(m.inProgressCount);
+        document.getElementById("statNotStarted").textContent = `${m.notStartedCount} bài chưa làm`;
+        document.getElementById("statUrgent").textContent = String(m.urgentCount);
+
+        // Subject breakdown
+        const barsEl = document.getElementById("subjectBars");
+        if (m.subjects.length === 0) {
+          barsEl.innerHTML = '<div class="section-hint">Chưa có bài làm nào để thống kê theo môn.</div>';
+        } else {
+          barsEl.innerHTML = m.subjects
+            .map((s) => {
+              const sTier = getTier(s.avg);
+              const isActive = state.filters.subject === s.name;
+              return `
+                <button type="button" class="subject-item ${isActive ? "active" : ""}" data-subject="${escapeHtml(s.name)}">
+                  <div class="subject-top">
+                    <span class="subject-name">${escapeHtml(s.name)}</span>
+                    <span class="subject-pct tier-${sTier}">${formatPercent(s.avg)}%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill fill-${sTier}" style="width: ${clamp(s.avg, 0, 100)}%"></div>
+                  </div>
+                  <div class="subject-meta">${s.done}/${s.count} bài hoàn thành</div>
+                </button>
+              `;
+            })
+            .join("");
+        }
+
+        // Sync subject filter & datalist
+        const subjectFilter = document.getElementById("subjectFilter");
+        const prevVal = state.filters.subject;
+        const subjectNames = m.subjects.map((s) => s.name);
+        subjectFilter.innerHTML = '<option value="all">Tất cả môn học</option>' +
+          subjectNames.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+        if (prevVal !== "all" && subjectNames.includes(prevVal)) {
+          subjectFilter.value = prevVal;
+        } else {
+          state.filters.subject = "all";
+          subjectFilter.value = "all";
+        }
+
+        const datalist = document.getElementById("subjectSuggestions");
+        datalist.innerHTML = subjectNames
+          .filter((n) => n !== "Chưa phân loại")
+          .map((n) => `<option value="${escapeHtml(n)}"></option>`)
+          .join("");
+      }
+
+      // ---------- Filter & Sort ----------
+      function getVisibleTasks() {
+        const q = state.filters.search.trim().toLowerCase();
+        const subj = state.filters.subject;
+        const status = state.filters.status;
+        const sort = state.filters.sort;
+
+        const filtered = state.tasks.filter((task) => {
+          const pct = getTaskPercent(task);
+          const taskSubj = task.subject || "Chưa phân loại";
+          if (subj !== "all" && taskSubj !== subj) return false;
+
+          if (status === "not_started" && pct !== 0) return false;
+          if (status === "in_progress" && !(pct > 0 && pct < 100)) return false;
+          if (status === "done" && pct !== 100) return false;
+          if (status === "overdue") {
+            const diff = getDaysDiffFromToday(task.dueDate);
+            if (pct === 100 || diff === null || diff >= 0) return false;
+          }
+
+          if (q) {
+            const hay = [
+              task.title,
+              task.subject,
+              task.note,
+              ...(task.subtasks || []).map((s) => s.text)
+            ]
+              .join(" ")
+              .toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const prioRank = { high: 0, medium: 1, low: 2 };
+        filtered.sort((a, b) => {
+          if (sort === "pct_asc") return getTaskPercent(a) - getTaskPercent(b);
+          if (sort === "pct_desc") return getTaskPercent(b) - getTaskPercent(a);
+          if (sort === "priority") {
+            const diffP = prioRank[a.priority] - prioRank[b.priority];
+            if (diffP !== 0) return diffP;
+            return getTaskPercent(a) - getTaskPercent(b);
+          }
+          if (sort === "due") {
+            const da = parseLocalDate(a.dueDate);
+            const db = parseLocalDate(b.dueDate);
+            if (!da && !db) return 0;
+            if (!da) return 1;
+            if (!db) return -1;
+            return da.getTime() - db.getTime();
+          }
+          return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+        });
+
+        return filtered;
+      }
+
+      function renderDeadlineBadge(task, pct) {
+        if (!task.dueDate) return "";
+        const diff = getDaysDiffFromToday(task.dueDate);
+        if (diff === null) return "";
+        if (pct === 100) {
+          return `<span class="badge badge-done">Đã xong (hạn ${escapeHtml(task.dueDate)})</span>`;
+        }
+        if (diff < 0) {
+          return `<span class="badge badge-overdue">Quá hạn ${Math.abs(diff)} ngày</span>`;
+        }
+        if (diff === 0) {
+          return `<span class="badge badge-overdue">Hạn hôm nay</span>`;
+        }
+        if (diff <= 3) {
+          return `<span class="badge badge-soon">Còn ${diff} ngày</span>`;
+        }
+        return `<span class="badge">Còn ${diff} ngày</span>`;
+      }
+
+      function renderTaskCard(task) {
+        const pct = getTaskPercent(task);
+        const tier = getTier(pct);
+        const prioMap = {
+          high: { label: "Ưu tiên cao", cls: "badge-prio-high" },
+          medium: { label: "Trung bình", cls: "badge-prio-medium" },
+          low: { label: "Ưu tiên thấp", cls: "badge-prio-low" }
+        };
+        const prio = prioMap[task.priority] || prioMap.medium;
+        const subjectLabel = task.subject || "Chưa phân loại";
+
+        let modeSummary = "";
+        let modeBodyHtml = "";
+
+        if (task.mode === "checklist") {
+          const done = task.subtasks.filter((s) => s.done).length;
+          const total = task.subtasks.length;
+          modeSummary = `Đầu việc: ${done}/${total} xong`;
+          const itemsHtml = total === 0
+            ? '<li class="section-hint">Chưa có đầu việc nào. Thêm bên dưới để đo %.</li>'
+            : task.subtasks
+                .map((sub) => `
+                  <li class="subtask-item ${sub.done ? "done" : ""}">
+                    <label class="subtask-label">
+                      <input type="checkbox" data-action="toggle-subtask" data-sub-id="${escapeHtml(sub.id)}" ${sub.done ? "checked" : ""} />
+                      <span class="subtask-text">${escapeHtml(sub.text)}</span>
+                    </label>
+                    <button type="button" class="subtask-remove" data-action="remove-subtask" data-sub-id="${escapeHtml(sub.id)}" title="Xóa đầu việc">&times;</button>
+                  </li>
+                `)
+                .join("");
+
+          modeBodyHtml = `
+            <div class="mode-box">
+              <ul class="subtask-list">${itemsHtml}</ul>
+              <div class="inline-add-row">
+                <input type="text" class="input" data-role="new-subtask-input" placeholder="+ Thêm đầu việc..." maxlength="160" />
+                <button type="button" class="btn btn-sm" data-action="add-subtask">Thêm</button>
+              </div>
+            </div>
+          `;
+        } else if (task.mode === "counter") {
+          modeSummary = `Tiến độ: ${task.currentCount}/${task.targetCount} ${escapeHtml(task.unit)}`;
+          modeBodyHtml = `
+            <div class="mode-box">
+              <div class="counter-row">
+                <div class="counter-input-group">
+                  <input type="number" class="input counter-num" data-action="counter-input" min="0" max="${task.targetCount}" value="${task.currentCount}" aria-label="Số lượng đã làm" />
+                  <span class="counter-unit">/ ${task.targetCount} ${escapeHtml(task.unit)}</span>
+                </div>
+                <div class="counter-btns">
+                  <button type="button" class="btn btn-sm" data-action="counter-step" data-step="-1">-1</button>
+                  <button type="button" class="btn btn-sm" data-action="counter-step" data-step="1">+1</button>
+                  <button type="button" class="btn btn-sm" data-action="counter-step" data-step="5">+5</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          modeSummary = "Tự đánh giá phần trăm";
+          modeBodyHtml = `
+            <div class="mode-box">
+              <input type="range" class="slider-range" data-action="slider-range" min="0" max="100" value="${pct}" aria-label="Thanh kéo phần trăm" />
+              <div class="preset-row">
+                ${[0, 25, 50, 75, 100]
+                  .map((val) => `<button type="button" class="preset-btn" data-action="slider-preset" data-value="${val}">${val}%</button>`)
+                  .join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="card task-card ${pct === 100 ? "is-done" : ""}" data-task-id="${escapeHtml(task.id)}">
+            <div class="task-head">
+              <div class="badges">
+                <span class="badge badge-subject">${escapeHtml(subjectLabel)}</span>
+                <span class="badge ${prio.cls}">${prio.label}</span>
+                ${renderDeadlineBadge(task, pct)}
+              </div>
+              <div class="task-actions">
+                <button type="button" class="btn btn-ghost btn-icon" data-action="complete-task" title="Đánh dấu hoàn thành 100%" aria-label="Hoàn thành 100%">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+                <button type="button" class="btn btn-ghost btn-icon" data-action="edit-task" title="Chỉnh sửa bài làm" aria-label="Chỉnh sửa">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
+                <button type="button" class="btn btn-ghost btn-icon" data-action="delete-task" title="Xóa bài làm" aria-label="Xóa">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="task-title">${escapeHtml(task.title)}</h3>
+              ${task.note ? `<p class="task-note" style="margin-top:4px;">${escapeHtml(task.note)}</p>` : ""}
+            </div>
+
+            <div>
+              <div class="progress-header">
+                <span class="progress-mode-label" data-role="mode-summary">${modeSummary}</span>
+                <span class="progress-percent-lg tier-${tier}" data-role="pct-text">${pct}%</span>
+              </div>
+              <div class="progress-track progress-track-lg">
+                <div class="progress-fill fill-${tier}" data-role="pct-bar" style="width: ${pct}%"></div>
+              </div>
+            </div>
+
+            ${modeBodyHtml}
+
+            <div class="task-footer">
+              <span data-role="updated-at">Cập nhật: ${formatDateTimeVi(task.updatedAt)}</span>
+              ${task.dueDate ? `<span>Hạn: ${escapeHtml(task.dueDate)}</span>` : "<span>Không giới hạn ngày</span>"}
+            </div>
+          </article>
+        `;
+      }
+
+      function renderTaskList() {
+        const listEl = document.getElementById("taskList");
+        const visible = getVisibleTasks();
+        document.getElementById("visibleCountText").textContent =
+          `Hiển thị ${visible.length} / ${state.tasks.length} bài`;
+
+        if (state.tasks.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <h3>Chưa có bài làm nào</h3>
+              <p>Nhấn "Thêm bài làm" để bắt đầu theo dõi tiến độ theo phần trăm.</p>
+              <button type="button" class="btn btn-primary" id="btnEmptyAdd">+ Thêm bài làm đầu tiên</button>
+            </div>
+          `;
+          return;
+        }
+
+        if (visible.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <h3>Không tìm thấy bài làm phù hợp</h3>
+              <p>Thử xóa từ khóa tìm kiếm hoặc chuyển bộ lọc về "Tất cả".</p>
+              <button type="button" class="btn" id="btnResetFilters">Xóa bộ lọc</button>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = visible.map(renderTaskCard).join("");
+      }
+
+      function renderAll() {
+        renderDashboard();
+        renderTaskList();
+      }
+
+      // ---------- Modal Add / Edit ----------
+      function setModalMode(mode) {
+        state.editingMode = mode;
+        document.querySelectorAll("#modeSegmented .seg-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.mode === mode);
+        });
+        document.getElementById("panelChecklist").classList.toggle("active", mode === "checklist");
+        document.getElementById("panelCounter").classList.toggle("active", mode === "counter");
+        document.getElementById("panelSlider").classList.toggle("active", mode === "slider");
+      }
+
+      function openTaskModal(taskId) {
+        const modal = document.getElementById("taskModal");
+        const errorEl = document.getElementById("formError");
+        errorEl.textContent = "";
+
+        if (taskId) {
+          const task = state.tasks.find((t) => t.id === taskId);
+          if (!task) return;
+          document.getElementById("taskModalTitle").textContent = "Chỉnh sửa bài làm";
+          document.getElementById("fieldId").value = task.id;
+          document.getElementById("fieldTitle").value = task.title;
+          document.getElementById("fieldSubject").value = task.subject;
+          document.getElementById("fieldPriority").value = task.priority;
+          document.getElementById("fieldDueDate").value = task.dueDate;
+          document.getElementById("fieldNote").value = task.note;
+          document.getElementById("fieldChecklistLines").value = (task.subtasks || []).map((s) => s.text).join("\n");
+          state.editingSubtasksSnapshot = (task.subtasks || []).map((s) => ({ ...s }));
+          document.getElementById("fieldCurrentCount").value = String(task.currentCount);
+          document.getElementById("fieldTargetCount").value = String(task.targetCount);
+          document.getElementById("fieldUnit").value = task.unit;
+          document.getElementById("fieldManualPercent").value = String(task.manualPercent);
+          document.getElementById("fieldManualPercentLabel").textContent = `${task.manualPercent}%`;
+          setModalMode(task.mode);
+        } else {
+          document.getElementById("taskModalTitle").textContent = "Thêm bài làm mới";
+          document.getElementById("fieldId").value = "";
+          document.getElementById("fieldTitle").value = "";
+          document.getElementById("fieldSubject").value = "";
+          document.getElementById("fieldPriority").value = "medium";
+          document.getElementById("fieldDueDate").value = "";
+          document.getElementById("fieldNote").value = "";
+          document.getElementById("fieldChecklistLines").value = "";
+          state.editingSubtasksSnapshot = [];
+          document.getElementById("fieldCurrentCount").value = "0";
+          document.getElementById("fieldTargetCount").value = "10";
+          document.getElementById("fieldUnit").value = "câu";
+          document.getElementById("fieldManualPercent").value = "0";
+          document.getElementById("fieldManualPercentLabel").textContent = "0%";
+          setModalMode("checklist");
+        }
+
+        modal.classList.add("open");
+        setTimeout(() => document.getElementById("fieldTitle").focus(), 40);
+      }
+
+      function closeTaskModal() {
+        document.getElementById("taskModal").classList.remove("open");
+      }
+
+      function handleSaveTask(e) {
+        e.preventDefault();
+        const errorEl = document.getElementById("formError");
+        errorEl.textContent = "";
+
+        const id = document.getElementById("fieldId").value.trim();
+        const title = document.getElementById("fieldTitle").value.trim();
+        const subject = document.getElementById("fieldSubject").value.trim();
+        const priority = document.getElementById("fieldPriority").value;
+        const dueDate = document.getElementById("fieldDueDate").value;
+        const note = document.getElementById("fieldNote").value.trim();
+        const mode = state.editingMode;
+
+        if (!title) {
+          errorEl.textContent = "Vui lòng nhập tên bài làm.";
+          document.getElementById("fieldTitle").focus();
+          return;
+        }
+
+        let subtasks = [];
+        let currentCount = 0;
+        let targetCount = 10;
+        let unit = "câu";
+        let manualPercent = 0;
+
+        if (mode === "checklist") {
+          const lines = document.getElementById("fieldChecklistLines").value
+            .split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter(Boolean);
+          // Preserve done status for matching text when editing
+          const prevDoneByText = new Map();
+          state.editingSubtasksSnapshot.forEach((s) => {
+            if (!prevDoneByText.has(s.text)) prevDoneByText.set(s.text, s.done);
+          });
+          subtasks = lines.map((text) => ({
+            id: makeId("sub"),
+            text: text.slice(0, 160),
+            done: Boolean(prevDoneByText.get(text))
+          }));
+        } else if (mode === "counter") {
+          targetCount = Number(document.getElementById("fieldTargetCount").value);
+          currentCount = Number(document.getElementById("fieldCurrentCount").value);
+          unit = document.getElementById("fieldUnit").value.trim() || "câu";
+          if (!Number.isFinite(targetCount) || targetCount < 1) {
+            errorEl.textContent = "Tổng mục tiêu phải lớn hơn hoặc bằng 1.";
+            document.getElementById("fieldTargetCount").focus();
+            return;
+          }
+          if (!Number.isFinite(currentCount) || currentCount < 0) {
+            errorEl.textContent = "Số lượng đã làm không được nhỏ hơn 0.";
+            document.getElementById("fieldCurrentCount").focus();
+            return;
+          }
+          targetCount = Math.round(targetCount);
+          currentCount = clamp(Math.round(currentCount), 0, targetCount);
+        } else {
+          manualPercent = Math.round(clamp(document.getElementById("fieldManualPercent").value, 0, 100));
+        }
+
+        const nowIso = new Date().toISOString();
+        if (id) {
+          const idx = state.tasks.findIndex((t) => t.id === id);
+          if (idx !== -1) {
+            const existing = state.tasks[idx];
+            state.tasks[idx] = {
+              ...existing,
+              title,
+              subject,
+              priority,
+              dueDate,
+              note,
+              mode,
+              subtasks: mode === "checklist" ? subtasks : existing.subtasks,
+              currentCount: mode === "counter" ? currentCount : existing.currentCount,
+              targetCount: mode === "counter" ? targetCount : existing.targetCount,
+              unit: mode === "counter" ? unit : existing.unit,
+              manualPercent: mode === "slider" ? manualPercent : existing.manualPercent,
+              updatedAt: nowIso
+            };
+            showToast("Đã cập nhật bài làm.");
+          }
+        } else {
+          state.tasks.unshift({
+            id: makeId("task"),
+            title,
+            subject,
+            priority,
+            dueDate,
+            note,
+            mode,
+            subtasks,
+            currentCount,
+            targetCount,
+            unit,
+            manualPercent,
+            createdAt: nowIso,
+            updatedAt: nowIso
+          });
+          showToast("Đã thêm bài làm mới.");
+        }
+
+        saveState();
+        closeTaskModal();
+        renderAll();
+      }
+
+      // ---------- Inline Task Updates ----------
+      function touchTask(task) {
+        task.updatedAt = new Date().toISOString();
+        saveState();
+      }
+
+      function updateSliderCardDom(cardEl, task) {
+        const pct = getTaskPercent(task);
+        const tier = getTier(pct);
+        const pctText = cardEl.querySelector('[data-role="pct-text"]');
+        const pctBar = cardEl.querySelector('[data-role="pct-bar"]');
+        const updatedEl = cardEl.querySelector('[data-role="updated-at"]');
+        if (pctText) {
+          pctText.textContent = `${pct}%`;
+          pctText.className = `progress-percent-lg tier-${tier}`;
+        }
+        if (pctBar) {
+          pctBar.style.width = `${pct}%`;
+          pctBar.className = `progress-fill fill-${tier}`;
+        }
+        if (updatedEl) {
+          updatedEl.textContent = `Cập nhật: ${formatDateTimeVi(task.updatedAt)}`;
+        }
+        cardEl.classList.toggle("is-done", pct === 100);
+        renderDashboard();
+      }
+
+      // ---------- Export / Import / Copy ----------
+      function handleExportJson() {
+        const payload = {
+          schemaVersion: 1,
+          exportedAt: new Date().toISOString(),
+          tasks: state.tasks
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `tien-trinh-lam-bai-${getTodayFileStamp()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Đã xuất bản sao lưu JSON.");
+      }
+
+      function handleImportFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            const rawTasks = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.tasks) ? parsed.tasks : null;
+            if (!rawTasks) {
+              showToast("File JSON không đúng định dạng danh sách bài làm.");
+              return;
+            }
+            const cleanTasks = rawTasks.map(sanitizeTask).filter(Boolean);
+            if (cleanTasks.length === 0) {
+              showToast("Không có bài làm hợp lệ trong file đã chọn.");
+              return;
+            }
+
+            openConfirmModal(
+              "Nhập dữ liệu từ JSON",
+              `Tìm thấy ${cleanTasks.length} bài làm hợp lệ. Bạn muốn gộp thêm vào danh sách hiện tại hay thay thế toàn bộ?`,
+              [
+                { label: "Hủy", className: "btn" },
+                {
+                  label: "Gộp thêm",
+                  className: "btn",
+                  onClick: () => {
+                    const existingIds = new Set(state.tasks.map((t) => t.id));
+                    cleanTasks.forEach((t) => {
+                      if (existingIds.has(t.id)) t.id = makeId("task");
+                      state.tasks.push(t);
+                    });
+                    saveState();
+                    renderAll();
+                    showToast(`Đã gộp thêm ${cleanTasks.length} bài làm.`);
+                  }
+                },
+                {
+                  label: "Thay thế toàn bộ",
+                  className: "btn btn-primary",
+                  onClick: () => {
+                    state.tasks = cleanTasks;
+                    saveState();
+                    renderAll();
+                    showToast(`Đã khôi phục ${cleanTasks.length} bài làm.`);
+                  }
+                }
+              ]
+            );
+          } catch (err) {
+            showToast("Không đọc được file JSON. Vui lòng kiểm tra lại file.");
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      }
+
+      function copyTextWithFallback(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+        }
+        return Promise.resolve(legacyCopy(text));
+      }
+
+      function legacyCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        if (!ok) throw new Error("Copy failed");
+      }
+
+      function handleCopyReport() {
+        const m = computeMetrics();
+        const lines = [
+          `BÁO CÁO TIẾN ĐỘ LÀM BÀI (${getTodayFileStamp()})`,
+          `- Tiến độ chung: ${formatPercent(m.overallPercent)}% (${m.doneCount}/${m.total} bài đạt 100%)`,
+          ""
+        ];
+
+        if (m.subjects.length > 0) {
+          lines.push("THEO MÔN HỌC:");
+          m.subjects.forEach((s) => {
+            lines.push(`• ${s.name}: ${formatPercent(s.avg)}% (${s.done}/${s.count} bài xong)`);
+          });
+          lines.push("");
+        }
+
+        if (state.tasks.length > 0) {
+          lines.push("CHI TIẾT TỪNG BÀI:");
+          state.tasks.forEach((t) => {
+            const pct = getTaskPercent(t);
+            const subj = t.subject ? `[${t.subject}] ` : "";
+            const due = t.dueDate ? ` — Hạn: ${t.dueDate}` : "";
+            lines.push(`- ${subj}${t.title}: ${pct}%${due}`);
+          });
+        }
+
+        copyTextWithFallback(lines.join("\n"))
+          .then(() => showToast("Đã sao chép báo cáo vào bộ nhớ tạm."))
+          .catch(() => showToast("Không thể tự sao chép, trình duyệt đã chặn clipboard."));
+      }
+
+      // ---------- Event Wiring ----------
+      function bindEvents() {
+        document.getElementById("btnAddTask").addEventListener("click", () => openTaskModal(null));
+        document.getElementById("btnCloseTaskModal").addEventListener("click", closeTaskModal);
+        document.getElementById("btnCancelTaskModal").addEventListener("click", closeTaskModal);
+        document.getElementById("taskForm").addEventListener("submit", handleSaveTask);
+
+        document.getElementById("taskModal").addEventListener("click", (e) => {
+          if (e.target.id === "taskModal") closeTaskModal();
+        });
+        document.getElementById("confirmModal").addEventListener("click", (e) => {
+          if (e.target.id === "confirmModal") e.target.classList.remove("open");
+        });
+
+        document.getElementById("modeSegmented").addEventListener("click", (e) => {
+          const btn = e.target.closest(".seg-btn");
+          if (btn) setModalMode(btn.dataset.mode);
+        });
+
+        document.getElementById("fieldManualPercent").addEventListener("input", (e) => {
+          document.getElementById("fieldManualPercentLabel").textContent = `${e.target.value}%`;
+        });
+
+        document.getElementById("btnTheme").addEventListener("click", () => {
+          state.theme = state.theme === "dark" ? "light" : "dark";
+          applyTheme();
+          saveState();
+        });
+
+        document.getElementById("btnExport").addEventListener("click", handleExportJson);
+        document.getElementById("btnImport").addEventListener("click", () => {
+          const input = document.getElementById("importFileInput");
+          input.value = "";
+          input.click();
+        });
+        document.getElementById("importFileInput").addEventListener("change", (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleImportFile(e.target.files[0]);
+          }
+        });
+
+        document.getElementById("btnCopyReport").addEventListener("click", handleCopyReport);
+
+        document.getElementById("btnClearAll").addEventListener("click", () => {
+          if (state.tasks.length === 0) {
+            showToast("Danh sách hiện đang trống.");
+            return;
+          }
+          openConfirmModal(
+            "Xóa toàn bộ dữ liệu",
+            "Bạn có chắc chắn muốn xóa toàn bộ các bài làm hiện có? Hãy xuất JSON trước nếu muốn sao lưu.",
+            [
+              { label: "Hủy", className: "btn" },
+              {
+                label: "Xóa tất cả",
+                className: "btn btn-danger",
+                onClick: () => {
+                  state.tasks = [];
+                  state.filters.subject = "all";
+                  saveState();
+                  renderAll();
+                  showToast("Đã xóa toàn bộ dữ liệu.");
+                }
+              }
+            ]
+          );
+        });
+
+        // Subject breakdown click filter
+        document.getElementById("subjectBars").addEventListener("click", (e) => {
+          const item = e.target.closest(".subject-item");
+          if (!item) return;
+          const subj = item.dataset.subject;
+          state.filters.subject = state.filters.subject === subj ? "all" : subj;
+          renderAll();
+        });
+
+        // Toolbar filters
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+          state.filters.search = e.target.value;
+          renderTaskList();
+        });
+        document.getElementById("subjectFilter").addEventListener("change", (e) => {
+          state.filters.subject = e.target.value;
+          renderAll();
+        });
+        document.getElementById("sortSelect").addEventListener("change", (e) => {
+          state.filters.sort = e.target.value;
+          renderTaskList();
+        });
+        document.getElementById("statusPills").addEventListener("click", (e) => {
+          const btn = e.target.closest(".pill-btn");
+          if (!btn) return;
+          state.filters.status = btn.dataset.status;
+          document.querySelectorAll("#statusPills .pill-btn").forEach((p) => {
+            p.classList.toggle("active", p === btn);
+          });
+          renderTaskList();
+        });
+
+        // Task list event delegation
+        const taskListEl = document.getElementById("taskList");
+
+        taskListEl.addEventListener("click", (e) => {
+          if (e.target.id === "btnEmptyAdd") {
+            openTaskModal(null);
+            return;
+          }
+          if (e.target.id === "btnResetFilters") {
+            state.filters.search = "";
+            state.filters.subject = "all";
+            state.filters.status = "all";
+            document.getElementById("searchInput").value = "";
+            document.querySelectorAll("#statusPills .pill-btn").forEach((p) => {
+              p.classList.toggle("active", p.dataset.status === "all");
+            });
+            renderAll();
+            return;
+          }
+
+          const card = e.target.closest(".task-card");
+          if (!card) return;
+          const task = state.tasks.find((t) => t.id === card.dataset.taskId);
+          if (!task) return;
+
+          const actionEl = e.target.closest("[data-action]");
+          if (!actionEl) return;
+          const action = actionEl.dataset.action;
+
+          if (action === "edit-task") {
+            openTaskModal(task.id);
+          } else if (action === "delete-task") {
+            openConfirmModal(
+              "Xóa bài làm",
+              `Bạn có muốn xóa bài "${task.title}" không?`,
+              [
+                { label: "Hủy", className: "btn" },
+                {
+                  label: "Xóa",
+                  className: "btn btn-danger",
+                  onClick: () => {
+                    state.tasks = state.tasks.filter((t) => t.id !== task.id);
+                    saveState();
+                    renderAll();
+                    showToast("Đã xóa bài làm.");
+                  }
+                }
+              ]
+            );
+          } else if (action === "complete-task") {
+            if (task.mode === "checklist") {
+              if (task.subtasks.length === 0) {
+                showToast("Bài checklist chưa có đầu việc nào để đánh dấu.");
+                return;
+              }
+              task.subtasks.forEach((s) => { s.done = true; });
+            } else if (task.mode === "counter") {
+              task.currentCount = task.targetCount;
+            } else {
+              task.manualPercent = 100;
+            }
+            touchTask(task);
+            renderAll();
+            showToast("Đã đánh dấu hoàn thành 100%.");
+          } else if (action === "add-subtask") {
+            const input = card.querySelector('[data-role="new-subtask-input"]');
+            const text = input ? input.value.trim() : "";
+            if (!text) return;
+            task.subtasks.push({ id: makeId("sub"), text: text.slice(0, 160), done: false });
+            touchTask(task);
+            renderAll();
+            const newCard = taskListEl.querySelector(`.task-card[data-task-id="${CSS.escape(task.id)}"]`);
+            const nextInput = newCard && newCard.querySelector('[data-role="new-subtask-input"]');
+            if (nextInput) nextInput.focus();
+          } else if (action === "remove-subtask") {
+            const subId = actionEl.dataset.subId;
+            task.subtasks = task.subtasks.filter((s) => s.id !== subId);
+            touchTask(task);
+            renderAll();
+          } else if (action === "counter-step") {
+            const step = Number(actionEl.dataset.step) || 0;
+            task.currentCount = clamp(task.currentCount + step, 0, task.targetCount);
+            touchTask(task);
+            renderAll();
+          } else if (action === "slider-preset") {
+            task.manualPercent = clamp(Number(actionEl.dataset.value), 0, 100);
+            touchTask(task);
+            renderAll();
+          }
+        });
+
+        taskListEl.addEventListener("change", (e) => {
+          const card = e.target.closest(".task-card");
+          if (!card) return;
+          const task = state.tasks.find((t) => t.id === card.dataset.taskId);
+          if (!task) return;
+
+          const action = e.target.dataset.action;
+          if (action === "toggle-subtask") {
+            const sub = task.subtasks.find((s) => s.id === e.target.dataset.subId);
+            if (sub) {
+              sub.done = e.target.checked;
+              touchTask(task);
+              renderAll();
+            }
+          } else if (action === "counter-input") {
+            const val = Number(e.target.value);
+            task.currentCount = clamp(Math.round(Number.isFinite(val) ? val : 0), 0, task.targetCount);
+            touchTask(task);
+            renderAll();
+          } else if (action === "slider-range") {
+            task.manualPercent = clamp(Math.round(Number(e.target.value)), 0, 100);
+            touchTask(task);
+            renderAll();
+          }
+        });
+
+        taskListEl.addEventListener("input", (e) => {
+          if (e.target.dataset.action !== "slider-range") return;
+          const card = e.target.closest(".task-card");
+          if (!card) return;
+          const task = state.tasks.find((t) => t.id === card.dataset.taskId);
+          if (!task) return;
+          task.manualPercent = clamp(Math.round(Number(e.target.value)), 0, 100);
+          task.updatedAt = new Date().toISOString();
+          updateSliderCardDom(card, task);
+        });
+
+        taskListEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && e.target.dataset.role === "new-subtask-input") {
+            e.preventDefault();
+            const card = e.target.closest(".task-card");
+            const btn = card && card.querySelector('[data-action="add-subtask"]');
+            if (btn) btn.click();
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeTaskModal();
+            document.getElementById("confirmModal").classList.remove("open");
+          }
+        });
+      }
+
+      // ---------- Init ----------
+      loadState();
+      applyTheme();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
