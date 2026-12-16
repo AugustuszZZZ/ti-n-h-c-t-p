@@ -6,67 +6,93 @@
   <title>Theo Dõi Tiến Trình Làm Bài</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --surface-hover: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
+      /* Apple Liquid Glass & Cursor Lighting Tokens */
+      --light-rgb: 255, 255, 255;
+      --light-border-rgb: 129, 140, 248;
+      --light-intensity: 1;
+      --spot-radius: 260px;
+      --spot-surface-strength: 0.42;
+      --border-glow: 1;
+      --depth: 1;
+      --glass-blur: 22px;
+      --pointer-alpha: 1;
+
+      --bg: #f6f7fb;
+      --surface: rgba(255, 255, 255, 0.56);
+      --surface-strong: rgba(255, 255, 255, 0.78);
+      --surface-2: rgba(255, 255, 255, 0.52);
+      --surface-hover: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: rgba(30, 41, 59, 0.08);
+      --glass-shadow-soft: rgba(30, 41, 59, 0.04);
+      --rim-hi: 0.94;
+      --rim-lo: rgba(148, 163, 184, 0.14);
+      --border: rgba(148, 163, 184, 0.24);
+      --border-strong: rgba(100, 116, 139, 0.36);
+
       --text: #0f172a;
       --text-muted: #475569;
       --text-subtle: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: rgba(37, 99, 235, 0.1);
-      --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.1);
+      --primary: #1e293b;
+      --primary-hover: #0f172a;
+      --primary-fg: #ffffff;
+      --primary-soft: rgba(99, 102, 241, 0.12);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.11);
 
-      /* Progress tiers */
+      /* Soft Pastel Progress Tiers */
       --tier-zero: #64748b;
-      --tier-zero-bg: #e2e8f0;
+      --tier-zero-bg: rgba(148, 163, 184, 0.20);
       --tier-low: #d97706;
-      --tier-low-bg: rgba(245, 158, 11, 0.14);
-      --tier-mid: #2563eb;
-      --tier-mid-bg: rgba(37, 99, 235, 0.14);
+      --tier-low-bg: rgba(251, 191, 36, 0.18);
+      --tier-mid: #4f46e5;
+      --tier-mid-bg: rgba(129, 140, 248, 0.16);
       --tier-done: #059669;
-      --tier-done-bg: rgba(5, 150, 105, 0.14);
+      --tier-done-bg: rgba(52, 211, 153, 0.18);
 
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.07);
-      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
-      --radius: 14px;
-      --radius-sm: 9px;
-      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --radius-lg: 28px;
+      --radius: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color-scheme: light;
     }
 
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #172033;
-      --surface-hover: #1e293b;
-      --border: #243044;
-      --border-strong: #334155;
-      --text: #f1f5f9;
+      color-scheme: dark;
+      --light-border-rgb: var(--light-rgb);
+      --spot-surface-strength: 0.20;
+      --bg: #0f1117;
+      --surface: rgba(26, 29, 39, 0.58);
+      --surface-strong: rgba(30, 34, 46, 0.80);
+      --surface-2: rgba(38, 42, 56, 0.56);
+      --surface-hover: rgba(48, 53, 70, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: rgba(0, 0, 0, 0.36);
+      --glass-shadow-soft: rgba(0, 0, 0, 0.20);
+      --rim-hi: 0.26;
+      --rim-lo: rgba(0, 0, 0, 0.34);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(148, 163, 184, 0.32);
+
+      --text: #f8fafc;
       --text-muted: #cbd5e1;
       --text-subtle: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.16);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.16);
+      --primary: #f8fafc;
+      --primary-hover: #ffffff;
+      --primary-fg: #0f172a;
+      --primary-soft: rgba(129, 140, 248, 0.20);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.18);
 
       --tier-zero: #94a3b8;
-      --tier-zero-bg: #243044;
-      --tier-low: #f59e0b;
-      --tier-low-bg: rgba(245, 158, 11, 0.18);
-      --tier-mid: #3b82f6;
-      --tier-mid-bg: rgba(59, 130, 246, 0.18);
-      --tier-done: #10b981;
-      --tier-done-bg: rgba(16, 185, 129, 0.18);
-
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
+      --tier-zero-bg: rgba(71, 85, 105, 0.42);
+      --tier-low: #fbbf24;
+      --tier-low-bg: rgba(251, 191, 36, 0.18);
+      --tier-mid: #93c5fd;
+      --tier-mid-bg: rgba(96, 165, 250, 0.20);
+      --tier-done: #34d399;
+      --tier-done-bg: rgba(52, 211, 153, 0.20);
     }
 
     * {
@@ -76,12 +102,14 @@
     html, body {
       margin: 0;
       padding: 0;
+      min-height: 100%;
       background: var(--bg);
       color: var(--text);
       font-family: var(--font);
       font-size: 15px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     button, input, select, textarea {
@@ -92,320 +120,274 @@
 
     button {
       cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
     }
 
+    /* Soft Pastel Atmospheric Horizon + Layered Circular Elements */
+    .hero-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 360px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(620px 320px at 14% 18%, rgba(249, 168, 212, 0.72), transparent 68%),
+        radial-gradient(680px 340px at 56% 10%, rgba(125, 211, 252, 0.76), transparent 68%),
+        radial-gradient(560px 300px at 88% 22%, rgba(196, 181, 253, 0.70), transparent 68%),
+        radial-gradient(480px 260px at 36% 42%, rgba(253, 230, 138, 0.56), transparent 70%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 44%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 44%, transparent 100%);
+    }
+
+    [data-theme="dark"] .hero-backdrop {
+      background:
+        radial-gradient(620px 320px at 14% 18%, rgba(244, 114, 182, 0.28), transparent 68%),
+        radial-gradient(680px 340px at 56% 10%, rgba(56, 189, 248, 0.30), transparent 68%),
+        radial-gradient(560px 300px at 88% 22%, rgba(167, 139, 250, 0.28), transparent 68%),
+        radial-gradient(480px 260px at 36% 42%, rgba(251, 191, 36, 0.16), transparent 70%);
+    }
+
+    /* Layered circular glass spheres creating depth */
+    .depth-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.08) 65%, transparent 100%);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.65);
+    }
+
+    [data-theme="dark"] .depth-circle {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 65%, transparent 100%);
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.16);
+    }
+
+    .dc-1 { width: 320px; height: 320px; top: -110px; left: 10%; }
+    .dc-2 { width: 220px; height: 220px; top: -40px; left: 20%; }
+    .dc-3 { width: 360px; height: 360px; top: -130px; right: 12%; }
+    .dc-4 { width: 210px; height: 210px; top: 10px; right: 6%; }
+
+    .pointer-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        420px circle at var(--global-mx, -999px) var(--global-my, -999px),
+        rgba(var(--light-rgb), calc(0.10 * var(--pointer-alpha) * var(--light-intensity))),
+        transparent 68%
+      );
+    }
+
+    /* Split-View App Layout */
     .app-shell {
-      max-width: 1180px;
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 20px 18px 64px;
+      padding: 18px 20px 56px;
+      display: grid;
+      grid-template-columns: 268px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
     }
 
-    /* Header */
-    .app-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 22px;
-      padding: 16px 20px;
+    /* Core Liquid Glass Surface */
+    .glass-surface, .glass-sidebar, .card, .glass-pill-group, .circle-btn, .search-pill, .modal, .light-panel {
+      position: relative;
+      isolation: isolate;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 calc(12px * var(--depth)) calc(32px * var(--depth) + 4px) var(--glass-shadow),
+        0 calc(2px * var(--depth)) 8px var(--glass-shadow-soft),
+        inset 0 1.5px 1px rgba(255, 255, 255, var(--rim-hi)),
+        inset 0 -1px 2px var(--rim-lo);
     }
 
-    .brand {
+    .glass-sidebar, .card, .modal, .light-panel {
+      border-radius: var(--radius);
+    }
+
+    .glass-sidebar {
+      border-radius: var(--radius-lg);
+      position: sticky;
+      top: 18px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .glass-pill-group, .circle-btn, .search-pill {
+      border-radius: 999px;
+    }
+
+    /* Cursor-Following Optical Specular Light Overlay */
+    .glass-sidebar::before, .card::before, .glass-pill-group::before, .circle-btn::before, .search-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        var(--spot-radius) circle at var(--mx, 50%) var(--my, 50%),
+        rgba(var(--light-rgb), calc(var(--spot-surface-strength) * var(--light-intensity) * var(--pointer-alpha))),
+        transparent 66%
+      );
+      opacity: var(--lit-opacity, 0);
+      transition: opacity 0.22s ease;
+    }
+
+    /* Masked Refractive Specular Border Following Cursor */
+    .glass-sidebar::after, .card::after, .glass-pill-group::after, .circle-btn::after, .search-pill::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      padding: 1.5px;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(
+        calc(var(--spot-radius) * 0.92) circle at var(--mx, -999px) var(--my, -999px),
+        rgba(var(--light-border-rgb), calc(0.95 * var(--border-glow) * var(--light-intensity) * var(--pointer-alpha))),
+        rgba(var(--light-border-rgb), calc(0.30 * var(--border-glow) * var(--light-intensity) * var(--pointer-alpha))) 38%,
+        transparent 72%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      opacity: var(--border-lit, 0);
+      transition: opacity 0.22s ease;
+    }
+
+    .glass-sidebar > *, .card > *, .glass-pill-group > *, .circle-btn > *, .search-pill > *, .modal > *, .light-panel > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sidebar Brand & Nav */
+    .sidebar-brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      min-width: 0;
+      gap: 11px;
+      padding: 4px 6px;
     }
 
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--primary-soft);
-      color: var(--primary);
+    .brand-orb {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.35), rgba(244, 114, 182, 0.32));
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      color: var(--text);
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.8);
     }
 
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .brand h1 {
+    .sidebar-brand h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.04rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
     }
 
     .pill-offline {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.75rem;
+      margin-top: 3px;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 2px 9px;
+      padding: 1px 8px;
       border-radius: 999px;
       background: var(--tier-done-bg);
       color: var(--tier-done);
-      border: 1px solid rgba(5, 150, 105, 0.25);
     }
 
-    .brand-sub {
-      margin: 2px 0 0;
-      font-size: 0.82rem;
+    .sidebar-group-title {
+      padding: 0 10px;
+      margin: 0 0 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
       color: var(--text-subtle);
     }
 
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.875rem;
-      font-weight: 600;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-      white-space: nowrap;
-    }
-
-    .btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      border-color: var(--primary-hover);
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      border-color: var(--danger);
-      color: #ffffff;
-    }
-
-    .btn-danger:hover {
-      filter: brightness(0.92);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      border-color: transparent;
-      color: var(--text-muted);
-    }
-
-    .btn-ghost:hover {
-      background: var(--surface-hover);
-      border-color: transparent;
-    }
-
-    .btn-icon {
-      padding: 7px;
-      width: 34px;
-      height: 34px;
-    }
-
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 0.8rem;
-      border-radius: 7px;
-    }
-
-    /* Dashboard */
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .ring-card {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 12px;
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 156px;
-      height: 156px;
-    }
-
-    .ring-svg {
-      width: 156px;
-      height: 156px;
-      transform: rotate(-90deg);
-    }
-
-    .ring-bg {
-      fill: none;
-      stroke: var(--tier-zero-bg);
-      stroke-width: 12;
-    }
-
-    .ring-fg {
-      fill: none;
-      stroke: var(--primary);
-      stroke-width: 12;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.45s ease, stroke 0.25s ease;
-    }
-
-    .ring-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ring-value {
-      font-size: 1.9rem;
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
-    .ring-label {
-      font-size: 0.76rem;
-      color: var(--text-subtle);
-      margin-top: 3px;
-    }
-
-    .ring-sub {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .dashboard-right {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .stat-card {
-      padding: 14px 16px;
+    .status-nav {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .stat-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-subtle);
-    }
-
-    .stat-value {
-      font-size: 1.45rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .stat-meta {
-      font-size: 0.78rem;
-      color: var(--text-subtle);
-    }
-
-    .subjects-card {
-      padding: 16px 18px;
-      flex: 1;
-    }
-
-    .section-head {
+    .pill-btn {
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-align: left;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
     }
 
-    .section-title {
-      margin: 0;
-      font-size: 0.94rem;
-      font-weight: 700;
+    .pill-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
     }
 
-    .section-hint {
-      font-size: 0.78rem;
-      color: var(--text-subtle);
+    .pill-btn.active {
+      background: var(--surface-strong);
+      border-color: var(--glass-border);
+      color: var(--text);
+      box-shadow: 0 4px 14px var(--glass-shadow-soft), inset 0 1px 0 rgba(255, 255, 255, var(--rim-hi));
     }
 
-    .subject-bars {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 10px;
+    .sidebar-subjects {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 280px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      padding-right: 2px;
     }
 
     .subject-item {
       text-align: left;
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 16px;
+      border: 1px solid transparent;
       background: var(--surface-2);
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
 
     .subject-item:hover {
-      border-color: var(--border-strong);
       background: var(--surface-hover);
+      border-color: var(--glass-border);
     }
 
     .subject-item.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
+      background: var(--surface-strong);
+      border-color: rgba(129, 140, 248, 0.55);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.12);
     }
 
     .subject-top {
@@ -413,8 +395,8 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 8px;
-      margin-bottom: 6px;
-      font-size: 0.84rem;
+      margin-bottom: 5px;
+      font-size: 0.82rem;
     }
 
     .subject-name {
@@ -430,9 +412,391 @@
     }
 
     .subject-meta {
-      margin-top: 5px;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+    }
+
+    .sidebar-footer {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 0.75rem;
       color: var(--text-subtle);
+    }
+
+    /* Main Pane */
+    .main-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* Floating Top Pill Bar */
+    .floating-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+    }
+
+    .search-pill {
+      flex: 1 1 260px;
+      max-width: 420px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 15px;
+      height: 44px;
+    }
+
+    .search-pill svg {
+      color: var(--text-subtle);
+      flex-shrink: 0;
+    }
+
+    .search-pill input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .search-pill input::placeholder {
+      color: var(--text-subtle);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .glass-pill-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      gap: 2px;
+      height: 44px;
+    }
+
+    .pill-group-btn {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .pill-group-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .pill-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+    }
+
+    .circle-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+
+    .circle-btn:hover {
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .circle-btn.is-active {
+      background: var(--surface-strong);
+      border-color: rgba(129, 140, 248, 0.72);
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.18), 0 8px 20px var(--glass-shadow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--surface-strong);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px var(--glass-shadow-soft), inset 0 1px 0 rgba(255, 255, 255, var(--rim-hi));
+      transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0.5px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      height: 44px;
+      padding: 0 18px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      border-color: var(--glass-border);
+    }
+
+    .btn-icon {
+      padding: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+    }
+
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 0.78rem;
+    }
+
+    /* Dashboard & Layered Circular Depth Gauge */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .ring-card {
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      transition: transform 0.2s ease;
+    }
+
+    .ring-layer-1 {
+      position: relative;
+      width: 204px;
+      height: 204px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.55), rgba(196, 181, 253, 0.14) 70%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 26px var(--glass-shadow-soft), inset 0 1.5px 1px rgba(255, 255, 255, var(--rim-hi));
+    }
+
+    .ring-layer-2 {
+      width: 178px;
+      height: 178px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 2px 6px var(--rim-lo), 0 6px 16px var(--glass-shadow-soft);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--surface-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 6px 18px var(--glass-shadow-soft), inset 0 1px 1px rgba(255, 255, 255, var(--rim-hi));
+    }
+
+    .ring-svg {
+      width: 146px;
+      height: 146px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--tier-zero-bg);
+      stroke-width: 11;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: url(#ringPastelGrad);
+      stroke-width: 11;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.45s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .ring-label {
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .ring-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .dashboard-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      flex: 1;
+    }
+
+    .stat-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.2s ease;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-meta {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+    }
+
+    /* Filter / Sort Strip */
+    .filter-strip {
+      padding: 11px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-radius: 999px;
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: rgba(129, 140, 248, 0.7);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+      background: var(--surface-strong);
+    }
+
+    .toolbar-select {
+      width: auto;
+      min-width: 168px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .section-hint {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      font-weight: 500;
     }
 
     /* Progress bar */
@@ -441,6 +805,7 @@
       height: 8px;
       border-radius: 999px;
       background: var(--tier-zero-bg);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
       overflow: hidden;
     }
 
@@ -451,7 +816,7 @@
     .progress-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.25s ease, background-color 0.2s ease;
+      transition: width 0.25s ease, background 0.2s ease;
     }
 
     .tier-zero { color: var(--tier-zero); }
@@ -459,126 +824,35 @@
     .tier-mid { color: var(--tier-mid); }
     .tier-done { color: var(--tier-done); }
 
-    .fill-zero { background-color: var(--tier-zero); }
-    .fill-low { background-color: var(--tier-low); }
-    .fill-mid { background-color: var(--tier-mid); }
-    .fill-done { background-color: var(--tier-done); }
+    .fill-zero { background: var(--tier-zero); }
+    .fill-low { background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%); }
+    .fill-mid { background: linear-gradient(90deg, #7dd3fc 0%, #818cf8 55%, #f472b6 100%); }
+    .fill-done { background: linear-gradient(90deg, #34d399 0%, #10b981 100%); }
 
-    /* Toolbar */
-    .toolbar {
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .toolbar-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1 1 240px;
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-subtle);
-      pointer-events: none;
-    }
-
-    .input, .select, .textarea {
-      width: 100%;
-      padding: 8px 11px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-      background: var(--surface);
-    }
-
-    .search-box .input {
-      padding-left: 34px;
-    }
-
-    .toolbar-select {
-      width: auto;
-      min-width: 170px;
-    }
-
-    .status-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      flex: 1;
-    }
-
-    .pill-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
-
-    .pill-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
-    }
-
-    .pill-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    /* Task list */
+    /* Task Cards */
     .task-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(345px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
     }
 
     .task-card {
-      padding: 16px 18px;
+      padding: 18px 18px 15px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .task-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .task-card.is-done {
-      border-color: rgba(5, 150, 105, 0.32);
+      border-color: rgba(52, 211, 153, 0.55);
     }
 
     .task-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .badges {
@@ -591,8 +865,7 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 600;
@@ -604,7 +877,7 @@
     .badge-subject {
       background: var(--primary-soft);
       border-color: transparent;
-      color: var(--primary);
+      color: var(--tier-mid);
     }
 
     .badge-prio-high {
@@ -651,7 +924,7 @@
 
     .task-title {
       margin: 0;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       font-weight: 700;
       line-height: 1.35;
       word-break: break-word;
@@ -659,7 +932,7 @@
 
     .task-note {
       margin: 0;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
       white-space: pre-line;
       word-break: break-word;
@@ -680,17 +953,17 @@
     }
 
     .progress-percent-lg {
-      font-size: 1.28rem;
+      font-size: 1.24rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
-    /* Mode controls inside card */
+    /* Mode Controls */
     .mode-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -703,15 +976,16 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 210px;
+      max-height: 200px;
       overflow-y: auto;
+      scrollbar-width: thin;
     }
 
     .subtask-item {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     .subtask-label {
@@ -747,8 +1021,8 @@
       color: var(--text-subtle);
       font-size: 1rem;
       line-height: 1;
-      padding: 2px 5px;
-      border-radius: 5px;
+      padding: 2px 6px;
+      border-radius: 999px;
     }
 
     .subtask-remove:hover {
@@ -762,12 +1036,12 @@
     }
 
     .inline-add-row .input {
-      padding: 6px 9px;
-      font-size: 0.84rem;
-      background: var(--surface);
+      padding: 6px 12px;
+      font-size: 0.83rem;
+      border-radius: 999px;
+      background: var(--surface-strong);
     }
 
-    /* Counter controls */
     .counter-row {
       display: flex;
       flex-wrap: wrap;
@@ -783,15 +1057,16 @@
     }
 
     .counter-num {
-      width: 72px;
+      width: 68px;
       text-align: center;
       font-weight: 700;
-      padding: 5px 6px;
-      background: var(--surface);
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: var(--surface-strong);
     }
 
     .counter-unit {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -802,10 +1077,9 @@
       gap: 5px;
     }
 
-    /* Slider controls */
     .slider-range {
       width: 100%;
-      accent-color: var(--primary);
+      accent-color: var(--tier-mid);
       cursor: pointer;
     }
 
@@ -818,32 +1092,31 @@
     .preset-btn {
       flex: 1 1 42px;
       padding: 4px 6px;
-      border-radius: 6px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.76rem;
+      background: var(--surface-strong);
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--text-muted);
     }
 
     .preset-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+      border-color: rgba(129, 140, 248, 0.7);
+      color: var(--text);
     }
 
     .task-footer {
       margin-top: auto;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-subtle);
     }
 
-    /* Empty state */
     .empty-state {
       grid-column: 1 / -1;
       padding: 44px 20px;
@@ -854,21 +1127,125 @@
       color: var(--text-muted);
     }
 
-    .empty-state h3 {
-      margin: 0 0 6px;
+    /* Floating Lighting & Glass Panel */
+    .light-panel {
+      position: fixed;
+      top: 76px;
+      right: 20px;
+      width: min(334px, calc(100vw - 24px));
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .light-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .light-panel-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .light-section {
+      margin-bottom: 9px;
+      padding: 9px 12px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .light-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .light-readout {
+      font-weight: 700;
       color: var(--text);
+      font-variant-numeric: tabular-nums;
     }
 
-    .empty-state p {
-      margin: 0 0 14px;
-      font-size: 0.9rem;
+    .light-slider {
+      width: 100%;
+      accent-color: var(--tier-mid);
+      cursor: pointer;
     }
 
-    /* Modals */
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .swatch-btn:hover { transform: scale(1.1); }
+    .swatch-btn.active {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 2px var(--tier-mid), 0 0 12px currentColor;
+    }
+
+    .color-picker-input {
+      width: 32px;
+      height: 26px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .light-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .light-check-row + .light-check-row { margin-top: 8px; }
+    .light-check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--tier-mid);
+      cursor: pointer;
+    }
+
+    /* Modals & Toast */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.56);
+      background: rgba(15, 23, 42, 0.36);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -876,25 +1253,18 @@
       z-index: 100;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
-      max-width: 560px;
+      max-width: 540px;
       max-height: 92vh;
       overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow-lg);
-      padding: 20px 22px;
+      padding: 22px 24px;
+      background: var(--surface-strong);
     }
 
-    .modal-sm {
-      max-width: 440px;
-    }
+    .modal-sm { max-width: 430px; }
 
     .modal-head {
       display: flex;
@@ -906,7 +1276,7 @@
 
     .modal-title {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 700;
     }
 
@@ -922,10 +1292,7 @@
       gap: 5px;
     }
 
-    .field-full {
-      grid-column: 1 / -1;
-    }
-
+    .field-full { grid-column: 1 / -1; }
     .field label {
       font-size: 0.82rem;
       font-weight: 600;
@@ -940,10 +1307,10 @@
 
     .seg-btn {
       padding: 8px 6px;
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-2);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       text-align: center;
       color: var(--text-muted);
@@ -951,22 +1318,20 @@
 
     .seg-btn.active {
       background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
+      border-color: rgba(129, 140, 248, 0.7);
+      color: var(--tier-mid);
     }
 
     .mode-panel {
       display: none;
       grid-column: 1 / -1;
       padding: 12px;
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       background: var(--surface-2);
       border: 1px solid var(--border);
     }
 
-    .mode-panel.active {
-      display: block;
-    }
+    .mode-panel.active { display: block; }
 
     .form-error {
       color: var(--danger);
@@ -984,7 +1349,6 @@
       margin-top: 16px;
     }
 
-    /* Toast */
     .toast-container {
       position: fixed;
       right: 18px;
@@ -997,13 +1361,13 @@
     }
 
     .toast {
-      background: var(--text);
-      color: var(--surface);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
+      background: var(--primary);
+      color: var(--primary-fg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
       max-width: 340px;
       opacity: 0;
       transform: translateY(8px);
@@ -1011,180 +1375,296 @@
     }
 
     @keyframes toastIn {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .footer-bar {
-      margin-top: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.8rem;
-      color: var(--text-subtle);
-    }
+    .hidden { display: none !important; }
 
-    .hidden {
-      display: none !important;
-    }
-
-    @media (max-width: 960px) {
-      .dashboard-grid {
+    @media (max-width: 980px) {
+      .app-shell {
         grid-template-columns: 1fr;
       }
-      .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .glass-sidebar {
+        position: static;
+      }
+      .status-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .pill-btn {
+        width: auto;
+      }
+      .dashboard-grid {
+        grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 600px) {
-      .app-shell {
-        padding: 12px 12px 48px;
-      }
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .task-list {
-        grid-template-columns: 1fr;
-      }
-      .segmented {
-        grid-template-columns: 1fr;
-      }
+      .app-shell { padding: 12px 12px 48px; }
+      .form-grid, .stats-grid, .task-list, .segmented { grid-template-columns: 1fr; }
+      .filter-strip { border-radius: var(--radius-md); }
     }
   </style>
 </head>
 <body>
+  <!-- Soft Pastel Horizon + Layered Circular Elements -->
+  <div class="hero-backdrop" aria-hidden="true">
+    <div class="depth-circle dc-1"></div>
+    <div class="depth-circle dc-2"></div>
+    <div class="depth-circle dc-3"></div>
+    <div class="depth-circle dc-4"></div>
+  </div>
+  <div class="pointer-ambient" aria-hidden="true"></div>
+
   <div class="app-shell">
-    <!-- Header -->
-    <header class="app-header">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Floating Frosted Liquid Glass Left Sidebar -->
+    <aside class="glass-sidebar" aria-label="Điều hướng và môn học">
+      <div class="sidebar-brand">
+        <div class="brand-orb" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
             <polyline points="22 4 12 14.01 9 11.01" />
           </svg>
         </div>
         <div>
-          <div class="brand-title-row">
-            <h1>Theo Dõi Tiến Trình Làm Bài</h1>
-            <span class="pill-offline">Offline • Riêng tư</span>
-          </div>
-          <p class="brand-sub">Lưu trực tiếp trên trình duyệt, đo phần trăm từng bài và toàn bộ môn học.</p>
+          <h1>Theo Dõi Làm Bài</h1>
+          <span class="pill-offline">Offline • Riêng tư</span>
         </div>
       </div>
 
-      <div class="header-actions">
-        <button type="button" class="btn btn-primary" id="btnAddTask">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Thêm bài làm
-        </button>
-        <button type="button" class="btn" id="btnExport" title="Tải xuống bản sao lưu JSON">
-          Xuất JSON
-        </button>
-        <button type="button" class="btn" id="btnImport" title="Khôi phục từ file JSON">
-          Nhập JSON
-        </button>
-        <button type="button" class="btn" id="btnCopyReport" title="Sao chép báo cáo tiến độ">
-          Sao chép báo cáo
-        </button>
-        <button type="button" class="btn btn-icon" id="btnTheme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
-        <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
-      </div>
-    </header>
-
-    <!-- Dashboard -->
-    <section class="dashboard-grid" aria-label="Tổng quan tiến độ">
-      <div class="card ring-card">
-        <div class="ring-wrap">
-          <svg class="ring-svg" viewBox="0 0 140 140" aria-hidden="true">
-            <circle class="ring-bg" cx="70" cy="70" r="56"></circle>
-            <circle class="ring-fg" id="ringCircle" cx="70" cy="70" r="56" stroke-dasharray="351.86" stroke-dashoffset="351.86"></circle>
-          </svg>
-          <div class="ring-center">
-            <div class="ring-value" id="overallPercentText">0%</div>
-            <div class="ring-label">Tiến độ chung</div>
-          </div>
-        </div>
-        <div class="ring-sub" id="overallSubText">0 / 0 bài hoàn thành 100%</div>
+      <div>
+        <h2 class="sidebar-group-title">Trạng thái</h2>
+        <nav class="status-nav" id="statusPills" aria-label="Lọc theo trạng thái">
+          <button type="button" class="pill-btn active" data-status="all">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            Tất cả bài
+          </button>
+          <button type="button" class="pill-btn" data-status="not_started">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/></svg>
+            Chưa làm (0%)
+          </button>
+          <button type="button" class="pill-btn" data-status="in_progress">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
+            Đang làm
+          </button>
+          <button type="button" class="pill-btn" data-status="done">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Hoàn thành (100%)
+          </button>
+          <button type="button" class="pill-btn" data-status="overdue">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            Quá hạn
+          </button>
+        </nav>
       </div>
 
-      <div class="dashboard-right">
-        <div class="stats-grid">
-          <div class="card stat-card">
-            <span class="stat-label">Tiến độ trung bình</span>
-            <span class="stat-value" id="statAvg">0%</span>
-            <span class="stat-meta" id="statTotalTasks">0 bài tập</span>
-          </div>
-          <div class="card stat-card">
-            <span class="stat-label">Hoàn thành 100%</span>
-            <span class="stat-value tier-done" id="statDone">0</span>
-            <span class="stat-meta" id="statDonePct">0% số bài</span>
-          </div>
-          <div class="card stat-card">
-            <span class="stat-label">Đang thực hiện</span>
-            <span class="stat-value tier-mid" id="statInProgress">0</span>
-            <span class="stat-meta" id="statNotStarted">0 bài chưa làm</span>
-          </div>
-          <div class="card stat-card">
-            <span class="stat-label">Sắp hạn / Quá hạn</span>
-            <span class="stat-value tier-low" id="statUrgent">0</span>
-            <span class="stat-meta">Trong 3 ngày tới</span>
-          </div>
-        </div>
-
-        <div class="card subjects-card">
-          <div class="section-head">
-            <h2 class="section-title">Tiến độ theo môn học</h2>
-            <span class="section-hint">Nhấn vào môn để lọc nhanh</span>
-          </div>
-          <div class="subject-bars" id="subjectBars"></div>
-        </div>
+      <div>
+        <h2 class="sidebar-group-title">Môn học</h2>
+        <div class="sidebar-subjects" id="subjectBars"></div>
       </div>
-    </section>
 
-    <!-- Toolbar -->
-    <section class="card toolbar" aria-label="Tìm kiếm và lọc bài làm">
-      <div class="toolbar-row">
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="searchInput" class="input" placeholder="Tìm theo tên bài, môn học, ghi chú, đầu việc..." />
-        </div>
-        <select id="subjectFilter" class="select toolbar-select" aria-label="Lọc theo môn học">
-          <option value="all">Tất cả môn học</option>
-        </select>
-        <select id="sortSelect" class="select toolbar-select" aria-label="Sắp xếp bài làm">
-          <option value="updated">Sắp xếp: Mới cập nhật</option>
-          <option value="due">Sắp xếp: Hạn nộp gần nhất</option>
-          <option value="pct_asc">Sắp xếp: Phần trăm tăng dần</option>
-          <option value="pct_desc">Sắp xếp: Phần trăm giảm dần</option>
-          <option value="priority">Sắp xếp: Độ ưu tiên</option>
-        </select>
+      <div class="sidebar-footer">
+        <span>Lưu cục bộ</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnClearAll">Xóa dữ liệu</button>
       </div>
-      <div class="toolbar-row">
-        <div class="status-pills" id="statusPills">
-          <button type="button" class="pill-btn active" data-status="all">Tất cả</button>
-          <button type="button" class="pill-btn" data-status="not_started">Chưa làm (0%)</button>
-          <button type="button" class="pill-btn" data-status="in_progress">Đang làm</button>
-          <button type="button" class="pill-btn" data-status="done">Hoàn thành (100%)</button>
-          <button type="button" class="pill-btn" data-status="overdue">Quá hạn</button>
+    </aside>
+
+    <!-- Main Pane -->
+    <div class="main-pane">
+      <!-- Floating Liquid Glass Pill Topbar -->
+      <header class="floating-topbar">
+        <div class="search-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" placeholder="Tìm bài làm, môn học, đầu việc..." aria-label="Tìm kiếm" />
         </div>
-        <span class="section-hint" id="visibleCountText">0 bài</span>
-      </div>
-    </section>
 
-    <!-- Task List -->
-    <main class="task-list" id="taskList"></main>
+        <div class="topbar-actions">
+          <div class="glass-pill-group">
+            <button type="button" class="pill-group-btn" id="btnExport" title="Tải xuống bản sao lưu JSON">Xuất JSON</button>
+            <span class="pill-divider" aria-hidden="true"></span>
+            <button type="button" class="pill-group-btn" id="btnImport" title="Khôi phục từ file JSON">Nhập JSON</button>
+            <span class="pill-divider" aria-hidden="true"></span>
+            <button type="button" class="pill-group-btn" id="btnCopyReport" title="Sao chép báo cáo tiến độ">Báo cáo</button>
+          </div>
 
-    <!-- Footer -->
-    <footer class="footer-bar">
-      <span>Dữ liệu được lưu cục bộ trong <code>localStorage</code> trên thiết bị này.</span>
-      <button type="button" class="btn btn-ghost btn-sm" id="btnClearAll">Xóa toàn bộ dữ liệu</button>
-    </footer>
+          <button type="button" class="circle-btn" id="btnLighting" title="Cài đặt ánh sáng & kính mờ" aria-label="Cài đặt ánh sáng & kính mờ">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+
+          <button type="button" class="circle-btn" id="btnTheme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
+
+          <button type="button" class="btn btn-primary" id="btnAddTask">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Thêm bài làm
+          </button>
+          <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+        </div>
+      </header>
+
+      <!-- Hero Dashboard -->
+      <section class="dashboard-grid" aria-label="Tổng quan tiến độ">
+        <div class="card ring-card">
+          <div class="ring-layer-1">
+            <div class="ring-layer-2">
+              <div class="ring-wrap">
+                <svg class="ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ringPastelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#38bdf8" />
+                      <stop offset="52%" stop-color="#818cf8" />
+                      <stop offset="100%" stop-color="#f472b6" />
+                    </linearGradient>
+                    <linearGradient id="ringDoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#34d399" />
+                      <stop offset="100%" stop-color="#10b981" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-bg" cx="70" cy="70" r="56"></circle>
+                  <circle class="ring-fg" id="ringCircle" cx="70" cy="70" r="56" stroke-dasharray="351.86" stroke-dashoffset="351.86"></circle>
+                </svg>
+                <div class="ring-center">
+                  <div class="ring-value" id="overallPercentText">0%</div>
+                  <div class="ring-label">Tiến độ chung</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ring-sub" id="overallSubText">0 / 0 bài hoàn thành 100%</div>
+        </div>
+
+        <div class="dashboard-right">
+          <div class="stats-grid">
+            <div class="card stat-card">
+              <span class="stat-label">Tiến độ trung bình</span>
+              <span class="stat-value" id="statAvg">0%</span>
+              <span class="stat-meta" id="statTotalTasks">0 bài tập</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-label">Hoàn thành 100%</span>
+              <span class="stat-value tier-done" id="statDone">0</span>
+              <span class="stat-meta" id="statDonePct">0% số bài</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-label">Đang thực hiện</span>
+              <span class="stat-value tier-mid" id="statInProgress">0</span>
+              <span class="stat-meta" id="statNotStarted">0 bài chưa làm</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-label">Sắp hạn / Quá hạn</span>
+              <span class="stat-value tier-low" id="statUrgent">0</span>
+              <span class="stat-meta">Trong 3 ngày tới</span>
+            </div>
+          </div>
+
+          <div class="card filter-strip">
+            <span class="section-hint" id="visibleCountText">0 bài</span>
+            <div class="filter-controls">
+              <select id="subjectFilter" class="select toolbar-select" aria-label="Lọc theo môn học">
+                <option value="all">Tất cả môn học</option>
+              </select>
+              <select id="sortSelect" class="select toolbar-select" aria-label="Sắp xếp bài làm">
+                <option value="updated">Sắp xếp: Mới cập nhật</option>
+                <option value="due">Sắp xếp: Hạn nộp gần nhất</option>
+                <option value="pct_asc">Sắp xếp: Phần trăm tăng dần</option>
+                <option value="pct_desc">Sắp xếp: Phần trăm giảm dần</option>
+                <option value="priority">Sắp xếp: Độ ưu tiên</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Task Cards -->
+      <main class="task-list" id="taskList"></main>
+    </div>
   </div>
+
+  <!-- Floating Lighting & Glass Panel -->
+  <aside class="light-panel hidden" id="lightPanel" aria-label="Cài đặt ánh sáng theo trỏ chuột và kính mờ">
+    <div class="light-panel-head">
+      <h2 class="light-panel-title">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+        Ánh sáng &amp; Kính mờ
+      </h2>
+      <button type="button" class="btn btn-ghost btn-icon" id="btnCloseLightPanel" aria-label="Đóng bảng ánh sáng">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="light-section">
+      <label class="light-check-row">
+        <span>Bật ánh sáng theo trỏ chuột</span>
+        <input type="checkbox" id="togglePointerLight" checked />
+      </label>
+    </div>
+
+    <div class="light-section">
+      <div class="light-row-head">
+        <label for="lightIntensity">Cường độ ánh sáng rọi</label>
+        <span class="light-readout" id="lightIntensityText">100%</span>
+      </div>
+      <input type="range" id="lightIntensity" class="light-slider" min="0" max="150" value="100" />
+    </div>
+
+    <div class="light-section">
+      <div class="light-row-head">
+        <label for="lightRadius">Bán kính vùng sáng</label>
+        <span class="light-readout" id="lightRadiusText">260px</span>
+      </div>
+      <input type="range" id="lightRadius" class="light-slider" min="140" max="440" value="260" />
+    </div>
+
+    <div class="light-section">
+      <div class="light-row-head">
+        <label for="lightBorderGlow">Độ sáng viền kính bắt sáng</label>
+        <span class="light-readout" id="lightBorderGlowText">100%</span>
+      </div>
+      <input type="range" id="lightBorderGlow" class="light-slider" min="0" max="150" value="100" />
+    </div>
+
+    <div class="light-section">
+      <div class="light-row-head">
+        <span>Màu ánh sáng rọi</span>
+      </div>
+      <div class="color-swatches" id="lightSwatches">
+        <button type="button" class="swatch-btn" data-color="#ffffff" style="background:#ffffff; color:#ffffff;" title="Trắng ngọc"></button>
+        <button type="button" class="swatch-btn" data-color="#7dd3fc" style="background:#7dd3fc; color:#7dd3fc;" title="Xanh pastel"></button>
+        <button type="button" class="swatch-btn" data-color="#f9a8d4" style="background:#f9a8d4; color:#f9a8d4;" title="Hồng sakura"></button>
+        <button type="button" class="swatch-btn" data-color="#c4b5fd" style="background:#c4b5fd; color:#c4b5fd;" title="Tím oải hương"></button>
+        <button type="button" class="swatch-btn" data-color="#fde68a" style="background:#fde68a; color:#fde68a;" title="Kem nắng"></button>
+        <input type="color" id="lightColorPicker" class="color-picker-input" value="#ffffff" title="Chọn màu ánh sáng tùy ý" aria-label="Chọn màu ánh sáng tùy ý" />
+      </div>
+    </div>
+
+    <div class="light-section">
+      <div class="light-row-head">
+        <label for="lightDepth">Độ nổi chiều sâu</label>
+        <span class="light-readout" id="lightDepthText">100%</span>
+      </div>
+      <input type="range" id="lightDepth" class="light-slider" min="0" max="150" value="100" />
+    </div>
+
+    <div class="light-section">
+      <div class="light-row-head">
+        <label for="lightBlur">Độ mờ kính (Frosted Glass)</label>
+        <span class="light-readout" id="lightBlurText">22px</span>
+      </div>
+      <input type="range" id="lightBlur" class="light-slider" min="6" max="36" value="22" />
+    </div>
+
+    <div class="light-section">
+      <label class="light-check-row">
+        <span>Nghiêng nhẹ 3D theo chuột</span>
+        <input type="checkbox" id="toggleTilt3d" checked />
+      </label>
+      <label class="light-check-row">
+        <span>Lan ánh sáng sang ô lân cận</span>
+        <input type="checkbox" id="toggleProximity" checked />
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-sm" id="btnResetLighting" style="width:100%;">Đặt lại mặc định</button>
+  </aside>
 
   <!-- Add / Edit Modal -->
   <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
@@ -1304,9 +1784,23 @@
       const STORAGE_KEY = "study_progress_tracker_v1";
       const RING_CIRCUMFERENCE = 2 * Math.PI * 56; // 351.858...
 
+      const DEFAULT_LIGHTING = {
+        lightingVersion: 3,
+        pointerLight: true,
+        intensity: 100,
+        radius: 260,
+        borderGlow: 100,
+        depth: 100,
+        blur: 22,
+        colorHex: "#ffffff",
+        tilt3d: true,
+        proximity: true
+      };
+
       const state = {
         schemaVersion: 1,
         theme: "light",
+        lighting: { ...DEFAULT_LIGHTING },
         tasks: [],
         filters: {
           search: "",
@@ -1528,11 +2022,33 @@
       }
 
       // ---------- Storage ----------
+      function sanitizeLighting(raw) {
+        if (!raw || typeof raw !== "object" || raw.lightingVersion !== 3) {
+          return { ...DEFAULT_LIGHTING };
+        }
+        const hex = typeof raw.colorHex === "string" && /^#[0-9a-fA-F]{6}$/.test(raw.colorHex)
+          ? raw.colorHex.toLowerCase()
+          : DEFAULT_LIGHTING.colorHex;
+        return {
+          lightingVersion: 3,
+          pointerLight: raw.pointerLight !== undefined ? Boolean(raw.pointerLight) : DEFAULT_LIGHTING.pointerLight,
+          intensity: Math.round(clamp(raw.intensity ?? DEFAULT_LIGHTING.intensity, 0, 150)),
+          radius: Math.round(clamp(raw.radius ?? DEFAULT_LIGHTING.radius, 140, 440)),
+          borderGlow: Math.round(clamp(raw.borderGlow ?? DEFAULT_LIGHTING.borderGlow, 0, 150)),
+          depth: Math.round(clamp(raw.depth ?? DEFAULT_LIGHTING.depth, 0, 150)),
+          blur: Math.round(clamp(raw.blur ?? DEFAULT_LIGHTING.blur, 6, 36)),
+          colorHex: hex,
+          tilt3d: raw.tilt3d !== undefined ? Boolean(raw.tilt3d) : DEFAULT_LIGHTING.tilt3d,
+          proximity: raw.proximity !== undefined ? Boolean(raw.proximity) : DEFAULT_LIGHTING.proximity
+        };
+      }
+
       function saveState() {
         try {
           const payload = {
             schemaVersion: 1,
             theme: state.theme,
+            lighting: state.lighting,
             tasks: state.tasks
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
@@ -1552,6 +2068,7 @@
           const parsed = JSON.parse(rawStr);
           if (parsed && typeof parsed === "object") {
             state.theme = parsed.theme === "dark" ? "dark" : "light";
+            state.lighting = sanitizeLighting(parsed.lighting);
             if (Array.isArray(parsed.tasks)) {
               state.tasks = parsed.tasks.map(sanitizeTask).filter(Boolean);
             }
@@ -1559,6 +2076,87 @@
         } catch (err) {
           state.tasks = [];
         }
+      }
+
+      // ---------- Lighting & Frosted Glass Engine ----------
+      const CURSOR_TARGETS = ".card, .glass-sidebar, .glass-pill-group, .circle-btn, .search-pill";
+
+      function hexToRgbTuple(hex) {
+        const clean = String(hex || "#ffffff").replace("#", "");
+        if (!/^[0-9a-fA-F]{6}$/.test(clean)) return "255, 255, 255";
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        return `${r}, ${g}, ${b}`;
+      }
+
+      function clearAllCardLighting() {
+        document.querySelectorAll(CURSOR_TARGETS).forEach((el) => {
+          el.style.setProperty("--lit-opacity", "0");
+          el.style.setProperty("--border-lit", "0");
+          el.style.transform = "";
+        });
+      }
+
+      function applyLighting() {
+        const l = state.lighting;
+        const rgb = hexToRgbTuple(l.colorHex);
+        const root = document.documentElement.style;
+        root.setProperty("--light-rgb", rgb);
+        if (state.theme === "light" && l.colorHex.toLowerCase() === "#ffffff") {
+          root.setProperty("--light-border-rgb", "129, 140, 248");
+        } else {
+          root.setProperty("--light-border-rgb", rgb);
+        }
+        root.setProperty("--light-intensity", (clamp(l.intensity, 0, 150) / 100).toFixed(2));
+        root.setProperty("--spot-radius", clamp(l.radius, 140, 440) + "px");
+        root.setProperty("--border-glow", (clamp(l.borderGlow, 0, 150) / 100).toFixed(2));
+        root.setProperty("--depth", (clamp(l.depth, 0, 150) / 100).toFixed(2));
+        root.setProperty("--glass-blur", clamp(l.blur, 6, 36) + "px");
+        root.setProperty("--pointer-alpha", l.pointerLight ? "1" : "0");
+
+        if (!l.pointerLight) {
+          clearAllCardLighting();
+        }
+
+        const intensityInput = document.getElementById("lightIntensity");
+        const intensityText = document.getElementById("lightIntensityText");
+        if (intensityInput) intensityInput.value = String(l.intensity);
+        if (intensityText) intensityText.textContent = l.intensity + "%";
+
+        const radiusInput = document.getElementById("lightRadius");
+        const radiusText = document.getElementById("lightRadiusText");
+        if (radiusInput) radiusInput.value = String(l.radius);
+        if (radiusText) radiusText.textContent = l.radius + "px";
+
+        const borderGlowInput = document.getElementById("lightBorderGlow");
+        const borderGlowText = document.getElementById("lightBorderGlowText");
+        if (borderGlowInput) borderGlowInput.value = String(l.borderGlow);
+        if (borderGlowText) borderGlowText.textContent = l.borderGlow + "%";
+
+        const depthInput = document.getElementById("lightDepth");
+        const depthText = document.getElementById("lightDepthText");
+        if (depthInput) depthInput.value = String(l.depth);
+        if (depthText) depthText.textContent = l.depth + "%";
+
+        const blurInput = document.getElementById("lightBlur");
+        const blurText = document.getElementById("lightBlurText");
+        if (blurInput) blurInput.value = String(l.blur);
+        if (blurText) blurText.textContent = l.blur + "px";
+
+        const colorPicker = document.getElementById("lightColorPicker");
+        if (colorPicker) colorPicker.value = l.colorHex;
+
+        document.querySelectorAll("#lightSwatches .swatch-btn").forEach((sw) => {
+          sw.classList.toggle("active", (sw.dataset.color || "").toLowerCase() === l.colorHex.toLowerCase());
+        });
+
+        const ptrChk = document.getElementById("togglePointerLight");
+        if (ptrChk) ptrChk.checked = Boolean(l.pointerLight);
+        const tiltChk = document.getElementById("toggleTilt3d");
+        if (tiltChk) tiltChk.checked = Boolean(l.tilt3d);
+        const proxChk = document.getElementById("toggleProximity");
+        if (proxChk) proxChk.checked = Boolean(l.proximity);
       }
 
       // ---------- Theme ----------
@@ -1671,12 +2269,10 @@
         ringCircle.style.strokeDashoffset = String(offset);
         ringCircle.style.stroke =
           tier === "done"
-            ? "var(--tier-done)"
-            : tier === "mid"
-              ? "var(--tier-mid)"
-              : tier === "low"
-                ? "var(--tier-low)"
-                : "var(--tier-zero)";
+            ? "url(#ringDoneGrad)"
+            : tier === "zero"
+              ? "var(--tier-zero)"
+              : "url(#ringPastelGrad)";
 
         const overallEl = document.getElementById("overallPercentText");
         overallEl.textContent = overallDisplay;
@@ -1693,10 +2289,9 @@
         document.getElementById("statNotStarted").textContent = `${m.notStartedCount} bài chưa làm`;
         document.getElementById("statUrgent").textContent = String(m.urgentCount);
 
-        // Subject breakdown
         const barsEl = document.getElementById("subjectBars");
         if (m.subjects.length === 0) {
-          barsEl.innerHTML = '<div class="section-hint">Chưa có bài làm nào để thống kê theo môn.</div>';
+          barsEl.innerHTML = '<div class="section-hint" style="padding:4px 8px;">Chưa có môn học nào.</div>';
         } else {
           barsEl.innerHTML = m.subjects
             .map((s) => {
@@ -1718,7 +2313,6 @@
             .join("");
         }
 
-        // Sync subject filter & datalist
         const subjectFilter = document.getElementById("subjectFilter");
         const prevVal = state.filters.subject;
         const subjectNames = m.subjects.map((s) => s.name);
@@ -1953,7 +2547,7 @@
           listEl.innerHTML = `
             <div class="empty-state">
               <h3>Không tìm thấy bài làm phù hợp</h3>
-              <p>Thử xóa từ khóa tìm kiếm hoặc chuyển bộ lọc về "Tất cả".</p>
+              <p>Thử xóa từ khóa tìm kiếm hoặc chuyển bộ lọc về "Tất cả bài".</p>
               <button type="button" class="btn" id="btnResetFilters">Xóa bộ lọc</button>
             </div>
           `;
@@ -2058,7 +2652,6 @@
             .split(/\r?\n/)
             .map((line) => line.trim())
             .filter(Boolean);
-          // Preserve done status for matching text when editing
           const prevDoneByText = new Map();
           state.editingSubtasksSnapshot.forEach((s) => {
             if (!prevDoneByText.has(s.text)) prevDoneByText.set(s.text, s.done);
@@ -2313,6 +2906,7 @@
         document.getElementById("btnTheme").addEventListener("click", () => {
           state.theme = state.theme === "dark" ? "light" : "dark";
           applyTheme();
+          applyLighting();
           saveState();
         });
 
@@ -2355,7 +2949,6 @@
           );
         });
 
-        // Subject breakdown click filter
         document.getElementById("subjectBars").addEventListener("click", (e) => {
           const item = e.target.closest(".subject-item");
           if (!item) return;
@@ -2364,7 +2957,6 @@
           renderAll();
         });
 
-        // Toolbar filters
         document.getElementById("searchInput").addEventListener("input", (e) => {
           state.filters.search = e.target.value;
           renderTaskList();
@@ -2387,7 +2979,6 @@
           renderTaskList();
         });
 
-        // Task list event delegation
         const taskListEl = document.getElementById("taskList");
 
         taskListEl.addEventListener("click", (e) => {
@@ -2528,13 +3119,172 @@
           if (e.key === "Escape") {
             closeTaskModal();
             document.getElementById("confirmModal").classList.remove("open");
+            document.getElementById("lightPanel").classList.add("hidden");
+            document.getElementById("btnLighting").classList.remove("is-active");
           }
+        });
+
+        // ---------- Lighting & Frosted Glass Controls ----------
+        const lightPanel = document.getElementById("lightPanel");
+        const btnLighting = document.getElementById("btnLighting");
+        btnLighting.addEventListener("click", () => {
+          const isHidden = lightPanel.classList.toggle("hidden");
+          btnLighting.classList.toggle("is-active", !isHidden);
+        });
+        document.getElementById("btnCloseLightPanel").addEventListener("click", () => {
+          lightPanel.classList.add("hidden");
+          btnLighting.classList.remove("is-active");
+        });
+
+        document.getElementById("lightIntensity").addEventListener("input", (e) => {
+          state.lighting.intensity = Number(e.target.value);
+          applyLighting();
+        });
+        document.getElementById("lightIntensity").addEventListener("change", saveState);
+
+        document.getElementById("lightRadius").addEventListener("input", (e) => {
+          state.lighting.radius = Number(e.target.value);
+          applyLighting();
+        });
+        document.getElementById("lightRadius").addEventListener("change", saveState);
+
+        document.getElementById("lightBorderGlow").addEventListener("input", (e) => {
+          state.lighting.borderGlow = Number(e.target.value);
+          applyLighting();
+        });
+        document.getElementById("lightBorderGlow").addEventListener("change", saveState);
+
+        document.getElementById("lightDepth").addEventListener("input", (e) => {
+          state.lighting.depth = Number(e.target.value);
+          applyLighting();
+        });
+        document.getElementById("lightDepth").addEventListener("change", saveState);
+
+        document.getElementById("lightBlur").addEventListener("input", (e) => {
+          state.lighting.blur = Number(e.target.value);
+          applyLighting();
+        });
+        document.getElementById("lightBlur").addEventListener("change", saveState);
+
+        document.getElementById("lightSwatches").addEventListener("click", (e) => {
+          const sw = e.target.closest(".swatch-btn");
+          if (!sw) return;
+          state.lighting.colorHex = sw.dataset.color;
+          applyLighting();
+          saveState();
+        });
+        document.getElementById("lightColorPicker").addEventListener("input", (e) => {
+          state.lighting.colorHex = e.target.value;
+          applyLighting();
+        });
+        document.getElementById("lightColorPicker").addEventListener("change", saveState);
+
+        document.getElementById("togglePointerLight").addEventListener("change", (e) => {
+          state.lighting.pointerLight = e.target.checked;
+          applyLighting();
+          saveState();
+        });
+        document.getElementById("toggleTilt3d").addEventListener("change", (e) => {
+          state.lighting.tilt3d = e.target.checked;
+          if (!state.lighting.tilt3d) {
+            document.querySelectorAll(".task-card, .ring-card, .stat-card").forEach((el) => {
+              el.style.transform = "";
+            });
+          }
+          saveState();
+        });
+        document.getElementById("toggleProximity").addEventListener("change", (e) => {
+          state.lighting.proximity = e.target.checked;
+          saveState();
+        });
+
+        document.getElementById("btnResetLighting").addEventListener("click", () => {
+          state.lighting = { ...DEFAULT_LIGHTING };
+          applyLighting();
+          saveState();
+          showToast("Đã đặt lại ánh sáng & kính mờ mặc định.");
+        });
+
+        // Cursor-Following Optical Light & Soft 3D Micro-Tilt (rAF-throttled)
+        let pendingPointerEvent = null;
+        let pointerRafId = 0;
+
+        function processCursorLighting() {
+          pointerRafId = 0;
+          const e = pendingPointerEvent;
+          if (!e || !state.lighting.pointerLight) return;
+
+          const cx = e.clientX;
+          const cy = e.clientY;
+          document.documentElement.style.setProperty("--global-mx", cx + "px");
+          document.documentElement.style.setProperty("--global-my", cy + "px");
+
+          const proxMargin = state.lighting.proximity ? 140 : 0;
+          const tiltOn = state.lighting.tilt3d && state.lighting.depth > 0 && e.pointerType === "mouse";
+          const draggingRange = e.target && e.target.tagName === "INPUT" && e.target.type === "range";
+          const depthScale = clamp(state.lighting.depth, 0, 150) / 100;
+
+          document.querySelectorAll(CURSOR_TARGETS).forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            const x = cx - rect.left;
+            const y = cy - rect.top;
+            const inside = x >= 0 && x <= rect.width && y >= 0 && y <= rect.height;
+
+            if (inside) {
+              el.style.setProperty("--mx", x.toFixed(1) + "px");
+              el.style.setProperty("--my", y.toFixed(1) + "px");
+              el.style.setProperty("--lit-opacity", "1");
+              el.style.setProperty("--border-lit", "1");
+
+              if (tiltOn && el.matches(".task-card, .ring-card, .stat-card") && !draggingRange) {
+                const nx = clamp((x / Math.max(1, rect.width) - 0.5) * 2, -1, 1);
+                const ny = clamp((y / Math.max(1, rect.height) - 0.5) * 2, -1, 1);
+                const maxDeg = 2.6 * depthScale;
+                const rx = (-ny * maxDeg).toFixed(2);
+                const ry = (nx * maxDeg).toFixed(2);
+                el.style.transform = `perspective(980px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+              } else if (el.style.transform) {
+                el.style.transform = "";
+              }
+            } else if (
+              proxMargin > 0 &&
+              x >= -proxMargin &&
+              x <= rect.width + proxMargin &&
+              y >= -proxMargin &&
+              y <= rect.height + proxMargin
+            ) {
+              el.style.setProperty("--mx", x.toFixed(1) + "px");
+              el.style.setProperty("--my", y.toFixed(1) + "px");
+              el.style.setProperty("--lit-opacity", "0");
+              el.style.setProperty("--border-lit", "0.8");
+              if (el.style.transform) el.style.transform = "";
+            } else {
+              el.style.setProperty("--lit-opacity", "0");
+              el.style.setProperty("--border-lit", "0");
+              if (el.style.transform) el.style.transform = "";
+            }
+          });
+        }
+
+        document.addEventListener("pointermove", (e) => {
+          if (!state.lighting.pointerLight) return;
+          pendingPointerEvent = e;
+          if (!pointerRafId) {
+            pointerRafId = requestAnimationFrame(processCursorLighting);
+          }
+        });
+
+        document.documentElement.addEventListener("pointerleave", () => {
+          document.documentElement.style.setProperty("--global-mx", "-999px");
+          document.documentElement.style.setProperty("--global-my", "-999px");
+          clearAllCardLighting();
         });
       }
 
       // ---------- Init ----------
       loadState();
       applyTheme();
+      applyLighting();
       bindEvents();
       renderAll();
     })();
