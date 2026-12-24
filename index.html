@@ -1380,6 +1380,460 @@
 
     .hidden { display: none !important; }
 
+    /* Timetable / Schedule View */
+    .view-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .schedule-view {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .schedule-header {
+      padding: 15px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: var(--radius);
+    }
+
+    .schedule-title-block h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .schedule-title-block p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+    }
+
+    .schedule-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timetable-card {
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .timetable-board {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .time-axis {
+      width: 46px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .time-axis-spacer {
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .time-axis-ticks {
+      position: relative;
+      height: 500px;
+    }
+
+    .time-tick {
+      position: absolute;
+      right: 4px;
+      transform: translateY(-50%);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .days-track {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .day-col {
+      flex: 1 1 0%;
+      min-width: 0;
+      order: 0;
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: flex 0.36s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .day-col:hover {
+      border-color: rgba(129, 140, 248, 0.45);
+    }
+
+    .day-col.is-expanded {
+      order: -1;
+      flex: 12 1 0%;
+      min-width: 340px;
+      background: var(--surface-strong);
+      border-color: rgba(129, 140, 248, 0.58);
+      box-shadow: 0 10px 26px var(--glass-shadow-soft), inset 0 1.5px 1px rgba(255, 255, 255, var(--rim-hi));
+    }
+
+    .day-col.is-pushed {
+      order: 1;
+      flex: 1 1 0%;
+      min-width: 44px;
+      cursor: pointer;
+    }
+
+    .day-col.is-pushed:hover {
+      background: var(--surface-hover);
+      border-color: rgba(129, 140, 248, 0.65);
+    }
+
+    .day-col-head {
+      height: 44px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .day-col.is-expanded .day-col-head {
+      justify-content: space-between;
+      padding: 0 14px;
+      cursor: default;
+    }
+
+    .day-name-full {
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .day-col.is-expanded .day-name-full {
+      font-size: 0.96rem;
+    }
+
+    .day-name-short {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .day-col.is-pushed .day-col-head {
+      flex-direction: column;
+      gap: 2px;
+      padding: 4px 2px;
+    }
+
+    .day-col.is-pushed .day-name-full {
+      display: none;
+    }
+
+    .day-col.is-pushed .day-name-short {
+      display: inline;
+    }
+
+    .day-count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--tier-mid);
+    }
+
+    .day-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .day-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .day-timeline {
+      position: relative;
+      height: 500px;
+      flex-shrink: 0;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(12.5% - 1px),
+        rgba(148, 163, 184, 0.16) calc(12.5% - 1px),
+        rgba(148, 163, 184, 0.16) 12.5%
+      );
+      cursor: pointer;
+    }
+
+    .sch-block {
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      border-radius: 10px;
+      padding: 4px 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      cursor: pointer;
+    }
+
+    .sch-block:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+      z-index: 3;
+    }
+
+    .sch-block-time {
+      font-size: 0.65rem;
+      font-weight: 700;
+      opacity: 0.85;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sch-block-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.2;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      word-break: break-word;
+    }
+
+    .day-mini-bar {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
+    }
+
+    .day-detail-body {
+      height: 500px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sch-detail-card {
+      border-radius: 16px;
+      padding: 13px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sch-detail-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sch-detail-time {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sch-duration-pill {
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.62);
+      color: inherit;
+    }
+
+    [data-theme="dark"] .sch-duration-pill {
+      background: rgba(15, 23, 42, 0.42);
+    }
+
+    .sch-detail-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .sch-detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.79rem;
+      opacity: 0.9;
+    }
+
+    .sch-room-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .sch-room-pill {
+      background: rgba(15, 23, 42, 0.42);
+    }
+
+    .sch-detail-note {
+      margin: 0;
+      font-size: 0.83rem;
+      opacity: 0.88;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .sch-detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .sch-empty {
+      margin: auto;
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Schedule Pastel Color Themes */
+    .sch-c-sky { background: rgba(186, 230, 253, 0.78); color: #0c4a6e; }
+    .sch-c-lavender { background: rgba(221, 214, 254, 0.82); color: #3730a3; }
+    .sch-c-sakura { background: rgba(251, 207, 232, 0.80); color: #831843; }
+    .sch-c-mint { background: rgba(167, 243, 208, 0.78); color: #064e3b; }
+    .sch-c-amber { background: rgba(253, 230, 138, 0.82); color: #78350f; }
+
+    [data-theme="dark"] .sch-c-sky { background: rgba(14, 165, 233, 0.28); color: #e0f2fe; border-color: rgba(125, 211, 252, 0.35); }
+    [data-theme="dark"] .sch-c-lavender { background: rgba(129, 140, 248, 0.28); color: #e0e7ff; border-color: rgba(165, 180, 252, 0.35); }
+    [data-theme="dark"] .sch-c-sakura { background: rgba(244, 114, 182, 0.26); color: #fce7f3; border-color: rgba(249, 168, 212, 0.35); }
+    [data-theme="dark"] .sch-c-mint { background: rgba(52, 211, 153, 0.25); color: #d1fae5; border-color: rgba(110, 231, 183, 0.35); }
+    [data-theme="dark"] .sch-c-amber { background: rgba(251, 191, 36, 0.25); color: #fef3c7; border-color: rgba(252, 211, 77, 0.35); }
+
+    /* Bottom Day Selector Dock */
+    .schedule-bottom-bar {
+      padding: 10px 14px;
+      border-radius: 999px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .day-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .day-nav-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .day-nav-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.16);
+    }
+
+    .day-nav-btn .day-dot-count {
+      font-size: 0.7rem;
+      opacity: 0.82;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-nav-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
     @media (max-width: 980px) {
       .app-shell {
         grid-template-columns: 1fr;
@@ -1396,6 +1850,21 @@
       }
       .dashboard-grid {
         grid-template-columns: 1fr;
+      }
+      .schedule-bottom-bar {
+        border-radius: var(--radius-md);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .timetable-card {
+        overflow-x: auto;
+      }
+      .timetable-board {
+        min-width: 620px;
+      }
+      .day-col.is-expanded {
+        min-width: 280px;
       }
     }
 
@@ -1455,6 +1924,10 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
             Quá hạn
           </button>
+          <button type="button" class="pill-btn" data-status="schedule" id="navScheduleBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Thời khóa biểu
+          </button>
         </nav>
       </div>
 
@@ -1501,8 +1974,10 @@
         </div>
       </header>
 
-      <!-- Hero Dashboard -->
-      <section class="dashboard-grid" aria-label="Tổng quan tiến độ">
+      <!-- Tasks View -->
+      <div id="tasksView" class="view-stack">
+        <!-- Hero Dashboard -->
+        <section class="dashboard-grid" aria-label="Tổng quan tiến độ">
         <div class="card ring-card">
           <div class="ring-layer-1">
             <div class="ring-layer-2">
@@ -1574,8 +2049,38 @@
         </div>
       </section>
 
-      <!-- Task Cards -->
-      <main class="task-list" id="taskList"></main>
+        <!-- Task Cards -->
+        <main class="task-list" id="taskList"></main>
+      </div>
+
+      <!-- Schedule / Timetable View -->
+      <section id="scheduleView" class="schedule-view hidden" aria-label="Thời khóa biểu tuần">
+        <div class="card schedule-header">
+          <div class="schedule-title-block">
+            <h2>Lịch học trong tuần</h2>
+            <p id="scheduleSubtitle">0 buổi học • Nhấn chọn một ngày bên dưới để mở rộng chi tiết</p>
+          </div>
+          <div class="schedule-header-actions">
+            <button type="button" class="btn btn-sm hidden" id="btnCollapseDay">Xem cả 7 ngày</button>
+            <button type="button" class="btn btn-primary" id="btnAddSchedule">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Thêm lịch
+            </button>
+          </div>
+        </div>
+
+        <div class="card timetable-card">
+          <div class="timetable-board">
+            <div class="time-axis" aria-hidden="true">
+              <div class="time-axis-spacer"></div>
+              <div class="time-axis-ticks" id="timeAxisTicks"></div>
+            </div>
+            <div class="days-track" id="daysTrack"></div>
+          </div>
+        </div>
+
+        <nav class="card schedule-bottom-bar" id="scheduleDayBar" aria-label="Chọn ngày xem chi tiết"></nav>
+      </section>
     </div>
   </div>
 
@@ -1763,6 +2268,79 @@
     </div>
   </div>
 
+  <!-- Add / Edit Schedule Modal -->
+  <div class="modal-backdrop" id="scheduleModal" role="dialog" aria-modal="true" aria-labelledby="scheduleModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="scheduleModalTitle">Thêm lịch học</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="btnCloseScheduleModal" aria-label="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="scheduleForm" novalidate>
+        <input type="hidden" id="schId" />
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="schTitle">Tên môn / Buổi học *</label>
+            <input type="text" id="schTitle" class="input" list="subjectSuggestions" placeholder="Ví dụ: Giải tích 1" maxlength="100" required />
+          </div>
+
+          <div class="field field-full">
+            <label for="schDay">Thứ trong tuần</label>
+            <select id="schDay" class="select">
+              <option value="0">Thứ 2</option>
+              <option value="1">Thứ 3</option>
+              <option value="2">Thứ 4</option>
+              <option value="3">Thứ 5</option>
+              <option value="4">Thứ 6</option>
+              <option value="5">Thứ 7</option>
+              <option value="6">Chủ nhật</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="schStart">Giờ bắt đầu *</label>
+            <input type="time" id="schStart" class="input" value="07:30" required />
+          </div>
+
+          <div class="field">
+            <label for="schEnd">Giờ kết thúc *</label>
+            <input type="time" id="schEnd" class="input" value="09:15" required />
+          </div>
+
+          <div class="field field-full">
+            <label for="schRoom">Phòng học / Địa điểm</label>
+            <input type="text" id="schRoom" class="input" placeholder="Ví dụ: D9-301 hoặc Học online" maxlength="60" />
+          </div>
+
+          <div class="field field-full">
+            <label>Màu thẻ lịch</label>
+            <div class="color-swatches" id="schColorSwatches">
+              <button type="button" class="swatch-btn active" data-sch-color="sky" style="background:#bae6fd; color:#7dd3fc;" title="Xanh pastel"></button>
+              <button type="button" class="swatch-btn" data-sch-color="lavender" style="background:#ddd6fe; color:#a5b4fc;" title="Tím oải hương"></button>
+              <button type="button" class="swatch-btn" data-sch-color="sakura" style="background:#fbcfe8; color:#f9a8d4;" title="Hồng sakura"></button>
+              <button type="button" class="swatch-btn" data-sch-color="mint" style="background:#a7f3d0; color:#6ee7b7;" title="Xanh bạc hà"></button>
+              <button type="button" class="swatch-btn" data-sch-color="amber" style="background:#fde68a; color:#fcd34d;" title="Vàng kem"></button>
+            </div>
+          </div>
+
+          <div class="field field-full">
+            <label for="schNote">Chi tiết / Ghi chú</label>
+            <textarea id="schNote" class="textarea" rows="3" placeholder="Giảng viên, bài cần chuẩn bị, link lớp học..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-error" id="schFormError" role="alert"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btnCancelScheduleModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu lịch học</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Confirm / Choice Modal -->
   <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <div class="modal modal-sm">
@@ -1797,11 +2375,22 @@
         proximity: true
       };
 
+      const DAY_LABELS = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ nhật"];
+      const DAY_SHORT = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+      const TIMELINE_START_MIN = 6 * 60;  // 06:00
+      const TIMELINE_END_MIN = 22 * 60;   // 22:00
+      const TIMELINE_SPAN_MIN = TIMELINE_END_MIN - TIMELINE_START_MIN;
+      const SCH_COLORS = ["sky", "lavender", "sakura", "mint", "amber"];
+
       const state = {
         schemaVersion: 1,
         theme: "light",
         lighting: { ...DEFAULT_LIGHTING },
+        activeView: "tasks",
+        selectedScheduleDay: null,
+        editingScheduleColor: "sky",
         tasks: [],
+        schedule: [],
         filters: {
           search: "",
           subject: "all",
@@ -2043,13 +2632,107 @@
         };
       }
 
+      // ---------- Schedule Helpers ----------
+      function parseTimeToMins(hhMm) {
+        if (typeof hhMm !== "string") return null;
+        const m = /^(\d{1,2}):(\d{2})$/.exec(hhMm.trim());
+        if (!m) return null;
+        const h = Number(m[1]);
+        const min = Number(m[2]);
+        if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+        return h * 60 + min;
+      }
+
+      function formatDurationVi(startTime, endTime) {
+        const s = parseTimeToMins(startTime);
+        const e = parseTimeToMins(endTime);
+        if (s === null || e === null || e <= s) return "";
+        const diff = e - s;
+        const h = Math.floor(diff / 60);
+        const m = diff % 60;
+        if (h > 0 && m > 0) return `${h}g ${m}p`;
+        if (h > 0) return `${h} giờ`;
+        return `${m} phút`;
+      }
+
+      function sanitizeScheduleItem(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const title = String(raw.title || "").trim();
+        if (!title) return null;
+        const day = Number(raw.day);
+        if (!Number.isInteger(day) || day < 0 || day > 6) return null;
+        const sMins = parseTimeToMins(raw.startTime);
+        const eMins = parseTimeToMins(raw.endTime);
+        if (sMins === null || eMins === null || eMins <= sMins) return null;
+        const pad = (n) => String(n).padStart(2, "0");
+        const startTime = `${pad(Math.floor(sMins / 60))}:${pad(sMins % 60)}`;
+        const endTime = `${pad(Math.floor(eMins / 60))}:${pad(eMins % 60)}`;
+        const color = SCH_COLORS.includes(raw.color) ? raw.color : "sky";
+        return {
+          id: String(raw.id || makeId("sch")),
+          day,
+          title: title.slice(0, 100),
+          startTime,
+          endTime,
+          room: String(raw.room || "").trim().slice(0, 60),
+          note: String(raw.note || "").trim().slice(0, 500),
+          color
+        };
+      }
+
+      function createSeedSchedule() {
+        return [
+          {
+            id: makeId("sch"),
+            day: 0,
+            title: "Tin học đại cương",
+            startTime: "13:30",
+            endTime: "15:30",
+            room: "TC-204",
+            note: "Mang laptop thực hành bài tập C/Python.",
+            color: "sky"
+          },
+          {
+            id: makeId("sch"),
+            day: 1,
+            title: "Giải tích 1",
+            startTime: "08:00",
+            endTime: "10:00",
+            room: "D9-402",
+            note: "Chữa bài tập chương tích phân.",
+            color: "lavender"
+          },
+          {
+            id: makeId("sch"),
+            day: 3,
+            title: "Tiếng Anh chuyên ngành",
+            startTime: "09:30",
+            endTime: "11:15",
+            room: "C7-105",
+            note: "Thuyết trình nhóm ngắn 5 phút.",
+            color: "sakura"
+          },
+          {
+            id: makeId("sch"),
+            day: 4,
+            title: "Thực hành Lập trình",
+            startTime: "15:00",
+            endTime: "17:15",
+            room: "Lab B1-302",
+            note: "Nộp báo cáo cuối buổi.",
+            color: "mint"
+          }
+        ];
+      }
+
       function saveState() {
         try {
           const payload = {
             schemaVersion: 1,
             theme: state.theme,
             lighting: state.lighting,
-            tasks: state.tasks
+            tasks: state.tasks,
+            schedule: state.schedule
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (err) {
@@ -2061,6 +2744,7 @@
         const rawStr = localStorage.getItem(STORAGE_KEY);
         if (rawStr === null) {
           state.tasks = createSeedTasks();
+          state.schedule = createSeedSchedule();
           saveState();
           return;
         }
@@ -2072,9 +2756,15 @@
             if (Array.isArray(parsed.tasks)) {
               state.tasks = parsed.tasks.map(sanitizeTask).filter(Boolean);
             }
+            if (Array.isArray(parsed.schedule)) {
+              state.schedule = parsed.schedule.map(sanitizeScheduleItem).filter(Boolean);
+            } else {
+              state.schedule = [];
+            }
           }
         } catch (err) {
           state.tasks = [];
+          state.schedule = [];
         }
       }
 
@@ -2557,9 +3247,318 @@
         listEl.innerHTML = visible.map(renderTaskCard).join("");
       }
 
+      // ---------- Timetable / Schedule Rendering ----------
+      function renderTimeAxis() {
+        const axisEl = document.getElementById("timeAxisTicks");
+        if (!axisEl) return;
+        const marks = [];
+        for (let h = 6; h <= 22; h += 2) {
+          const pct = ((h * 60 - TIMELINE_START_MIN) / TIMELINE_SPAN_MIN) * 100;
+          const label = String(h).padStart(2, "0") + ":00";
+          marks.push(`<span class="time-tick" style="top: ${pct}%">${label}</span>`);
+        }
+        axisEl.innerHTML = marks.join("");
+      }
+
+      function getFilteredSchedule() {
+        const q = state.activeView === "schedule" ? state.filters.search.trim().toLowerCase() : "";
+        return state.schedule.filter((item) => {
+          if (!q) return true;
+          const hay = `${item.title} ${item.room} ${item.note} ${DAY_LABELS[item.day]}`.toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderSchedule() {
+        renderTimeAxis();
+        const items = getFilteredSchedule();
+        const selected = state.selectedScheduleDay;
+        const totalCount = state.schedule.length;
+
+        const subEl = document.getElementById("scheduleSubtitle");
+        if (subEl) {
+          if (selected !== null) {
+            const cnt = items.filter((i) => i.day === selected).length;
+            subEl.textContent = `Đang mở rộng ${DAY_LABELS[selected]} (${cnt} buổi) • 6 ngày còn lại xếp gọn bên phải`;
+          } else {
+            subEl.textContent = `${totalCount} buổi học trong tuần • Chọn ngày bên dưới để mở rộng chi tiết`;
+          }
+        }
+
+        const collapseBtn = document.getElementById("btnCollapseDay");
+        if (collapseBtn) collapseBtn.classList.toggle("hidden", selected === null);
+
+        const trackEl = document.getElementById("daysTrack");
+        if (trackEl) {
+          trackEl.innerHTML = DAY_LABELS.map((label, dayIdx) => {
+            const dayItems = items
+              .filter((i) => i.day === dayIdx)
+              .sort((a, b) => (parseTimeToMins(a.startTime) || 0) - (parseTimeToMins(b.startTime) || 0));
+            const isExpanded = selected === dayIdx;
+            const isPushed = selected !== null && selected !== dayIdx;
+            const cls = isExpanded ? "day-col is-expanded" : isPushed ? "day-col is-pushed" : "day-col";
+
+            if (isExpanded) {
+              const cardsHtml = dayItems.length === 0
+                ? `<div class="sch-empty">
+                    <p style="margin:0;font-size:0.9rem;">Chưa có lịch học cho ${label}.</p>
+                    <button type="button" class="btn btn-sm" data-sch-action="add-for-day" data-day="${dayIdx}">+ Thêm lịch cho ${label}</button>
+                  </div>`
+                : dayItems
+                    .map((it) => {
+                      const dur = formatDurationVi(it.startTime, it.endTime);
+                      return `
+                        <article class="sch-detail-card sch-c-${escapeHtml(it.color)}">
+                          <div class="sch-detail-top">
+                            <div class="sch-detail-time">
+                              <span>${escapeHtml(it.startTime)} – ${escapeHtml(it.endTime)}</span>
+                              ${dur ? `<span class="sch-duration-pill">${dur}</span>` : ""}
+                            </div>
+                            <div class="sch-detail-actions">
+                              <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;color:inherit;" data-sch-action="edit" data-sch-id="${escapeHtml(it.id)}" title="Sửa lịch" aria-label="Sửa lịch">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                              </button>
+                              <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;color:inherit;" data-sch-action="delete" data-sch-id="${escapeHtml(it.id)}" title="Xóa lịch" aria-label="Xóa lịch">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                              </button>
+                            </div>
+                          </div>
+                          <h3 class="sch-detail-title">${escapeHtml(it.title)}</h3>
+                          ${it.room ? `<div class="sch-detail-meta"><span class="sch-room-pill">Phòng: ${escapeHtml(it.room)}</span></div>` : ""}
+                          ${it.note ? `<p class="sch-detail-note">${escapeHtml(it.note)}</p>` : ""}
+                        </article>
+                      `;
+                    })
+                    .join("");
+
+              return `
+                <div class="${cls}" data-day="${dayIdx}">
+                  <div class="day-col-head">
+                    <div class="day-head-left">
+                      <span class="day-name-full">${label}</span>
+                      <span class="day-count-pill">${dayItems.length}</span>
+                    </div>
+                    <div class="day-head-actions">
+                      <button type="button" class="btn btn-sm" data-sch-action="add-for-day" data-day="${dayIdx}">+ Thêm buổi</button>
+                      <button type="button" class="btn btn-ghost btn-sm" data-sch-action="collapse">Thu gọn</button>
+                    </div>
+                  </div>
+                  <div class="day-detail-body">${cardsHtml}</div>
+                </div>
+              `;
+            }
+
+            if (isPushed) {
+              const miniBars = dayItems
+                .map((it) => {
+                  const s = clamp(parseTimeToMins(it.startTime) ?? TIMELINE_START_MIN, TIMELINE_START_MIN, TIMELINE_END_MIN);
+                  const e = clamp(parseTimeToMins(it.endTime) ?? (s + 60), s + 25, TIMELINE_END_MIN);
+                  const topPct = ((s - TIMELINE_START_MIN) / TIMELINE_SPAN_MIN) * 100;
+                  const hPct = Math.max(((e - s) / TIMELINE_SPAN_MIN) * 100, 3.6);
+                  const tip = `${it.startTime}–${it.endTime} · ${it.title}${it.room ? " (" + it.room + ")" : ""}`;
+                  return `<div class="day-mini-bar sch-c-${escapeHtml(it.color)}" style="top:${topPct.toFixed(2)}%;height:${hPct.toFixed(2)}%;" title="${escapeHtml(tip)}" data-sch-action="select-day" data-day="${dayIdx}"></div>`;
+                })
+                .join("");
+
+              return `
+                <div class="${cls}" data-day="${dayIdx}" data-sch-action="select-day" title="Nhấn để mở chi tiết ${label}">
+                  <div class="day-col-head">
+                    <span class="day-name-full">${label}</span>
+                    <span class="day-name-short">${DAY_SHORT[dayIdx]}</span>
+                    ${dayItems.length ? `<span class="day-count-pill">${dayItems.length}</span>` : ""}
+                  </div>
+                  <div class="day-timeline">${miniBars}</div>
+                </div>
+              `;
+            }
+
+            // Equal 7-day vertical view
+            const blocksHtml = dayItems
+              .map((it) => {
+                const s = clamp(parseTimeToMins(it.startTime) ?? TIMELINE_START_MIN, TIMELINE_START_MIN, TIMELINE_END_MIN);
+                const e = clamp(parseTimeToMins(it.endTime) ?? (s + 60), s + 40, TIMELINE_END_MIN);
+                const topPct = ((s - TIMELINE_START_MIN) / TIMELINE_SPAN_MIN) * 100;
+                const hPct = Math.max(((e - s) / TIMELINE_SPAN_MIN) * 100, 6.8);
+                const tip = `${it.startTime}–${it.endTime} · ${it.title}${it.room ? " (" + it.room + ")" : ""}`;
+                return `
+                  <div class="sch-block sch-c-${escapeHtml(it.color)}" style="top:${topPct.toFixed(2)}%;height:${hPct.toFixed(2)}%;" title="${escapeHtml(tip)}" data-sch-action="select-day" data-day="${dayIdx}">
+                    <span class="sch-block-time">${escapeHtml(it.startTime)}–${escapeHtml(it.endTime)}</span>
+                    <span class="sch-block-title">${escapeHtml(it.title)}</span>
+                  </div>
+                `;
+              })
+              .join("");
+
+            return `
+              <div class="${cls}" data-day="${dayIdx}">
+                <div class="day-col-head" data-sch-action="select-day" data-day="${dayIdx}" title="Nhấn để mở rộng ${label}">
+                  <span class="day-name-full">${label}</span>
+                  ${dayItems.length ? `<span class="day-count-pill">${dayItems.length}</span>` : ""}
+                </div>
+                <div class="day-timeline" data-sch-action="select-day" data-day="${dayIdx}">${blocksHtml}</div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        const barEl = document.getElementById("scheduleDayBar");
+        if (barEl) {
+          const btns = DAY_LABELS.map((label, dayIdx) => {
+            const cnt = items.filter((i) => i.day === dayIdx).length;
+            const active = selected === dayIdx;
+            return `<button type="button" class="day-nav-btn ${active ? "active" : ""}" data-day="${dayIdx}">${label}${cnt ? ` <span class="day-dot-count">(${cnt})</span>` : ""}</button>`;
+          }).join("");
+          barEl.innerHTML =
+            btns +
+            `<span class="day-nav-sep" aria-hidden="true"></span>` +
+            `<button type="button" class="day-nav-btn ${selected === null ? "active" : ""}" data-day="all">Cả 7 ngày</button>`;
+        }
+      }
+
+      function setActiveView(view) {
+        state.activeView = view === "schedule" ? "schedule" : "tasks";
+        const tasksView = document.getElementById("tasksView");
+        const scheduleView = document.getElementById("scheduleView");
+        if (tasksView) tasksView.classList.toggle("hidden", state.activeView !== "tasks");
+        if (scheduleView) scheduleView.classList.toggle("hidden", state.activeView !== "schedule");
+
+        document.querySelectorAll("#statusPills .pill-btn").forEach((p) => {
+          const isSchedBtn = p.dataset.status === "schedule";
+          p.classList.toggle(
+            "active",
+            state.activeView === "schedule" ? isSchedBtn : !isSchedBtn && p.dataset.status === state.filters.status
+          );
+        });
+
+        const searchInput = document.getElementById("searchInput");
+        if (searchInput) {
+          searchInput.placeholder =
+            state.activeView === "schedule"
+              ? "Tìm môn học, phòng học, ghi chú lịch..."
+              : "Tìm bài làm, môn học, đầu việc...";
+        }
+
+        if (state.activeView === "schedule") {
+          renderSchedule();
+        } else {
+          renderAll();
+        }
+      }
+
+      function setScheduleModalColor(color) {
+        state.editingScheduleColor = SCH_COLORS.includes(color) ? color : "sky";
+        document.querySelectorAll("#schColorSwatches .swatch-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.schColor === state.editingScheduleColor);
+        });
+      }
+
+      function openScheduleModal(scheduleId, defaultDay) {
+        const modal = document.getElementById("scheduleModal");
+        const errorEl = document.getElementById("schFormError");
+        errorEl.textContent = "";
+
+        if (scheduleId) {
+          const item = state.schedule.find((s) => s.id === scheduleId);
+          if (!item) return;
+          document.getElementById("scheduleModalTitle").textContent = "Chỉnh sửa lịch học";
+          document.getElementById("schId").value = item.id;
+          document.getElementById("schTitle").value = item.title;
+          document.getElementById("schDay").value = String(item.day);
+          document.getElementById("schStart").value = item.startTime;
+          document.getElementById("schEnd").value = item.endTime;
+          document.getElementById("schRoom").value = item.room;
+          document.getElementById("schNote").value = item.note;
+          setScheduleModalColor(item.color);
+        } else {
+          document.getElementById("scheduleModalTitle").textContent = "Thêm lịch học";
+          document.getElementById("schId").value = "";
+          document.getElementById("schTitle").value = "";
+          const preDay = Number.isInteger(defaultDay)
+            ? defaultDay
+            : state.selectedScheduleDay !== null
+              ? state.selectedScheduleDay
+              : 0;
+          document.getElementById("schDay").value = String(preDay);
+          document.getElementById("schStart").value = "07:30";
+          document.getElementById("schEnd").value = "09:15";
+          document.getElementById("schRoom").value = "";
+          document.getElementById("schNote").value = "";
+          setScheduleModalColor("sky");
+        }
+
+        modal.classList.add("open");
+        setTimeout(() => document.getElementById("schTitle").focus(), 40);
+      }
+
+      function closeScheduleModal() {
+        document.getElementById("scheduleModal").classList.remove("open");
+      }
+
+      function handleSaveSchedule(e) {
+        e.preventDefault();
+        const errorEl = document.getElementById("schFormError");
+        errorEl.textContent = "";
+
+        const id = document.getElementById("schId").value.trim();
+        const title = document.getElementById("schTitle").value.trim();
+        const day = Number(document.getElementById("schDay").value);
+        const startTime = document.getElementById("schStart").value;
+        const endTime = document.getElementById("schEnd").value;
+        const room = document.getElementById("schRoom").value.trim();
+        const note = document.getElementById("schNote").value.trim();
+
+        if (!title) {
+          errorEl.textContent = "Vui lòng nhập tên môn hoặc buổi học.";
+          document.getElementById("schTitle").focus();
+          return;
+        }
+        const sMins = parseTimeToMins(startTime);
+        const eMins = parseTimeToMins(endTime);
+        if (sMins === null || eMins === null) {
+          errorEl.textContent = "Vui lòng nhập đúng giờ bắt đầu và kết thúc.";
+          return;
+        }
+        if (eMins <= sMins) {
+          errorEl.textContent = "Giờ kết thúc phải sau giờ bắt đầu.";
+          document.getElementById("schEnd").focus();
+          return;
+        }
+
+        const sanitized = sanitizeScheduleItem({
+          id: id || makeId("sch"),
+          day,
+          title,
+          startTime,
+          endTime,
+          room,
+          note,
+          color: state.editingScheduleColor
+        });
+        if (!sanitized) {
+          errorEl.textContent = "Dữ liệu lịch học chưa hợp lệ.";
+          return;
+        }
+
+        if (id) {
+          const idx = state.schedule.findIndex((s) => s.id === id);
+          if (idx !== -1) state.schedule[idx] = sanitized;
+          showToast("Đã cập nhật lịch học.");
+        } else {
+          state.schedule.push(sanitized);
+          showToast(`Đã thêm lịch cho ${DAY_LABELS[day]}.`);
+        }
+
+        saveState();
+        closeScheduleModal();
+        if (state.activeView === "schedule") {
+          renderSchedule();
+        }
+      }
+
       function renderAll() {
         renderDashboard();
         renderTaskList();
+        renderSchedule();
       }
 
       // ---------- Modal Add / Edit ----------
@@ -2760,7 +3759,8 @@
         const payload = {
           schemaVersion: 1,
           exportedAt: new Date().toISOString(),
-          tasks: state.tasks
+          tasks: state.tasks,
+          schedule: state.schedule
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
         const url = URL.createObjectURL(blob);
@@ -2780,20 +3780,22 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(String(reader.result || ""));
-            const rawTasks = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.tasks) ? parsed.tasks : null;
-            if (!rawTasks) {
-              showToast("File JSON không đúng định dạng danh sách bài làm.");
-              return;
-            }
+            const rawTasks = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.tasks) ? parsed.tasks : [];
+            const rawSchedule = parsed && Array.isArray(parsed.schedule) ? parsed.schedule : [];
             const cleanTasks = rawTasks.map(sanitizeTask).filter(Boolean);
-            if (cleanTasks.length === 0) {
-              showToast("Không có bài làm hợp lệ trong file đã chọn.");
+            const cleanSchedule = rawSchedule.map(sanitizeScheduleItem).filter(Boolean);
+            if (cleanTasks.length === 0 && cleanSchedule.length === 0) {
+              showToast("Không có bài làm hoặc lịch học hợp lệ trong file đã chọn.");
               return;
             }
 
+            const summaryParts = [];
+            if (cleanTasks.length > 0) summaryParts.push(`${cleanTasks.length} bài làm`);
+            if (cleanSchedule.length > 0) summaryParts.push(`${cleanSchedule.length} lịch học`);
+
             openConfirmModal(
               "Nhập dữ liệu từ JSON",
-              `Tìm thấy ${cleanTasks.length} bài làm hợp lệ. Bạn muốn gộp thêm vào danh sách hiện tại hay thay thế toàn bộ?`,
+              `Tìm thấy ${summaryParts.join(" và ")} hợp lệ. Bạn muốn gộp thêm vào dữ liệu hiện tại hay thay thế toàn bộ?`,
               [
                 { label: "Hủy", className: "btn" },
                 {
@@ -2805,19 +3807,29 @@
                       if (existingIds.has(t.id)) t.id = makeId("task");
                       state.tasks.push(t);
                     });
+                    const existingSchIds = new Set(state.schedule.map((s) => s.id));
+                    cleanSchedule.forEach((s) => {
+                      if (existingSchIds.has(s.id)) s.id = makeId("sch");
+                      state.schedule.push(s);
+                    });
                     saveState();
                     renderAll();
-                    showToast(`Đã gộp thêm ${cleanTasks.length} bài làm.`);
+                    showToast(`Đã gộp thêm ${summaryParts.join(" và ")}.`);
                   }
                 },
                 {
                   label: "Thay thế toàn bộ",
                   className: "btn btn-primary",
                   onClick: () => {
-                    state.tasks = cleanTasks;
+                    if (cleanTasks.length > 0 || (parsed && Array.isArray(parsed.tasks))) {
+                      state.tasks = cleanTasks;
+                    }
+                    if (parsed && Array.isArray(parsed.schedule)) {
+                      state.schedule = cleanSchedule;
+                    }
                     saveState();
                     renderAll();
-                    showToast(`Đã khôi phục ${cleanTasks.length} bài làm.`);
+                    showToast(`Đã khôi phục ${summaryParts.join(" và ")}.`);
                   }
                 }
               ]
@@ -2954,12 +3966,20 @@
           if (!item) return;
           const subj = item.dataset.subject;
           state.filters.subject = state.filters.subject === subj ? "all" : subj;
-          renderAll();
+          if (state.activeView !== "tasks") {
+            setActiveView("tasks");
+          } else {
+            renderAll();
+          }
         });
 
         document.getElementById("searchInput").addEventListener("input", (e) => {
           state.filters.search = e.target.value;
-          renderTaskList();
+          if (state.activeView === "schedule") {
+            renderSchedule();
+          } else {
+            renderTaskList();
+          }
         });
         document.getElementById("subjectFilter").addEventListener("change", (e) => {
           state.filters.subject = e.target.value;
@@ -2972,11 +3992,82 @@
         document.getElementById("statusPills").addEventListener("click", (e) => {
           const btn = e.target.closest(".pill-btn");
           if (!btn) return;
-          state.filters.status = btn.dataset.status;
-          document.querySelectorAll("#statusPills .pill-btn").forEach((p) => {
-            p.classList.toggle("active", p === btn);
-          });
-          renderTaskList();
+          const status = btn.dataset.status;
+          if (status === "schedule") {
+            setActiveView("schedule");
+            return;
+          }
+          state.filters.status = status;
+          setActiveView("tasks");
+        });
+
+        // Schedule Events
+        document.getElementById("btnAddSchedule").addEventListener("click", () => openScheduleModal(null));
+        document.getElementById("btnCloseScheduleModal").addEventListener("click", closeScheduleModal);
+        document.getElementById("btnCancelScheduleModal").addEventListener("click", closeScheduleModal);
+        document.getElementById("scheduleForm").addEventListener("submit", handleSaveSchedule);
+        document.getElementById("scheduleModal").addEventListener("click", (e) => {
+          if (e.target.id === "scheduleModal") closeScheduleModal();
+        });
+        document.getElementById("schColorSwatches").addEventListener("click", (e) => {
+          const sw = e.target.closest(".swatch-btn");
+          if (sw) setScheduleModalColor(sw.dataset.schColor);
+        });
+        document.getElementById("btnCollapseDay").addEventListener("click", () => {
+          state.selectedScheduleDay = null;
+          renderSchedule();
+        });
+
+        document.getElementById("scheduleDayBar").addEventListener("click", (e) => {
+          const btn = e.target.closest(".day-nav-btn");
+          if (!btn) return;
+          const val = btn.dataset.day;
+          if (val === "all") {
+            state.selectedScheduleDay = null;
+          } else {
+            const d = Number(val);
+            state.selectedScheduleDay = state.selectedScheduleDay === d ? null : d;
+          }
+          renderSchedule();
+        });
+
+        document.getElementById("daysTrack").addEventListener("click", (e) => {
+          const actionEl = e.target.closest("[data-sch-action]");
+          if (!actionEl) return;
+          const action = actionEl.dataset.schAction;
+          if (action === "select-day") {
+            const d = Number(actionEl.dataset.day);
+            state.selectedScheduleDay = state.selectedScheduleDay === d ? null : d;
+            renderSchedule();
+          } else if (action === "collapse") {
+            state.selectedScheduleDay = null;
+            renderSchedule();
+          } else if (action === "add-for-day") {
+            openScheduleModal(null, Number(actionEl.dataset.day));
+          } else if (action === "edit") {
+            openScheduleModal(actionEl.dataset.schId);
+          } else if (action === "delete") {
+            const id = actionEl.dataset.schId;
+            const item = state.schedule.find((s) => s.id === id);
+            if (!item) return;
+            openConfirmModal(
+              "Xóa lịch học",
+              `Bạn có muốn xóa buổi "${item.title}" (${item.startTime}–${item.endTime}, ${DAY_LABELS[item.day]}) không?`,
+              [
+                { label: "Hủy", className: "btn" },
+                {
+                  label: "Xóa",
+                  className: "btn btn-danger",
+                  onClick: () => {
+                    state.schedule = state.schedule.filter((s) => s.id !== id);
+                    saveState();
+                    renderSchedule();
+                    showToast("Đã xóa lịch học.");
+                  }
+                }
+              ]
+            );
+          }
         });
 
         const taskListEl = document.getElementById("taskList");
@@ -3118,6 +4209,7 @@
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
             closeTaskModal();
+            closeScheduleModal();
             document.getElementById("confirmModal").classList.remove("open");
             document.getElementById("lightPanel").classList.add("hidden");
             document.getElementById("btnLighting").classList.remove("is-active");
