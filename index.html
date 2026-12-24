@@ -1493,16 +1493,14 @@
     }
 
     .day-col.is-expanded {
-      order: -1;
       flex: 12 1 0%;
-      min-width: 340px;
+      min-width: 0;
       background: var(--surface-strong);
       border-color: rgba(129, 140, 248, 0.58);
       box-shadow: 0 10px 26px var(--glass-shadow-soft), inset 0 1.5px 1px rgba(255, 255, 255, var(--rim-hi));
     }
 
     .day-col.is-pushed {
-      order: 1;
       flex: 1 1 0%;
       min-width: 44px;
       cursor: pointer;
@@ -3279,9 +3277,9 @@
         if (subEl) {
           if (selected !== null) {
             const cnt = items.filter((i) => i.day === selected).length;
-            subEl.textContent = `Đang mở rộng ${DAY_LABELS[selected]} (${cnt} buổi) • 6 ngày còn lại xếp gọn bên phải`;
+            subEl.textContent = `Đang phóng to ${DAY_LABELS[selected]} (${cnt} buổi) • Nhấn ngày khác hoặc "Cả 7 ngày" để thu gọn`;
           } else {
-            subEl.textContent = `${totalCount} buổi học trong tuần • Chọn ngày bên dưới để mở rộng chi tiết`;
+            subEl.textContent = `${totalCount} buổi học trong tuần • Chọn ngày bên dưới để phóng to tại chỗ`;
           }
         }
 
@@ -3290,15 +3288,25 @@
 
         const trackEl = document.getElementById("daysTrack");
         if (trackEl) {
-          trackEl.innerHTML = DAY_LABELS.map((label, dayIdx) => {
+          // Reuse the 7 .day-col nodes so CSS flex transition animates in-place smoothly
+          if (trackEl.children.length !== 7) {
+            trackEl.innerHTML = DAY_LABELS.map((_, idx) => `<div class="day-col" data-day="${idx}"></div>`).join("");
+          }
+
+          DAY_LABELS.forEach((label, dayIdx) => {
+            const colEl = trackEl.children[dayIdx];
             const dayItems = items
               .filter((i) => i.day === dayIdx)
               .sort((a, b) => (parseTimeToMins(a.startTime) || 0) - (parseTimeToMins(b.startTime) || 0));
             const isExpanded = selected === dayIdx;
             const isPushed = selected !== null && selected !== dayIdx;
-            const cls = isExpanded ? "day-col is-expanded" : isPushed ? "day-col is-pushed" : "day-col";
+
+            colEl.classList.toggle("is-expanded", isExpanded);
+            colEl.classList.toggle("is-pushed", isPushed);
 
             if (isExpanded) {
+              colEl.removeAttribute("data-sch-action");
+              colEl.removeAttribute("title");
               const cardsHtml = dayItems.length === 0
                 ? `<div class="sch-empty">
                     <p style="margin:0;font-size:0.9rem;">Chưa có lịch học cho ${label}.</p>
@@ -3331,24 +3339,22 @@
                     })
                     .join("");
 
-              return `
-                <div class="${cls}" data-day="${dayIdx}">
-                  <div class="day-col-head">
-                    <div class="day-head-left">
-                      <span class="day-name-full">${label}</span>
-                      <span class="day-count-pill">${dayItems.length}</span>
-                    </div>
-                    <div class="day-head-actions">
-                      <button type="button" class="btn btn-sm" data-sch-action="add-for-day" data-day="${dayIdx}">+ Thêm buổi</button>
-                      <button type="button" class="btn btn-ghost btn-sm" data-sch-action="collapse">Thu gọn</button>
-                    </div>
+              colEl.innerHTML = `
+                <div class="day-col-head">
+                  <div class="day-head-left">
+                    <span class="day-name-full">${label}</span>
+                    <span class="day-count-pill">${dayItems.length}</span>
                   </div>
-                  <div class="day-detail-body">${cardsHtml}</div>
+                  <div class="day-head-actions">
+                    <button type="button" class="btn btn-sm" data-sch-action="add-for-day" data-day="${dayIdx}">+ Thêm buổi</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-sch-action="collapse">Thu gọn</button>
+                  </div>
                 </div>
+                <div class="day-detail-body">${cardsHtml}</div>
               `;
-            }
-
-            if (isPushed) {
+            } else if (isPushed) {
+              colEl.setAttribute("data-sch-action", "select-day");
+              colEl.setAttribute("title", `Nhấn để phóng to ${label}`);
               const miniBars = dayItems
                 .map((it) => {
                   const s = clamp(parseTimeToMins(it.startTime) ?? TIMELINE_START_MIN, TIMELINE_START_MIN, TIMELINE_END_MIN);
@@ -3360,45 +3366,42 @@
                 })
                 .join("");
 
-              return `
-                <div class="${cls}" data-day="${dayIdx}" data-sch-action="select-day" title="Nhấn để mở chi tiết ${label}">
-                  <div class="day-col-head">
-                    <span class="day-name-full">${label}</span>
-                    <span class="day-name-short">${DAY_SHORT[dayIdx]}</span>
-                    ${dayItems.length ? `<span class="day-count-pill">${dayItems.length}</span>` : ""}
-                  </div>
-                  <div class="day-timeline">${miniBars}</div>
+              colEl.innerHTML = `
+                <div class="day-col-head">
+                  <span class="day-name-full">${label}</span>
+                  <span class="day-name-short">${DAY_SHORT[dayIdx]}</span>
+                  ${dayItems.length ? `<span class="day-count-pill">${dayItems.length}</span>` : ""}
                 </div>
+                <div class="day-timeline">${miniBars}</div>
               `;
-            }
+            } else {
+              colEl.removeAttribute("data-sch-action");
+              colEl.removeAttribute("title");
+              const blocksHtml = dayItems
+                .map((it) => {
+                  const s = clamp(parseTimeToMins(it.startTime) ?? TIMELINE_START_MIN, TIMELINE_START_MIN, TIMELINE_END_MIN);
+                  const e = clamp(parseTimeToMins(it.endTime) ?? (s + 60), s + 40, TIMELINE_END_MIN);
+                  const topPct = ((s - TIMELINE_START_MIN) / TIMELINE_SPAN_MIN) * 100;
+                  const hPct = Math.max(((e - s) / TIMELINE_SPAN_MIN) * 100, 6.8);
+                  const tip = `${it.startTime}–${it.endTime} · ${it.title}${it.room ? " (" + it.room + ")" : ""}`;
+                  return `
+                    <div class="sch-block sch-c-${escapeHtml(it.color)}" style="top:${topPct.toFixed(2)}%;height:${hPct.toFixed(2)}%;" title="${escapeHtml(tip)}" data-sch-action="select-day" data-day="${dayIdx}">
+                      <span class="sch-block-time">${escapeHtml(it.startTime)}–${escapeHtml(it.endTime)}</span>
+                      <span class="sch-block-title">${escapeHtml(it.title)}</span>
+                    </div>
+                  `;
+                })
+                .join("");
 
-            // Equal 7-day vertical view
-            const blocksHtml = dayItems
-              .map((it) => {
-                const s = clamp(parseTimeToMins(it.startTime) ?? TIMELINE_START_MIN, TIMELINE_START_MIN, TIMELINE_END_MIN);
-                const e = clamp(parseTimeToMins(it.endTime) ?? (s + 60), s + 40, TIMELINE_END_MIN);
-                const topPct = ((s - TIMELINE_START_MIN) / TIMELINE_SPAN_MIN) * 100;
-                const hPct = Math.max(((e - s) / TIMELINE_SPAN_MIN) * 100, 6.8);
-                const tip = `${it.startTime}–${it.endTime} · ${it.title}${it.room ? " (" + it.room + ")" : ""}`;
-                return `
-                  <div class="sch-block sch-c-${escapeHtml(it.color)}" style="top:${topPct.toFixed(2)}%;height:${hPct.toFixed(2)}%;" title="${escapeHtml(tip)}" data-sch-action="select-day" data-day="${dayIdx}">
-                    <span class="sch-block-time">${escapeHtml(it.startTime)}–${escapeHtml(it.endTime)}</span>
-                    <span class="sch-block-title">${escapeHtml(it.title)}</span>
-                  </div>
-                `;
-              })
-              .join("");
-
-            return `
-              <div class="${cls}" data-day="${dayIdx}">
-                <div class="day-col-head" data-sch-action="select-day" data-day="${dayIdx}" title="Nhấn để mở rộng ${label}">
+              colEl.innerHTML = `
+                <div class="day-col-head" data-sch-action="select-day" data-day="${dayIdx}" title="Nhấn để phóng to ${label}">
                   <span class="day-name-full">${label}</span>
                   ${dayItems.length ? `<span class="day-count-pill">${dayItems.length}</span>` : ""}
                 </div>
                 <div class="day-timeline" data-sch-action="select-day" data-day="${dayIdx}">${blocksHtml}</div>
-              </div>
-            `;
-          }).join("");
+              `;
+            }
+          });
         }
 
         const barEl = document.getElementById("scheduleDayBar");
