@@ -1866,10 +1866,428 @@
       }
     }
 
+    /* Daily Plan (To-Do List) View */
+    .daily-view {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .daily-header {
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .daily-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .daily-header-left h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .daily-date-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .daily-date-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .daily-date-nav .btn-icon {
+      width: 30px;
+      height: 30px;
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .daily-date-input {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 3px 6px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .daily-date-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .daily-progress-box {
+      min-width: 210px;
+      flex: 0 1 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .daily-progress-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .daily-progress-pct {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .daily-add-card {
+      padding: 14px 16px;
+    }
+
+    .daily-add-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .daily-add-form .daily-text-input {
+      flex: 1 1 220px;
+      border-radius: 999px;
+      padding: 10px 15px;
+      background: var(--surface-strong);
+    }
+
+    .daily-add-form .daily-time-input {
+      width: auto;
+      min-width: 112px;
+      border-radius: 999px;
+      padding: 9px 12px;
+      background: var(--surface-strong);
+      font-size: 0.84rem;
+    }
+
+    .daily-add-form .daily-prio-select {
+      width: auto;
+      min-width: 126px;
+      border-radius: 999px;
+      padding: 9px 12px;
+      background: var(--surface-strong);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .daily-list-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .daily-list-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .daily-filter-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .daily-filter-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .daily-filter-btn:hover {
+      color: var(--text);
+    }
+
+    .daily-filter-btn.active {
+      background: var(--surface-strong);
+      color: var(--text);
+      box-shadow: 0 2px 8px var(--glass-shadow-soft);
+    }
+
+    .daily-utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .daily-todo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .daily-todo-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .daily-todo-item:hover {
+      background: var(--surface-hover);
+      border-color: rgba(129, 140, 248, 0.45);
+    }
+
+    .daily-todo-item.is-done {
+      opacity: 0.72;
+    }
+
+    .daily-todo-check {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--tier-done);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .daily-todo-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .daily-time-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--primary-soft);
+      color: var(--tier-mid);
+      flex-shrink: 0;
+    }
+
+    .daily-priority-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--danger-soft);
+      color: var(--danger);
+      flex-shrink: 0;
+    }
+
+    .daily-todo-text {
+      font-size: 0.94rem;
+      font-weight: 600;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    .daily-todo-item.is-done .daily-todo-text {
+      text-decoration: line-through;
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+
+    .daily-todo-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .daily-edit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .daily-edit-row .daily-edit-text {
+      flex: 1 1 180px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-strong);
+      font-size: 0.88rem;
+    }
+
+    .daily-edit-row .daily-edit-time,
+    .daily-edit-row .daily-edit-prio {
+      width: auto;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface-strong);
+      font-size: 0.82rem;
+    }
+
+    /* Cloud Sync Indicator & Modal */
+    .sync-btn {
+      position: relative;
+    }
+
+    .sync-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--surface-strong);
+      background: #94a3b8;
+      pointer-events: none;
+    }
+
+    .sync-dot.is-ok { background: #10b981; }
+    .sync-dot.is-error { background: #f43f5e; }
+    .sync-dot.is-syncing {
+      background: #6366f1;
+      animation: syncPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes syncPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.65; }
+    }
+
+    .sync-status-banner {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sync-status-banner.is-ok {
+      background: var(--tier-done-bg);
+      color: var(--tier-done);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .sync-status-banner.is-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(225, 29, 72, 0.25);
+    }
+
+    .sync-status-banner.is-syncing {
+      background: var(--primary-soft);
+      color: var(--tier-mid);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .token-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-actions-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .sync-quick-paste {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sync-guide {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+
+    .sync-guide summary {
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .sync-guide ol {
+      margin: 8px 0 2px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
     @media (max-width: 600px) {
       .app-shell { padding: 12px 12px 48px; }
       .form-grid, .stats-grid, .task-list, .segmented { grid-template-columns: 1fr; }
       .filter-strip { border-radius: var(--radius-md); }
+      .daily-progress-box { width: 100%; flex: 1 1 100%; }
     }
   </style>
 </head>
@@ -1922,6 +2340,10 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
             Quá hạn
           </button>
+          <button type="button" class="pill-btn" data-status="daily" id="navDailyBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Kế hoạch ngày
+          </button>
           <button type="button" class="pill-btn" data-status="schedule" id="navScheduleBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             Thời khóa biểu
@@ -1957,6 +2379,11 @@
             <span class="pill-divider" aria-hidden="true"></span>
             <button type="button" class="pill-group-btn" id="btnCopyReport" title="Sao chép báo cáo tiến độ">Báo cáo</button>
           </div>
+
+          <button type="button" class="circle-btn sync-btn" id="btnSync" title="Đồng bộ iPad & Laptop qua GitHub" aria-label="Đồng bộ iPad và Laptop">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M12 13v6"/><path d="m9.5 15.5 2.5-2.5 2.5 2.5"/></svg>
+            <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
+          </button>
 
           <button type="button" class="circle-btn" id="btnLighting" title="Cài đặt ánh sáng & kính mờ" aria-label="Cài đặt ánh sáng & kính mờ">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
@@ -2050,6 +2477,62 @@
         <!-- Task Cards -->
         <main class="task-list" id="taskList"></main>
       </div>
+
+      <!-- Daily Plan (To-Do List) View -->
+      <section id="dailyView" class="daily-view hidden" aria-label="Kế hoạch trong ngày">
+        <div class="card daily-header">
+          <div class="daily-header-left">
+            <h2>Kế hoạch trong ngày</h2>
+            <div class="daily-date-row">
+              <div class="daily-date-nav">
+                <button type="button" class="btn btn-ghost btn-icon" id="btnDailyPrev" title="Ngày trước" aria-label="Ngày trước">&lsaquo;</button>
+                <input type="date" id="dailyDatePicker" class="daily-date-input" aria-label="Chọn ngày" />
+                <button type="button" class="btn btn-ghost btn-icon" id="btnDailyNext" title="Ngày sau" aria-label="Ngày sau">&rsaquo;</button>
+              </div>
+              <button type="button" class="btn btn-sm" id="btnDailyToday">Hôm nay</button>
+              <span class="daily-date-label" id="dailyDateLabel"></span>
+            </div>
+          </div>
+
+          <div class="daily-progress-box">
+            <div class="daily-progress-top">
+              <span id="dailyProgressText">0/0 việc</span>
+              <span class="daily-progress-pct" id="dailyProgressPct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill fill-zero" id="dailyProgressBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card daily-add-card">
+          <form class="daily-add-form" id="dailyAddForm" novalidate>
+            <input type="text" id="dailyNewTitle" class="input daily-text-input" placeholder="Thêm công việc cần làm trong ngày..." maxlength="180" aria-label="Nội dung công việc" />
+            <input type="time" id="dailyNewTime" class="input daily-time-input" aria-label="Giờ dự kiến" title="Giờ dự kiến (không bắt buộc)" />
+            <select id="dailyNewPriority" class="select daily-prio-select" aria-label="Mức độ ưu tiên">
+              <option value="normal">Thường</option>
+              <option value="high">Quan trọng</option>
+            </select>
+            <button type="submit" class="btn btn-primary" style="height:40px;padding:0 16px;">+ Thêm việc</button>
+          </form>
+        </div>
+
+        <div class="card daily-list-card">
+          <div class="daily-list-head">
+            <div class="daily-filter-pills" id="dailyFilterPills">
+              <button type="button" class="daily-filter-btn active" data-daily-filter="all">Tất cả</button>
+              <button type="button" class="daily-filter-btn" data-daily-filter="pending">Chưa xong</button>
+              <button type="button" class="daily-filter-btn" data-daily-filter="done">Đã xong</button>
+            </div>
+            <div class="daily-utility-actions">
+              <button type="button" class="btn btn-sm hidden" id="btnMoveUnfinishedToday">Chuyển việc chưa xong sang hôm nay</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnClearDoneDaily">Xóa việc đã xong</button>
+            </div>
+          </div>
+
+          <ul class="daily-todo-list" id="dailyTodoList"></ul>
+        </div>
+      </section>
 
       <!-- Schedule / Timetable View -->
       <section id="scheduleView" class="schedule-view hidden" aria-label="Thời khóa biểu tuần">
@@ -2339,6 +2822,78 @@
     </div>
   </div>
 
+  <!-- Cross-Device Sync Modal (Private GitHub Repo) -->
+  <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="syncModalTitle">Đồng bộ iPad &amp; Laptop</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="btnCloseSyncModal" aria-label="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="sync-status-banner" id="syncStatusBanner">Chưa kết nối đồng bộ</div>
+
+      <form id="syncForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="syncRepo">Repository riêng tư (owner/repo) *</label>
+            <input type="text" id="syncRepo" class="input" placeholder="Ví dụ: AugustuszZZZ/study-data" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="syncPath">Tên file dữ liệu</label>
+            <input type="text" id="syncPath" class="input" value="study-data.json" autocomplete="off" />
+          </div>
+          <div class="field field-full">
+            <label for="syncToken">GitHub Token (Fine-grained PAT) *</label>
+            <div class="token-input-wrap">
+              <input type="password" id="syncToken" class="input" placeholder="github_pat_..." autocomplete="off" />
+              <button type="button" class="btn btn-sm" id="btnToggleTokenVis">Hiện</button>
+            </div>
+          </div>
+          <div class="field field-full">
+            <label class="light-check-row" style="padding:4px 2px;">
+              <span>Tự động đồng bộ khi thay đổi &amp; khi mở trang</span>
+              <input type="checkbox" id="syncAutoEnabled" checked />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-error" id="syncFormError" role="alert"></div>
+
+        <div class="sync-actions-grid">
+          <button type="submit" class="btn btn-primary" style="height:38px;padding:0 16px;">Lưu &amp; Đồng bộ ngay</button>
+          <button type="button" class="btn btn-sm" id="btnSyncForcePull">Tải từ GitHub về máy này</button>
+          <button type="button" class="btn btn-sm" id="btnSyncForcePush">Đẩy từ máy này lên GitHub</button>
+        </div>
+      </form>
+
+      <div class="sync-actions-grid" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+        <button type="button" class="btn btn-sm" id="btnCopySyncCode">Sao chép mã cài đặt cho máy khác</button>
+        <button type="button" class="btn btn-sm" id="btnPasteSyncCode">Dán mã cài đặt</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnSyncDisconnect" style="color:var(--danger);margin-left:auto;">Ngắt kết nối</button>
+      </div>
+
+      <div class="sync-quick-paste hidden" id="quickImportSyncWrap">
+        <label for="quickImportSyncInput" style="font-size:0.8rem;font-weight:600;color:var(--text-muted);">Dán mã cài đặt từ Laptop/iPad vào đây:</label>
+        <textarea id="quickImportSyncInput" class="textarea" rows="2" placeholder="Dán chuỗi mã cài đặt..."></textarea>
+        <div style="display:flex;justify-content:flex-end;gap:6px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnApplySyncCode">Áp dụng &amp; Kết nối</button>
+        </div>
+      </div>
+
+      <details class="sync-guide">
+        <summary>Hướng dẫn thiết lập trong 3 bước (miễn phí, riêng tư)</summary>
+        <ol>
+          <li>Tạo 1 repository <strong>Private</strong> trên GitHub (ví dụ <code>study-data</code>) để chỉ riêng bạn truy cập dữ liệu.</li>
+          <li>Vào <strong>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</strong>. Chọn <strong>Only select repositories</strong> trỏ tới repo <code>study-data</code> và cấp quyền <strong>Contents: Read and write</strong>.</li>
+          <li>Điền thông tin ở trên trên Laptop rồi nhấn <strong>Lưu &amp; Đồng bộ ngay</strong>. Sau đó nhấn <strong>Sao chép mã cài đặt cho máy khác</strong>, gửi riêng cho iPad của bạn và dán vào mục <strong>Dán mã cài đặt</strong> — từ giờ mọi thay đổi ở iPad hay Laptop đều tự đồng bộ!</li>
+        </ol>
+        <p style="margin:6px 0 0;font-size:0.76rem;opacity:0.88;">Lưu ý: Token chỉ lưu trong trình duyệt của từng thiết bị (<code>study_progress_sync_v1</code>), tuyệt đối không bao giờ nằm trong file <code>study-data.json</code> hay bản Xuất JSON.</p>
+      </details>
+    </div>
+  </div>
+
   <!-- Confirm / Choice Modal -->
   <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <div class="modal modal-sm">
@@ -2389,6 +2944,11 @@
         editingScheduleColor: "sky",
         tasks: [],
         schedule: [],
+        dailyTodos: [],
+        selectedDailyDate: "",
+        dailyFilter: "all",
+        editingDailyId: null,
+        lastModified: new Date().toISOString(),
         filters: {
           search: "",
           subject: "all",
@@ -2398,6 +2958,20 @@
         editingMode: "checklist",
         editingSubtasksSnapshot: []
       };
+
+      const SYNC_STORAGE_KEY = "study_progress_sync_v1";
+      const DEFAULT_SYNC = {
+        enabled: false,
+        repo: "",
+        path: "study-data.json",
+        token: "",
+        autoSync: true,
+        lastSha: "",
+        lastSyncAt: ""
+      };
+      let syncConfig = { ...DEFAULT_SYNC };
+      let syncInFlight = false;
+      let syncDebounceTimer = 0;
 
       // ---------- Helpers ----------
       function makeId(prefix) {
@@ -2723,27 +3297,338 @@
         ];
       }
 
-      function saveState() {
+      // ---------- Daily To-Do Helpers ----------
+      function shiftIsoDate(yyyyMmDd, deltaDays) {
+        const d = parseLocalDate(yyyyMmDd) || getTodayLocal();
+        d.setDate(d.getDate() + deltaDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function formatDailyDateLabel(yyyyMmDd) {
+        const d = parseLocalDate(yyyyMmDd);
+        if (!d) return yyyyMmDd;
+        const jsDay = d.getDay(); // 0=Sun .. 6=Sat
+        const viDay = jsDay === 0 ? "Chủ nhật" : `Thứ ${jsDay + 1}`;
+        const dd = String(d.getDate()).padStart(2, "0");
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const yyyy = d.getFullYear();
+        const today = getTodayFileStamp();
+        const suffix = yyyyMmDd === today ? " • Hôm nay" : "";
+        return `${viDay}, ${dd}/${mm}/${yyyy}${suffix}`;
+      }
+
+      function sanitizeDailyTodo(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const text = String(raw.text || "").trim();
+        if (!text) return null;
+        const date = parseLocalDate(raw.date) ? raw.date.trim() : getTodayFileStamp();
+        const time = raw.time && parseTimeToMins(String(raw.time)) !== null ? String(raw.time).trim() : "";
+        const priority = raw.priority === "high" ? "high" : "normal";
+        return {
+          id: String(raw.id || makeId("todo")),
+          date,
+          text: text.slice(0, 180),
+          time,
+          priority,
+          done: Boolean(raw.done),
+          createdAt: typeof raw.createdAt === "string" && raw.createdAt ? raw.createdAt : new Date().toISOString()
+        };
+      }
+
+      function createSeedDailyTodos() {
+        const today = getTodayFileStamp();
+        const now = new Date().toISOString();
+        return [
+          {
+            id: makeId("todo"),
+            date: today,
+            text: "Xem lại ghi chú bài giảng buổi trước",
+            time: "08:30",
+            priority: "high",
+            done: false,
+            createdAt: now
+          },
+          {
+            id: makeId("todo"),
+            date: today,
+            text: "Làm 10 câu luyện tập trắc nghiệm",
+            time: "15:00",
+            priority: "normal",
+            done: false,
+            createdAt: now
+          }
+        ];
+      }
+
+      // ---------- Sync Storage & UTF-8 Base64 Helpers ----------
+      function loadSyncConfig() {
+        try {
+          const raw = localStorage.getItem(SYNC_STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            syncConfig = {
+              enabled: Boolean(parsed.enabled),
+              repo: String(parsed.repo || "").trim(),
+              path: String(parsed.path || "study-data.json").trim() || "study-data.json",
+              token: String(parsed.token || "").trim(),
+              autoSync: parsed.autoSync !== undefined ? Boolean(parsed.autoSync) : true,
+              lastSha: String(parsed.lastSha || ""),
+              lastSyncAt: String(parsed.lastSyncAt || "")
+            };
+          }
+        } catch (err) {
+          syncConfig = { ...DEFAULT_SYNC };
+        }
+      }
+
+      function saveSyncConfig() {
+        try {
+          localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(syncConfig));
+        } catch (err) {
+          // ignore storage quota errors for credentials
+        }
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = "";
+        for (let i = 0; i < bytes.length; i += 1) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUtf8(b64) {
+        const clean = String(b64 || "").replace(/\s+/g, "");
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i += 1) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      function githubContentsUrl(cfg) {
+        const repo = String(cfg.repo || "").trim();
+        if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) return null;
+        const cleanPath = String(cfg.path || "study-data.json")
+          .trim()
+          .replace(/^\/+/, "");
+        if (!cleanPath) return null;
+        const encodedPath = cleanPath.split("/").map(encodeURIComponent).join("/");
+        return `https://api.github.com/repos/${repo}/contents/${encodedPath}`;
+      }
+
+      function updateSyncUi(status, message) {
+        const dot = document.getElementById("syncDot");
+        const banner = document.getElementById("syncStatusBanner");
+        if (dot) {
+          dot.className = "sync-dot" + (status ? " is-" + status : "");
+        }
+        if (banner) {
+          banner.className = "sync-status-banner" + (status ? " is-" + status : "");
+          banner.textContent = message;
+        }
+      }
+
+      function scheduleAutoSync() {
+        if (!syncConfig.enabled || !syncConfig.autoSync) return;
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = setTimeout(() => {
+          syncWithGitHub("push");
+        }, 1200);
+      }
+
+      function buildSyncPayloadObject() {
+        return {
+          schemaVersion: 1,
+          lastModified: state.lastModified || new Date().toISOString(),
+          tasks: state.tasks,
+          schedule: state.schedule,
+          dailyTodos: state.dailyTodos
+        };
+      }
+
+      async function pushPayloadToGitHub(url, token, sha, retried) {
+        const contentStr = JSON.stringify(buildSyncPayloadObject(), null, 2);
+        const body = {
+          message: `Sync study data ${new Date().toISOString()}`,
+          content: utf8ToBase64(contentStr)
+        };
+        if (sha) body.sha = sha;
+
+        const res = await fetch(url, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (res.status === 409 && !retried) {
+          const checkRes = await fetch(`${url}?t=${Date.now()}`, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/vnd.github+json"
+            }
+          });
+          if (checkRes.ok) {
+            const checkData = await checkRes.json();
+            return pushPayloadToGitHub(url, token, checkData.sha || "", true);
+          }
+        }
+
+        if (!res.ok) {
+          const err = new Error(`HTTP_${res.status}`);
+          err.status = res.status;
+          throw err;
+        }
+        const data = await res.json();
+        syncConfig.lastSha = data && data.content && data.content.sha ? data.content.sha : "";
+        syncConfig.lastSyncAt = new Date().toISOString();
+        saveSyncConfig();
+      }
+
+      async function syncWithGitHub(mode, silent) {
+        if (!syncConfig.enabled || !syncConfig.repo || !syncConfig.token) {
+          updateSyncUi("", "Chưa kết nối đồng bộ");
+          return false;
+        }
+        const url = githubContentsUrl(syncConfig);
+        if (!url) {
+          updateSyncUi("error", "Tên repository chưa đúng định dạng owner/repo.");
+          return false;
+        }
+        if (syncInFlight) return false;
+        syncInFlight = true;
+        updateSyncUi("syncing", "Đang đồng bộ với GitHub...");
+
+        try {
+          const getRes = await fetch(`${url}?t=${Date.now()}`, {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${syncConfig.token}`,
+              Accept: "application/vnd.github+json"
+            }
+          });
+
+          if (getRes.status === 404) {
+            if (mode === "pull") {
+              updateSyncUi("error", "Chưa tìm thấy file dữ liệu trên GitHub (hoặc sai tên repo).");
+              if (!silent) showToast("Chưa có file dữ liệu trên GitHub.");
+              return false;
+            }
+            await pushPayloadToGitHub(url, syncConfig.token, "", false);
+            updateSyncUi("ok", `Đã khởi tạo & đồng bộ lúc ${formatDateTimeVi(syncConfig.lastSyncAt)}`);
+            if (!silent) showToast("Đã đẩy dữ liệu lên GitHub thành công.");
+            return true;
+          }
+
+          if (!getRes.ok) {
+            const err = new Error(`HTTP_${getRes.status}`);
+            err.status = getRes.status;
+            throw err;
+          }
+
+          const remoteMeta = await getRes.json();
+          const remoteSha = remoteMeta && remoteMeta.sha ? remoteMeta.sha : "";
+          syncConfig.lastSha = remoteSha;
+
+          const decoded = base64ToUtf8(remoteMeta.content || "");
+          const remoteObj = JSON.parse(decoded);
+          const remoteModMs = Date.parse(remoteObj && remoteObj.lastModified ? remoteObj.lastModified : "") || 0;
+          const localModMs = Date.parse(state.lastModified || "") || 0;
+
+          if (mode === "pull" || (mode === "auto" && remoteModMs > localModMs)) {
+            if (remoteObj && typeof remoteObj === "object") {
+              if (Array.isArray(remoteObj.tasks)) {
+                state.tasks = remoteObj.tasks.map(sanitizeTask).filter(Boolean);
+              }
+              if (Array.isArray(remoteObj.schedule)) {
+                state.schedule = remoteObj.schedule.map(sanitizeScheduleItem).filter(Boolean);
+              }
+              if (Array.isArray(remoteObj.dailyTodos)) {
+                state.dailyTodos = remoteObj.dailyTodos.map(sanitizeDailyTodo).filter(Boolean);
+              }
+              if (remoteObj.lastModified) {
+                state.lastModified = String(remoteObj.lastModified);
+              }
+              saveState(false);
+              renderAll();
+            }
+            syncConfig.lastSyncAt = new Date().toISOString();
+            saveSyncConfig();
+            updateSyncUi("ok", `Đã tải dữ liệu mới nhất lúc ${formatDateTimeVi(syncConfig.lastSyncAt)}`);
+            if (!silent) showToast("Đã đồng bộ dữ liệu từ GitHub.");
+            return true;
+          }
+
+          if (mode === "push" || (mode === "auto" && localModMs > remoteModMs)) {
+            await pushPayloadToGitHub(url, syncConfig.token, remoteSha, false);
+            updateSyncUi("ok", `Đã đồng bộ lúc ${formatDateTimeVi(syncConfig.lastSyncAt)}`);
+            if (!silent) showToast("Đã đẩy dữ liệu lên GitHub.");
+            return true;
+          }
+
+          syncConfig.lastSyncAt = new Date().toISOString();
+          saveSyncConfig();
+          updateSyncUi("ok", `Dữ liệu đã khớp lúc ${formatDateTimeVi(syncConfig.lastSyncAt)}`);
+          return true;
+        } catch (err) {
+          let msg = "Lỗi đồng bộ: kiểm tra kết nối mạng.";
+          if (err && (err.status === 401 || err.status === 403)) {
+            msg = "Token không hợp lệ hoặc thiếu quyền Contents (Read & Write).";
+          } else if (err && err.status === 404) {
+            msg = "Không tìm thấy repository. Kiểm tra lại owner/repo.";
+          } else if (err instanceof SyntaxError) {
+            msg = "File trên GitHub không đúng định dạng JSON hợp lệ.";
+          }
+          updateSyncUi("error", msg);
+          if (!silent) showToast(msg);
+          return false;
+        } finally {
+          syncInFlight = false;
+        }
+      }
+
+      function saveState(markModified = true) {
+        if (markModified) {
+          state.lastModified = new Date().toISOString();
+        }
         try {
           const payload = {
             schemaVersion: 1,
             theme: state.theme,
             lighting: state.lighting,
+            lastModified: state.lastModified,
             tasks: state.tasks,
-            schedule: state.schedule
+            schedule: state.schedule,
+            dailyTodos: state.dailyTodos
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (err) {
           showToast("Không thể lưu vào trình duyệt (bộ nhớ đầy hoặc bị chặn).");
         }
+        if (markModified) {
+          scheduleAutoSync();
+        }
       }
 
       function loadState() {
+        state.selectedDailyDate = getTodayFileStamp();
         const rawStr = localStorage.getItem(STORAGE_KEY);
         if (rawStr === null) {
           state.tasks = createSeedTasks();
           state.schedule = createSeedSchedule();
-          saveState();
+          state.dailyTodos = createSeedDailyTodos();
+          state.lastModified = new Date().toISOString();
+          saveState(false);
           return;
         }
         try {
@@ -2751,6 +3636,9 @@
           if (parsed && typeof parsed === "object") {
             state.theme = parsed.theme === "dark" ? "dark" : "light";
             state.lighting = sanitizeLighting(parsed.lighting);
+            state.lastModified = typeof parsed.lastModified === "string" && parsed.lastModified
+              ? parsed.lastModified
+              : new Date(0).toISOString();
             if (Array.isArray(parsed.tasks)) {
               state.tasks = parsed.tasks.map(sanitizeTask).filter(Boolean);
             }
@@ -2759,10 +3647,16 @@
             } else {
               state.schedule = [];
             }
+            if (Array.isArray(parsed.dailyTodos)) {
+              state.dailyTodos = parsed.dailyTodos.map(sanitizeDailyTodo).filter(Boolean);
+            } else {
+              state.dailyTodos = [];
+            }
           }
         } catch (err) {
           state.tasks = [];
           state.schedule = [];
+          state.dailyTodos = [];
         }
       }
 
@@ -3418,19 +4312,127 @@
         }
       }
 
+      // ---------- Daily Plan (To-Do List) Rendering ----------
+      function renderDailyTodos() {
+        const picker = document.getElementById("dailyDatePicker");
+        const labelEl = document.getElementById("dailyDateLabel");
+        const selectedDate = state.selectedDailyDate || getTodayFileStamp();
+        if (picker) picker.value = selectedDate;
+        if (labelEl) labelEl.textContent = formatDailyDateLabel(selectedDate);
+
+        const dayTodos = state.dailyTodos
+          .filter((t) => t.date === selectedDate)
+          .sort((a, b) => {
+            if (a.done !== b.done) return a.done ? 1 : -1;
+            if (a.priority !== b.priority) return a.priority === "high" ? -1 : 1;
+            const ta = a.time ? parseTimeToMins(a.time) ?? 9999 : 9999;
+            const tb = b.time ? parseTimeToMins(b.time) ?? 9999 : 9999;
+            if (ta !== tb) return ta - tb;
+            return String(a.createdAt || "").localeCompare(String(b.createdAt || ""));
+          });
+
+        const total = dayTodos.length;
+        const doneCount = dayTodos.filter((t) => t.done).length;
+        const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+        const tier = getTier(pct);
+
+        const progressText = document.getElementById("dailyProgressText");
+        const progressPct = document.getElementById("dailyProgressPct");
+        const progressBar = document.getElementById("dailyProgressBar");
+        if (progressText) progressText.textContent = `${doneCount}/${total} việc hoàn thành`;
+        if (progressPct) progressPct.textContent = `${pct}%`;
+        if (progressBar) {
+          progressBar.style.width = `${pct}%`;
+          progressBar.className = `progress-fill fill-${tier}`;
+        }
+
+        const today = getTodayFileStamp();
+        const hasPendingPast = selectedDate < today && dayTodos.some((t) => !t.done);
+        const moveBtn = document.getElementById("btnMoveUnfinishedToday");
+        if (moveBtn) moveBtn.classList.toggle("hidden", !hasPendingPast);
+
+        document.querySelectorAll("#dailyFilterPills .daily-filter-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.dailyFilter === state.dailyFilter);
+        });
+
+        const q = state.activeView === "daily" ? state.filters.search.trim().toLowerCase() : "";
+        const visible = dayTodos.filter((t) => {
+          if (state.dailyFilter === "pending" && t.done) return false;
+          if (state.dailyFilter === "done" && !t.done) return false;
+          if (q && !t.text.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const listEl = document.getElementById("dailyTodoList");
+        if (!listEl) return;
+
+        if (total === 0) {
+          listEl.innerHTML = `<li class="sch-empty" style="padding:26px 12px;">Chưa có kế hoạch nào cho ngày này. Nhập công việc ở ô trên để bắt đầu!</li>`;
+          return;
+        }
+        if (visible.length === 0) {
+          listEl.innerHTML = `<li class="sch-empty" style="padding:22px 12px;">Không có công việc phù hợp bộ lọc hiện tại.</li>`;
+          return;
+        }
+
+        listEl.innerHTML = visible
+          .map((item) => {
+            if (state.editingDailyId === item.id) {
+              return `
+                <li class="daily-todo-item" data-todo-id="${escapeHtml(item.id)}">
+                  <div class="daily-edit-row">
+                    <input type="text" class="input daily-edit-text" data-daily-edit="text" value="${escapeHtml(item.text)}" maxlength="180" />
+                    <input type="time" class="input daily-edit-time" data-daily-edit="time" value="${escapeHtml(item.time)}" />
+                    <select class="select daily-edit-prio" data-daily-edit="priority">
+                      <option value="normal" ${item.priority === "normal" ? "selected" : ""}>Thường</option>
+                      <option value="high" ${item.priority === "high" ? "selected" : ""}>Quan trọng</option>
+                    </select>
+                    <button type="button" class="btn btn-primary btn-sm" style="height:32px;padding:0 12px;" data-daily-action="save-edit">Lưu</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-daily-action="cancel-edit">Hủy</button>
+                  </div>
+                </li>
+              `;
+            }
+            return `
+              <li class="daily-todo-item ${item.done ? "is-done" : ""}" data-todo-id="${escapeHtml(item.id)}">
+                <input type="checkbox" class="daily-todo-check" data-daily-action="toggle" ${item.done ? "checked" : ""} aria-label="Đánh dấu xong" />
+                <div class="daily-todo-content">
+                  ${item.time ? `<span class="daily-time-badge">${escapeHtml(item.time)}</span>` : ""}
+                  ${item.priority === "high" ? `<span class="daily-priority-badge">Quan trọng</span>` : ""}
+                  <span class="daily-todo-text">${escapeHtml(item.text)}</span>
+                </div>
+                <div class="daily-todo-actions">
+                  <button type="button" class="btn btn-ghost btn-icon" data-daily-action="edit" title="Sửa công việc" aria-label="Sửa công việc">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-icon" data-daily-action="delete" title="Xóa công việc" aria-label="Xóa công việc">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                  </button>
+                </div>
+              </li>
+            `;
+          })
+          .join("");
+      }
+
       function setActiveView(view) {
-        state.activeView = view === "schedule" ? "schedule" : "tasks";
+        state.activeView = view === "schedule" ? "schedule" : view === "daily" ? "daily" : "tasks";
         const tasksView = document.getElementById("tasksView");
+        const dailyView = document.getElementById("dailyView");
         const scheduleView = document.getElementById("scheduleView");
         if (tasksView) tasksView.classList.toggle("hidden", state.activeView !== "tasks");
+        if (dailyView) dailyView.classList.toggle("hidden", state.activeView !== "daily");
         if (scheduleView) scheduleView.classList.toggle("hidden", state.activeView !== "schedule");
 
         document.querySelectorAll("#statusPills .pill-btn").forEach((p) => {
-          const isSchedBtn = p.dataset.status === "schedule";
-          p.classList.toggle(
-            "active",
-            state.activeView === "schedule" ? isSchedBtn : !isSchedBtn && p.dataset.status === state.filters.status
-          );
+          const st = p.dataset.status;
+          const active =
+            state.activeView === "schedule"
+              ? st === "schedule"
+              : state.activeView === "daily"
+                ? st === "daily"
+                : st !== "schedule" && st !== "daily" && st === state.filters.status;
+          p.classList.toggle("active", active);
         });
 
         const searchInput = document.getElementById("searchInput");
@@ -3438,11 +4440,15 @@
           searchInput.placeholder =
             state.activeView === "schedule"
               ? "Tìm môn học, phòng học, ghi chú lịch..."
-              : "Tìm bài làm, môn học, đầu việc...";
+              : state.activeView === "daily"
+                ? "Tìm việc cần làm trong ngày..."
+                : "Tìm bài làm, môn học, đầu việc...";
         }
 
         if (state.activeView === "schedule") {
           renderSchedule();
+        } else if (state.activeView === "daily") {
+          renderDailyTodos();
         } else {
           renderAll();
         }
@@ -3562,6 +4568,7 @@
         renderDashboard();
         renderTaskList();
         renderSchedule();
+        renderDailyTodos();
       }
 
       // ---------- Modal Add / Edit ----------
@@ -3762,8 +4769,10 @@
         const payload = {
           schemaVersion: 1,
           exportedAt: new Date().toISOString(),
+          lastModified: state.lastModified,
           tasks: state.tasks,
-          schedule: state.schedule
+          schedule: state.schedule,
+          dailyTodos: state.dailyTodos
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
         const url = URL.createObjectURL(blob);
@@ -3785,20 +4794,23 @@
             const parsed = JSON.parse(String(reader.result || ""));
             const rawTasks = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.tasks) ? parsed.tasks : [];
             const rawSchedule = parsed && Array.isArray(parsed.schedule) ? parsed.schedule : [];
+            const rawTodos = parsed && Array.isArray(parsed.dailyTodos) ? parsed.dailyTodos : [];
             const cleanTasks = rawTasks.map(sanitizeTask).filter(Boolean);
             const cleanSchedule = rawSchedule.map(sanitizeScheduleItem).filter(Boolean);
-            if (cleanTasks.length === 0 && cleanSchedule.length === 0) {
-              showToast("Không có bài làm hoặc lịch học hợp lệ trong file đã chọn.");
+            const cleanTodos = rawTodos.map(sanitizeDailyTodo).filter(Boolean);
+            if (cleanTasks.length === 0 && cleanSchedule.length === 0 && cleanTodos.length === 0) {
+              showToast("Không có dữ liệu hợp lệ trong file đã chọn.");
               return;
             }
 
             const summaryParts = [];
             if (cleanTasks.length > 0) summaryParts.push(`${cleanTasks.length} bài làm`);
             if (cleanSchedule.length > 0) summaryParts.push(`${cleanSchedule.length} lịch học`);
+            if (cleanTodos.length > 0) summaryParts.push(`${cleanTodos.length} việc trong ngày`);
 
             openConfirmModal(
               "Nhập dữ liệu từ JSON",
-              `Tìm thấy ${summaryParts.join(" và ")} hợp lệ. Bạn muốn gộp thêm vào dữ liệu hiện tại hay thay thế toàn bộ?`,
+              `Tìm thấy ${summaryParts.join(", ")} hợp lệ. Bạn muốn gộp thêm vào dữ liệu hiện tại hay thay thế toàn bộ?`,
               [
                 { label: "Hủy", className: "btn" },
                 {
@@ -3815,9 +4827,14 @@
                       if (existingSchIds.has(s.id)) s.id = makeId("sch");
                       state.schedule.push(s);
                     });
+                    const existingTodoIds = new Set(state.dailyTodos.map((d) => d.id));
+                    cleanTodos.forEach((d) => {
+                      if (existingTodoIds.has(d.id)) d.id = makeId("todo");
+                      state.dailyTodos.push(d);
+                    });
                     saveState();
                     renderAll();
-                    showToast(`Đã gộp thêm ${summaryParts.join(" và ")}.`);
+                    showToast(`Đã gộp thêm ${summaryParts.join(", ")}.`);
                   }
                 },
                 {
@@ -3830,9 +4847,12 @@
                     if (parsed && Array.isArray(parsed.schedule)) {
                       state.schedule = cleanSchedule;
                     }
+                    if (parsed && Array.isArray(parsed.dailyTodos)) {
+                      state.dailyTodos = cleanTodos;
+                    }
                     saveState();
                     renderAll();
-                    showToast(`Đã khôi phục ${summaryParts.join(" và ")}.`);
+                    showToast(`Đã khôi phục ${summaryParts.join(", ")}.`);
                   }
                 }
               ]
@@ -3922,7 +4942,7 @@
           state.theme = state.theme === "dark" ? "light" : "dark";
           applyTheme();
           applyLighting();
-          saveState();
+          saveState(false);
         });
 
         document.getElementById("btnExport").addEventListener("click", handleExportJson);
@@ -3980,6 +5000,8 @@
           state.filters.search = e.target.value;
           if (state.activeView === "schedule") {
             renderSchedule();
+          } else if (state.activeView === "daily") {
+            renderDailyTodos();
           } else {
             renderTaskList();
           }
@@ -4000,8 +5022,277 @@
             setActiveView("schedule");
             return;
           }
+          if (status === "daily") {
+            setActiveView("daily");
+            return;
+          }
           state.filters.status = status;
           setActiveView("tasks");
+        });
+
+        // Daily Plan (To-Do) Events
+        document.getElementById("btnDailyPrev").addEventListener("click", () => {
+          state.selectedDailyDate = shiftIsoDate(state.selectedDailyDate, -1);
+          state.editingDailyId = null;
+          renderDailyTodos();
+        });
+        document.getElementById("btnDailyNext").addEventListener("click", () => {
+          state.selectedDailyDate = shiftIsoDate(state.selectedDailyDate, 1);
+          state.editingDailyId = null;
+          renderDailyTodos();
+        });
+        document.getElementById("btnDailyToday").addEventListener("click", () => {
+          state.selectedDailyDate = getTodayFileStamp();
+          state.editingDailyId = null;
+          renderDailyTodos();
+        });
+        document.getElementById("dailyDatePicker").addEventListener("change", (e) => {
+          if (parseLocalDate(e.target.value)) {
+            state.selectedDailyDate = e.target.value;
+            state.editingDailyId = null;
+            renderDailyTodos();
+          }
+        });
+        document.getElementById("dailyAddForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const titleEl = document.getElementById("dailyNewTitle");
+          const timeEl = document.getElementById("dailyNewTime");
+          const prioEl = document.getElementById("dailyNewPriority");
+          const text = titleEl.value.trim();
+          if (!text) {
+            titleEl.focus();
+            return;
+          }
+          state.dailyTodos.push({
+            id: makeId("todo"),
+            date: state.selectedDailyDate || getTodayFileStamp(),
+            text: text.slice(0, 180),
+            time: timeEl.value && parseTimeToMins(timeEl.value) !== null ? timeEl.value : "",
+            priority: prioEl.value === "high" ? "high" : "normal",
+            done: false,
+            createdAt: new Date().toISOString()
+          });
+          titleEl.value = "";
+          timeEl.value = "";
+          prioEl.value = "normal";
+          saveState();
+          renderDailyTodos();
+          titleEl.focus();
+        });
+        document.getElementById("dailyFilterPills").addEventListener("click", (e) => {
+          const btn = e.target.closest(".daily-filter-btn");
+          if (!btn) return;
+          state.dailyFilter = btn.dataset.dailyFilter;
+          renderDailyTodos();
+        });
+        document.getElementById("btnMoveUnfinishedToday").addEventListener("click", () => {
+          const today = getTodayFileStamp();
+          let moved = 0;
+          state.dailyTodos.forEach((t) => {
+            if (t.date === state.selectedDailyDate && !t.done) {
+              t.date = today;
+              moved += 1;
+            }
+          });
+          if (moved > 0) {
+            state.selectedDailyDate = today;
+            saveState();
+            renderDailyTodos();
+            showToast(`Đã chuyển ${moved} việc chưa xong sang hôm nay.`);
+          }
+        });
+        document.getElementById("btnClearDoneDaily").addEventListener("click", () => {
+          const before = state.dailyTodos.length;
+          state.dailyTodos = state.dailyTodos.filter((t) => !(t.date === state.selectedDailyDate && t.done));
+          const removed = before - state.dailyTodos.length;
+          if (removed === 0) {
+            showToast("Không có việc đã xong để xóa.");
+            return;
+          }
+          saveState();
+          renderDailyTodos();
+          showToast(`Đã xóa ${removed} việc đã xong.`);
+        });
+
+        const dailyListEl = document.getElementById("dailyTodoList");
+        dailyListEl.addEventListener("click", (e) => {
+          const row = e.target.closest(".daily-todo-item");
+          if (!row) return;
+          const todo = state.dailyTodos.find((t) => t.id === row.dataset.todoId);
+          if (!todo) return;
+          const actionEl = e.target.closest("[data-daily-action]");
+          if (!actionEl) return;
+          const act = actionEl.dataset.dailyAction;
+
+          if (act === "edit") {
+            state.editingDailyId = todo.id;
+            renderDailyTodos();
+            const newRow = dailyListEl.querySelector(`[data-todo-id="${CSS.escape(todo.id)}"] [data-daily-edit="text"]`);
+            if (newRow) newRow.focus();
+          } else if (act === "cancel-edit") {
+            state.editingDailyId = null;
+            renderDailyTodos();
+          } else if (act === "save-edit") {
+            const textInp = row.querySelector('[data-daily-edit="text"]');
+            const timeInp = row.querySelector('[data-daily-edit="time"]');
+            const prioSel = row.querySelector('[data-daily-edit="priority"]');
+            const newText = textInp ? textInp.value.trim() : "";
+            if (!newText) return;
+            todo.text = newText.slice(0, 180);
+            todo.time = timeInp && timeInp.value && parseTimeToMins(timeInp.value) !== null ? timeInp.value : "";
+            todo.priority = prioSel && prioSel.value === "high" ? "high" : "normal";
+            state.editingDailyId = null;
+            saveState();
+            renderDailyTodos();
+          } else if (act === "delete") {
+            state.dailyTodos = state.dailyTodos.filter((t) => t.id !== todo.id);
+            saveState();
+            renderDailyTodos();
+            showToast("Đã xóa công việc.");
+          }
+        });
+        dailyListEl.addEventListener("change", (e) => {
+          if (e.target.dataset.dailyAction !== "toggle") return;
+          const row = e.target.closest(".daily-todo-item");
+          if (!row) return;
+          const todo = state.dailyTodos.find((t) => t.id === row.dataset.todoId);
+          if (!todo) return;
+          todo.done = e.target.checked;
+          saveState();
+          renderDailyTodos();
+        });
+        dailyListEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && e.target.matches('[data-daily-edit="text"]')) {
+            e.preventDefault();
+            const saveBtn = e.target.closest(".daily-todo-item").querySelector('[data-daily-action="save-edit"]');
+            if (saveBtn) saveBtn.click();
+          }
+        });
+
+        // Cross-Device Sync Modal Events
+        const syncModal = document.getElementById("syncModal");
+        function openSyncModal() {
+          document.getElementById("syncFormError").textContent = "";
+          document.getElementById("syncRepo").value = syncConfig.repo;
+          document.getElementById("syncPath").value = syncConfig.path || "study-data.json";
+          document.getElementById("syncToken").value = syncConfig.token;
+          document.getElementById("syncToken").type = "password";
+          document.getElementById("btnToggleTokenVis").textContent = "Hiện";
+          document.getElementById("syncAutoEnabled").checked = Boolean(syncConfig.autoSync);
+          document.getElementById("quickImportSyncWrap").classList.add("hidden");
+          if (syncConfig.enabled && syncConfig.lastSyncAt) {
+            updateSyncUi("ok", `Đã đồng bộ lần cuối lúc ${formatDateTimeVi(syncConfig.lastSyncAt)}`);
+          } else if (!syncConfig.enabled) {
+            updateSyncUi("", "Chưa kết nối đồng bộ");
+          }
+          syncModal.classList.add("open");
+        }
+        function closeSyncModal() {
+          syncModal.classList.remove("open");
+        }
+
+        document.getElementById("btnSync").addEventListener("click", openSyncModal);
+        document.getElementById("btnCloseSyncModal").addEventListener("click", closeSyncModal);
+        syncModal.addEventListener("click", (e) => {
+          if (e.target.id === "syncModal") closeSyncModal();
+        });
+        document.getElementById("btnToggleTokenVis").addEventListener("click", (e) => {
+          const inp = document.getElementById("syncToken");
+          const showing = inp.type === "text";
+          inp.type = showing ? "password" : "text";
+          e.target.textContent = showing ? "Hiện" : "Ẩn";
+        });
+
+        function readSyncFormIntoConfig() {
+          const repo = document.getElementById("syncRepo").value.trim();
+          const path = document.getElementById("syncPath").value.trim() || "study-data.json";
+          const token = document.getElementById("syncToken").value.trim();
+          const autoSync = document.getElementById("syncAutoEnabled").checked;
+          const errEl = document.getElementById("syncFormError");
+          errEl.textContent = "";
+          if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) {
+            errEl.textContent = "Tên repository phải có dạng owner/repo (ví dụ: AugustuszZZZ/study-data).";
+            return false;
+          }
+          if (!token) {
+            errEl.textContent = "Vui lòng nhập GitHub Token (PAT).";
+            return false;
+          }
+          syncConfig.enabled = true;
+          syncConfig.repo = repo;
+          syncConfig.path = path;
+          syncConfig.token = token;
+          syncConfig.autoSync = autoSync;
+          saveSyncConfig();
+          return true;
+        }
+
+        document.getElementById("syncForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!readSyncFormIntoConfig()) return;
+          await syncWithGitHub("auto", false);
+        });
+        document.getElementById("btnSyncForcePull").addEventListener("click", async () => {
+          if (!readSyncFormIntoConfig()) return;
+          await syncWithGitHub("pull", false);
+        });
+        document.getElementById("btnSyncForcePush").addEventListener("click", async () => {
+          if (!readSyncFormIntoConfig()) return;
+          await syncWithGitHub("push", false);
+        });
+        document.getElementById("btnCopySyncCode").addEventListener("click", () => {
+          if (!readSyncFormIntoConfig()) return;
+          const setupObj = {
+            v: 1,
+            repo: syncConfig.repo,
+            path: syncConfig.path,
+            token: syncConfig.token,
+            autoSync: syncConfig.autoSync
+          };
+          const code = "SYNC:" + utf8ToBase64(JSON.stringify(setupObj));
+          copyTextWithFallback(code)
+            .then(() => showToast("Đã sao chép mã cài đặt. Hãy gửi riêng cho thiết bị kia."))
+            .catch(() => showToast("Không thể sao chép tự động."));
+        });
+        document.getElementById("btnPasteSyncCode").addEventListener("click", () => {
+          document.getElementById("quickImportSyncWrap").classList.toggle("hidden");
+        });
+        document.getElementById("btnApplySyncCode").addEventListener("click", async () => {
+          const raw = document.getElementById("quickImportSyncInput").value.trim();
+          const errEl = document.getElementById("syncFormError");
+          errEl.textContent = "";
+          if (!raw.startsWith("SYNC:")) {
+            errEl.textContent = "Mã cài đặt không đúng định dạng.";
+            return;
+          }
+          try {
+            const parsed = JSON.parse(base64ToUtf8(raw.slice(5)));
+            if (!parsed || !parsed.repo || !parsed.token) {
+              errEl.textContent = "Mã cài đặt bị thiếu thông tin.";
+              return;
+            }
+            document.getElementById("syncRepo").value = parsed.repo;
+            document.getElementById("syncPath").value = parsed.path || "study-data.json";
+            document.getElementById("syncToken").value = parsed.token;
+            document.getElementById("syncAutoEnabled").checked = parsed.autoSync !== false;
+            document.getElementById("quickImportSyncWrap").classList.add("hidden");
+            document.getElementById("quickImportSyncInput").value = "";
+            if (readSyncFormIntoConfig()) {
+              await syncWithGitHub("auto", false);
+            }
+          } catch (err) {
+            errEl.textContent = "Không giải mã được mã cài đặt.";
+          }
+        });
+        document.getElementById("btnSyncDisconnect").addEventListener("click", () => {
+          clearTimeout(syncDebounceTimer);
+          syncConfig = { ...DEFAULT_SYNC };
+          saveSyncConfig();
+          document.getElementById("syncRepo").value = "";
+          document.getElementById("syncPath").value = "study-data.json";
+          document.getElementById("syncToken").value = "";
+          updateSyncUi("", "Chưa kết nối đồng bộ");
+          showToast("Đã ngắt kết nối đồng bộ trên thiết bị này.");
         });
 
         // Schedule Events
@@ -4213,6 +5504,7 @@
           if (e.key === "Escape") {
             closeTaskModal();
             closeScheduleModal();
+            document.getElementById("syncModal").classList.remove("open");
             document.getElementById("confirmModal").classList.remove("open");
             document.getElementById("lightPanel").classList.add("hidden");
             document.getElementById("btnLighting").classList.remove("is-active");
@@ -4235,49 +5527,49 @@
           state.lighting.intensity = Number(e.target.value);
           applyLighting();
         });
-        document.getElementById("lightIntensity").addEventListener("change", saveState);
+        document.getElementById("lightIntensity").addEventListener("change", () => saveState(false));
 
         document.getElementById("lightRadius").addEventListener("input", (e) => {
           state.lighting.radius = Number(e.target.value);
           applyLighting();
         });
-        document.getElementById("lightRadius").addEventListener("change", saveState);
+        document.getElementById("lightRadius").addEventListener("change", () => saveState(false));
 
         document.getElementById("lightBorderGlow").addEventListener("input", (e) => {
           state.lighting.borderGlow = Number(e.target.value);
           applyLighting();
         });
-        document.getElementById("lightBorderGlow").addEventListener("change", saveState);
+        document.getElementById("lightBorderGlow").addEventListener("change", () => saveState(false));
 
         document.getElementById("lightDepth").addEventListener("input", (e) => {
           state.lighting.depth = Number(e.target.value);
           applyLighting();
         });
-        document.getElementById("lightDepth").addEventListener("change", saveState);
+        document.getElementById("lightDepth").addEventListener("change", () => saveState(false));
 
         document.getElementById("lightBlur").addEventListener("input", (e) => {
           state.lighting.blur = Number(e.target.value);
           applyLighting();
         });
-        document.getElementById("lightBlur").addEventListener("change", saveState);
+        document.getElementById("lightBlur").addEventListener("change", () => saveState(false));
 
         document.getElementById("lightSwatches").addEventListener("click", (e) => {
           const sw = e.target.closest(".swatch-btn");
           if (!sw) return;
           state.lighting.colorHex = sw.dataset.color;
           applyLighting();
-          saveState();
+          saveState(false);
         });
         document.getElementById("lightColorPicker").addEventListener("input", (e) => {
           state.lighting.colorHex = e.target.value;
           applyLighting();
         });
-        document.getElementById("lightColorPicker").addEventListener("change", saveState);
+        document.getElementById("lightColorPicker").addEventListener("change", () => saveState(false));
 
         document.getElementById("togglePointerLight").addEventListener("change", (e) => {
           state.lighting.pointerLight = e.target.checked;
           applyLighting();
-          saveState();
+          saveState(false);
         });
         document.getElementById("toggleTilt3d").addEventListener("change", (e) => {
           state.lighting.tilt3d = e.target.checked;
@@ -4286,17 +5578,17 @@
               el.style.transform = "";
             });
           }
-          saveState();
+          saveState(false);
         });
         document.getElementById("toggleProximity").addEventListener("change", (e) => {
           state.lighting.proximity = e.target.checked;
-          saveState();
+          saveState(false);
         });
 
         document.getElementById("btnResetLighting").addEventListener("click", () => {
           state.lighting = { ...DEFAULT_LIGHTING };
           applyLighting();
-          saveState();
+          saveState(false);
           showToast("Đã đặt lại ánh sáng & kính mờ mặc định.");
         });
 
@@ -4377,11 +5669,32 @@
       }
 
       // ---------- Init ----------
+      loadSyncConfig();
       loadState();
       applyTheme();
       applyLighting();
       bindEvents();
       renderAll();
+
+      if (syncConfig.enabled && syncConfig.autoSync) {
+        syncWithGitHub("auto", true);
+      } else {
+        updateSyncUi("", "Chưa kết nối đồng bộ");
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && syncConfig.enabled && syncConfig.autoSync) {
+          syncWithGitHub("auto", true);
+        }
+      });
+
+      setInterval(() => {
+        if (document.hidden || !syncConfig.enabled || !syncConfig.autoSync) return;
+        const activeTag = document.activeElement ? document.activeElement.tagName : "";
+        const modalOpen = Boolean(document.querySelector(".modal-backdrop.open"));
+        if (modalOpen || activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
+        syncWithGitHub("auto", true);
+      }, 30000);
     })();
   </script>
 </body>
