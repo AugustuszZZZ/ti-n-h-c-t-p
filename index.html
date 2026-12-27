@@ -2283,6 +2283,618 @@
       gap: 5px;
     }
 
+    /* Library: Nested Folders, Study Notebooks & Universal File Attachments */
+    .library-view {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .library-header {
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .library-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .library-header-left h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .lib-breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+    }
+
+    .crumb-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .crumb-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .crumb-btn.is-current {
+      color: var(--text);
+      font-weight: 700;
+      background: var(--surface-2);
+    }
+
+    .crumb-sep {
+      opacity: 0.5;
+      font-size: 0.78rem;
+    }
+
+    .library-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lib-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lib-section-title {
+      margin: 0;
+      padding: 0 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+    }
+
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .folder-card {
+      padding: 13px 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .folder-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(129, 140, 248, 0.55);
+    }
+
+    .folder-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .folder-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .folder-name {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .folder-meta {
+      margin-top: 2px;
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+    }
+
+    .lib-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .notebook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .notebook-card {
+      padding: 15px 16px 14px 22px;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .notebook-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(129, 140, 248, 0.55);
+    }
+
+    .nb-spine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .nb-spine-sky { background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%); }
+    .nb-spine-lavender { background: linear-gradient(180deg, #c4b5fd 0%, #818cf8 100%); }
+    .nb-spine-sakura { background: linear-gradient(180deg, #fbcfe8 0%, #f472b6 100%); }
+    .nb-spine-mint { background: linear-gradient(180deg, #a7f3d0 0%, #34d399 100%); }
+    .nb-spine-amber { background: linear-gradient(180deg, #fde68a 0%, #fbbf24 100%); }
+
+    .nb-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .nb-card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .nb-star-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-subtle);
+      font-size: 1.05rem;
+      line-height: 1;
+      padding: 4px;
+      border-radius: 999px;
+      transition: transform 0.12s ease, color 0.12s ease, background 0.12s ease;
+    }
+
+    .nb-star-btn:hover {
+      background: var(--surface-2);
+      transform: scale(1.1);
+    }
+
+    .nb-star-btn.is-starred {
+      color: #f59e0b;
+    }
+
+    .nb-card-excerpt {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.4em;
+    }
+
+    .nb-card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .nb-card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+    }
+
+    /* Notebook Editor View */
+    .nb-editor-view {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .nb-topbar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nb-topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nb-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nb-title-input {
+      flex: 1 1 240px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: var(--surface-2);
+      color: var(--text);
+      outline: none;
+    }
+
+    .nb-title-input:focus {
+      border-color: rgba(129, 140, 248, 0.7);
+      background: var(--surface-strong);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .nb-save-status {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      white-space: nowrap;
+    }
+
+    .nb-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(290px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .nb-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .nb-paper-card, .nb-attach-card, .nb-highlights-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nb-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nb-card-head h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .nb-quick-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nb-content-textarea {
+      width: 100%;
+      min-height: 290px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-strong);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 27px,
+        rgba(148, 163, 184, 0.14) 27px,
+        rgba(148, 163, 184, 0.14) 28px
+      );
+      line-height: 28px;
+      font-size: 0.93rem;
+      color: var(--text);
+      outline: none;
+      resize: vertical;
+    }
+
+    .nb-content-textarea:focus {
+      border-color: rgba(129, 140, 248, 0.7);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .nb-dropzone {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface-2);
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .nb-dropzone:hover, .nb-dropzone.is-dragover {
+      border-color: rgba(129, 140, 248, 0.85);
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+
+    .nb-attach-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nb-attach-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .file-ext-badge {
+      min-width: 46px;
+      height: 36px;
+      padding: 0 8px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .ext-pdf { background: rgba(244, 63, 94, 0.15); color: #e11d48; }
+    .ext-xls { background: rgba(16, 185, 129, 0.16); color: #059669; }
+    .ext-doc { background: rgba(59, 130, 246, 0.15); color: #2563eb; }
+    .ext-img { background: rgba(168, 85, 247, 0.15); color: #7c3aed; }
+    .ext-other { background: rgba(100, 116, 139, 0.16); color: var(--text-muted); }
+
+    [data-theme="dark"] .ext-pdf { color: #fda4af; }
+    [data-theme="dark"] .ext-xls { color: #6ee7b7; }
+    [data-theme="dark"] .ext-doc { color: #93c5fd; }
+    [data-theme="dark"] .ext-img { color: #d8b4fe; }
+
+    .nb-attach-info {
+      flex: 1 1 150px;
+      min-width: 0;
+    }
+
+    .nb-attach-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nb-attach-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+    }
+
+    .att-sync-pill {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--tier-zero-bg);
+      color: var(--text-muted);
+    }
+
+    .att-sync-pill.is-synced {
+      background: var(--tier-done-bg);
+      color: var(--tier-done);
+    }
+
+    .att-sync-pill.is-uploading {
+      background: var(--primary-soft);
+      color: var(--tier-mid);
+    }
+
+    .nb-attach-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Highlighted / Bookmarked Notes Panel */
+    .hl-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .hl-form-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .hl-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 460px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .hl-card {
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hl-important { background: rgba(251, 207, 232, 0.56); color: #831843; }
+    .hl-review { background: rgba(253, 230, 138, 0.58); color: #78350f; }
+    .hl-formula { background: rgba(221, 214, 254, 0.58); color: #3730a3; }
+    .hl-mastered { background: rgba(167, 243, 208, 0.56); color: #064e3b; }
+
+    [data-theme="dark"] .hl-important { background: rgba(244, 114, 182, 0.22); color: #fce7f3; border-color: rgba(249, 168, 212, 0.3); }
+    [data-theme="dark"] .hl-review { background: rgba(251, 191, 36, 0.22); color: #fef3c7; border-color: rgba(252, 211, 77, 0.3); }
+    [data-theme="dark"] .hl-formula { background: rgba(129, 140, 248, 0.24); color: #e0e7ff; border-color: rgba(165, 180, 252, 0.3); }
+    [data-theme="dark"] .hl-mastered { background: rgba(52, 211, 153, 0.22); color: #d1fae5; border-color: rgba(110, 231, 183, 0.3); }
+
+    .hl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hl-tag-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    [data-theme="dark"] .hl-tag-pill {
+      background: rgba(15, 23, 42, 0.42);
+    }
+
+    .hl-text {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 500;
+      white-space: pre-line;
+      word-break: break-word;
+      line-height: 1.4;
+    }
+
+    /* File Preview Modal */
+    .preview-modal {
+      max-width: min(920px, calc(100vw - 24px));
+    }
+
+    .preview-body {
+      min-height: 180px;
+      max-height: 70vh;
+      overflow: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .preview-body img {
+      max-width: 100%;
+      max-height: 66vh;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    .preview-body iframe {
+      width: 100%;
+      height: 65vh;
+      border: none;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .preview-body pre {
+      width: 100%;
+      max-height: 65vh;
+      overflow: auto;
+      margin: 0;
+      padding: 12px;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      align-self: flex-start;
+      text-align: left;
+    }
+
+    @media (max-width: 980px) {
+      .nb-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 600px) {
       .app-shell { padding: 12px 12px 48px; }
       .form-grid, .stats-grid, .task-list, .segmented { grid-template-columns: 1fr; }
@@ -2347,6 +2959,10 @@
           <button type="button" class="pill-btn" data-status="schedule" id="navScheduleBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             Thời khóa biểu
+          </button>
+          <button type="button" class="pill-btn" data-status="library" id="navLibraryBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Thư mục
           </button>
         </nav>
       </div>
@@ -2561,6 +3177,115 @@
         </div>
 
         <nav class="card schedule-bottom-bar" id="scheduleDayBar" aria-label="Chọn ngày xem chi tiết"></nav>
+      </section>
+
+      <!-- Library View: Nested Folders, Study Notebooks & File Attachments -->
+      <section id="libraryView" class="library-view hidden" aria-label="Thư mục và quyển vở kiến thức">
+        <!-- Browser Sub-View -->
+        <div id="libraryBrowserView" class="library-view">
+          <div class="card library-header">
+            <div class="library-header-left">
+              <h2>Thư mục &amp; Vở kiến thức</h2>
+              <nav class="lib-breadcrumbs" id="libraryBreadcrumbs" aria-label="Đường dẫn thư mục"></nav>
+            </div>
+            <div class="library-header-actions">
+              <div class="daily-filter-pills" id="libraryFilterPills">
+                <button type="button" class="daily-filter-btn active" data-lib-filter="all">Tất cả</button>
+                <button type="button" class="daily-filter-btn" data-lib-filter="starred">★ Đã đánh dấu</button>
+              </div>
+              <button type="button" class="btn btn-sm" id="btnNewFolder">+ Thư mục</button>
+              <button type="button" class="btn btn-primary" style="height:36px;padding:0 15px;" id="btnNewNotebook">+ Quyển vở</button>
+            </div>
+          </div>
+
+          <div class="lib-section" id="foldersSection">
+            <h3 class="lib-section-title">Thư mục con</h3>
+            <div class="folder-grid" id="folderGrid"></div>
+          </div>
+
+          <div class="lib-section" id="notebooksSection">
+            <h3 class="lib-section-title">Quyển vở kiến thức</h3>
+            <div class="notebook-grid" id="notebookGrid"></div>
+          </div>
+        </div>
+
+        <!-- Notebook Editor Sub-View -->
+        <div id="notebookEditorView" class="nb-editor-view hidden">
+          <div class="card nb-topbar">
+            <div class="nb-topbar-row">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="btnNbBack">&lsaquo; Quay lại</button>
+                <span class="badge badge-subject" id="nbFolderBadge">Thư mục gốc</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div class="color-swatches" id="nbColorSwatches" title="Đổi màu gáy vở">
+                  <button type="button" class="swatch-btn" data-nb-color="sky" style="width:20px;height:20px;background:#7dd3fc;color:#7dd3fc;" title="Xanh pastel"></button>
+                  <button type="button" class="swatch-btn" data-nb-color="lavender" style="width:20px;height:20px;background:#c4b5fd;color:#a5b4fc;" title="Tím oải hương"></button>
+                  <button type="button" class="swatch-btn" data-nb-color="sakura" style="width:20px;height:20px;background:#f9a8d4;color:#f472b6;" title="Hồng sakura"></button>
+                  <button type="button" class="swatch-btn" data-nb-color="mint" style="width:20px;height:20px;background:#6ee7b7;color:#34d399;" title="Xanh bạc hà"></button>
+                  <button type="button" class="swatch-btn" data-nb-color="amber" style="width:20px;height:20px;background:#fcd34d;color:#fbbf24;" title="Vàng kem"></button>
+                </div>
+                <button type="button" class="btn btn-sm" id="btnNbStar">☆ Đánh dấu</button>
+                <span class="nb-save-status" id="nbSaveStatus">Đã lưu</span>
+              </div>
+            </div>
+            <div class="nb-title-row">
+              <input type="text" id="nbTitleInput" class="nb-title-input" placeholder="Tên quyển vở kiến thức..." maxlength="120" aria-label="Tên quyển vở" />
+            </div>
+          </div>
+
+          <div class="nb-workspace">
+            <div class="nb-left-col">
+              <!-- Daily Knowledge Notes -->
+              <div class="card nb-paper-card">
+                <div class="nb-card-head">
+                  <h3>Nội dung hệ thống kiến thức</h3>
+                  <div class="nb-quick-tools">
+                    <button type="button" class="btn btn-sm" id="btnInsertDate">+ Ngày hôm nay</button>
+                    <button type="button" class="btn btn-sm" id="btnInsertSection">+ Mục mới</button>
+                    <button type="button" class="btn btn-sm" id="btnInsertNote">+ Lưu ý</button>
+                  </div>
+                </div>
+                <textarea id="nbContentInput" class="nb-content-textarea" placeholder="Ghi chép lại kiến thức trọng tâm sau mỗi ngày học..."></textarea>
+              </div>
+
+              <!-- Universal File Attachments -->
+              <div class="card nb-attach-card">
+                <div class="nb-card-head">
+                  <h3>Tệp đính kèm <span class="section-hint" id="nbAttachCount">(0)</span></h3>
+                  <button type="button" class="btn btn-primary btn-sm" id="btnNbUploadFile">+ Tải tệp lên</button>
+                  <input type="file" id="nbFileInput" multiple class="hidden" />
+                </div>
+                <div class="nb-dropzone" id="nbDropzone" role="button" tabindex="0">
+                  Kéo thả tệp vào đây hoặc bấm <strong>Tải tệp lên</strong><br />
+                  <span style="font-size:0.76rem;opacity:0.85;">Hỗ trợ PDF, Excel, Word, JPG, PNG, PPTX, ZIP và tất cả định dạng khác</span>
+                </div>
+                <ul class="nb-attach-list" id="nbAttachmentList"></ul>
+              </div>
+            </div>
+
+            <!-- Marked / Highlighted Notes -->
+            <div class="card nb-highlights-card">
+              <div class="nb-card-head">
+                <h3>Đánh dấu ghi chú</h3>
+                <span class="section-hint" id="nbHighlightCount">0 mục</span>
+              </div>
+              <form class="hl-form" id="nbHighlightForm" novalidate>
+                <div class="hl-form-row">
+                  <select id="hlTagSelect" class="select" style="padding:6px 10px;border-radius:999px;font-size:0.8rem;font-weight:600;" aria-label="Phân loại ghi chú">
+                    <option value="important">Quan trọng</option>
+                    <option value="review">Cần ôn lại</option>
+                    <option value="formula">Công thức / Ý chính</option>
+                    <option value="mastered">Đã nắm vững</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary btn-sm" style="flex-shrink:0;">+ Đánh dấu</button>
+                </div>
+                <textarea id="hlTextInput" class="textarea" rows="2" placeholder="Nhập ý chính, công thức hoặc điểm cần nhớ..." maxlength="500"></textarea>
+              </form>
+              <ul class="hl-list" id="nbHighlightList"></ul>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   </div>
@@ -2822,6 +3547,58 @@
     </div>
   </div>
 
+  <!-- Create / Rename Folder or Notebook Modal -->
+  <div class="modal-backdrop" id="libraryItemModal" role="dialog" aria-modal="true" aria-labelledby="libraryItemModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2 class="modal-title" id="libraryItemModalTitle">Tạo thư mục mới</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="btnCloseLibraryItemModal" aria-label="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="libraryItemForm" novalidate>
+        <input type="hidden" id="libItemKind" value="folder" />
+        <input type="hidden" id="libItemId" value="" />
+        <div class="field">
+          <label for="libItemName" id="libItemNameLabel">Tên thư mục *</label>
+          <input type="text" id="libItemName" class="input" placeholder="Nhập tên..." maxlength="100" required />
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label>Màu sắc</label>
+          <div class="color-swatches" id="libItemColorSwatches">
+            <button type="button" class="swatch-btn active" data-lib-color="sky" style="background:#bae6fd;color:#7dd3fc;" title="Xanh pastel"></button>
+            <button type="button" class="swatch-btn" data-lib-color="lavender" style="background:#ddd6fe;color:#a5b4fc;" title="Tím oải hương"></button>
+            <button type="button" class="swatch-btn" data-lib-color="sakura" style="background:#fbcfe8;color:#f9a8d4;" title="Hồng sakura"></button>
+            <button type="button" class="swatch-btn" data-lib-color="mint" style="background:#a7f3d0;color:#6ee7b7;" title="Xanh bạc hà"></button>
+            <button type="button" class="swatch-btn" data-lib-color="amber" style="background:#fde68a;color:#fcd34d;" title="Vàng kem"></button>
+          </div>
+        </div>
+        <div class="form-error" id="libItemFormError" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btnCancelLibraryItemModal">Hủy</button>
+          <button type="submit" class="btn btn-primary" style="height:38px;padding:0 16px;">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- File Preview Modal -->
+  <div class="modal-backdrop" id="filePreviewModal" role="dialog" aria-modal="true" aria-labelledby="filePreviewTitle">
+    <div class="modal preview-modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="filePreviewTitle" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Xem tệp</h2>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <a id="btnPreviewOpenTab" class="btn btn-sm hidden" target="_blank" rel="noopener">Mở tab mới</a>
+          <button type="button" class="btn btn-sm" id="btnPreviewDownload">Tải về</button>
+          <button type="button" class="btn btn-ghost btn-icon" id="btnCloseFilePreview" aria-label="Đóng">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="preview-body" id="filePreviewBody"></div>
+    </div>
+  </div>
+
   <!-- Cross-Device Sync Modal (Private GitHub Repo) -->
   <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
     <div class="modal">
@@ -2945,6 +3722,12 @@
         tasks: [],
         schedule: [],
         dailyTodos: [],
+        folders: [],
+        notebooks: [],
+        currentFolderId: null,
+        openNotebookId: null,
+        libraryFilter: "all",
+        libModalColor: "sky",
         selectedDailyDate: "",
         dailyFilter: "all",
         editingDailyId: null,
@@ -2958,6 +3741,19 @@
         editingMode: "checklist",
         editingSubtasksSnapshot: []
       };
+
+      const FILES_DB_NAME = "study_progress_files_db_v1";
+      const FILES_STORE_NAME = "files";
+      const MAX_GITHUB_FILE_BYTES = 20 * 1024 * 1024; // 20 MB
+      const HL_TAG_LABELS = {
+        important: "Quan trọng",
+        review: "Cần ôn lại",
+        formula: "Công thức / Ý chính",
+        mastered: "Đã nắm vững"
+      };
+      let activePreviewUrl = "";
+      let activePreviewAtt = null;
+      let nbSaveDebounceTimer = 0;
 
       const SYNC_STORAGE_KEY = "study_progress_sync_v1";
       const DEFAULT_SYNC = {
@@ -3443,13 +4239,352 @@
         }, 1200);
       }
 
+      // ---------- Library Helpers, IndexedDB & GitHub Attachment Sync ----------
+      function sanitizeHighlight(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const text = String(raw.text || "").trim();
+        if (!text) return null;
+        const tag = Object.prototype.hasOwnProperty.call(HL_TAG_LABELS, raw.tag) ? raw.tag : "important";
+        return {
+          id: String(raw.id || makeId("hl")),
+          tag,
+          text: text.slice(0, 500),
+          pinned: Boolean(raw.pinned),
+          createdAt: typeof raw.createdAt === "string" && raw.createdAt ? raw.createdAt : new Date().toISOString()
+        };
+      }
+
+      function sanitizeAttachmentMeta(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const name = String(raw.name || "").trim();
+        if (!name) return null;
+        return {
+          id: String(raw.id || makeId("att")),
+          name: name.slice(0, 180),
+          size: Math.max(0, Number(raw.size) || 0),
+          mime: String(raw.mime || "application/octet-stream").slice(0, 120),
+          uploadedAt: typeof raw.uploadedAt === "string" && raw.uploadedAt ? raw.uploadedAt : new Date().toISOString(),
+          remotePath: String(raw.remotePath || ""),
+          remoteSha: String(raw.remoteSha || "")
+        };
+      }
+
+      function sanitizeFolder(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const name = String(raw.name || "").trim();
+        if (!name) return null;
+        const nowIso = new Date().toISOString();
+        return {
+          id: String(raw.id || makeId("fld")),
+          parentId: raw.parentId ? String(raw.parentId) : null,
+          name: name.slice(0, 100),
+          color: SCH_COLORS.includes(raw.color) ? raw.color : "sky",
+          createdAt: typeof raw.createdAt === "string" && raw.createdAt ? raw.createdAt : nowIso,
+          updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt ? raw.updatedAt : nowIso
+        };
+      }
+
+      function sanitizeNotebook(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const title = String(raw.title || "").trim();
+        if (!title) return null;
+        const nowIso = new Date().toISOString();
+        return {
+          id: String(raw.id || makeId("nb")),
+          folderId: raw.folderId ? String(raw.folderId) : null,
+          title: title.slice(0, 120),
+          color: SCH_COLORS.includes(raw.color) ? raw.color : "sky",
+          starred: Boolean(raw.starred),
+          content: String(raw.content || ""),
+          highlights: Array.isArray(raw.highlights) ? raw.highlights.map(sanitizeHighlight).filter(Boolean) : [],
+          attachments: Array.isArray(raw.attachments) ? raw.attachments.map(sanitizeAttachmentMeta).filter(Boolean) : [],
+          createdAt: typeof raw.createdAt === "string" && raw.createdAt ? raw.createdAt : nowIso,
+          updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt ? raw.updatedAt : nowIso
+        };
+      }
+
+      function createSeedLibrary() {
+        const now = new Date().toISOString();
+        const fldId = makeId("fld");
+        return {
+          folders: [
+            {
+              id: fldId,
+              parentId: null,
+              name: "Tổng hợp kiến thức",
+              color: "lavender",
+              createdAt: now,
+              updatedAt: now
+            }
+          ],
+          notebooks: [
+            {
+              id: makeId("nb"),
+              folderId: fldId,
+              title: "Vở ghi chép mẫu",
+              color: "sky",
+              starred: true,
+              content: "— " + getTodayFileStamp() + " —\n• Hệ thống lại các ý quan trọng sau mỗi buổi học.\n• Có thể tải lên PDF, Excel, Word, JPG và mọi định dạng tệp ở mục bên dưới.",
+              highlights: [
+                {
+                  id: makeId("hl"),
+                  tag: "important",
+                  text: "Ôn lại kiến thức trong vòng 24 giờ sau buổi học để nhớ lâu hơn.",
+                  pinned: true,
+                  createdAt: now
+                }
+              ],
+              attachments: [],
+              createdAt: now,
+              updatedAt: now
+            }
+          ]
+        };
+      }
+
+      function formatFileSize(bytes) {
+        const b = Number(bytes) || 0;
+        if (b < 1024) return `${b} B`;
+        if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+        return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function getFileExtInfo(name, mime) {
+        const parts = String(name || "").split(".");
+        const ext = parts.length > 1 ? parts.pop().toLowerCase().slice(0, 6) : "";
+        if (ext === "pdf" || mime === "application/pdf") return { label: "PDF", cls: "ext-pdf" };
+        if (["xlsx", "xls", "csv", "ods"].includes(ext)) return { label: ext.toUpperCase(), cls: "ext-xls" };
+        if (["docx", "doc", "rtf", "odt"].includes(ext)) return { label: ext.toUpperCase(), cls: "ext-doc" };
+        if (["jpg", "jpeg", "png", "gif", "webp", "bmp", "svg"].includes(ext) || String(mime).startsWith("image/")) {
+          return { label: ext ? ext.toUpperCase() : "IMG", cls: "ext-img" };
+        }
+        return { label: ext ? ext.toUpperCase() : "FILE", cls: "ext-other" };
+      }
+
+      function makeSafeRemoteSlug(filename) {
+        const raw = String(filename || "file");
+        const dotIdx = raw.lastIndexOf(".");
+        const base = dotIdx > 0 ? raw.slice(0, dotIdx) : raw;
+        const ext = dotIdx > 0 ? raw.slice(dotIdx).replace(/[^a-zA-Z0-9.]/g, "").slice(0, 12) : "";
+        const slug = base
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-zA-Z0-9_-]+/g, "_")
+          .replace(/^_+|_+$/g, "")
+          .slice(0, 48) || "file";
+        return slug + ext;
+      }
+
+      // IndexedDB binary store (supports large PDF/Excel/Word/JPG offline)
+      function openFilesDb() {
+        return new Promise((resolve, reject) => {
+          if (typeof indexedDB === "undefined") {
+            reject(new Error("IDB_UNAVAILABLE"));
+            return;
+          }
+          const req = indexedDB.open(FILES_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(FILES_STORE_NAME)) {
+              db.createObjectStore(FILES_STORE_NAME, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error("IDB_OPEN_FAILED"));
+        });
+      }
+
+      async function idbPutFile(id, blob) {
+        const db = await openFilesDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(FILES_STORE_NAME, "readwrite");
+          tx.objectStore(FILES_STORE_NAME).put({ id, blob, updatedAt: Date.now() });
+          tx.oncomplete = () => { db.close(); resolve(true); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        });
+      }
+
+      async function idbGetFile(id) {
+        const db = await openFilesDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(FILES_STORE_NAME, "readonly");
+          const req = tx.objectStore(FILES_STORE_NAME).get(id);
+          req.onsuccess = () => {
+            db.close();
+            resolve(req.result && req.result.blob ? req.result.blob : null);
+          };
+          req.onerror = () => { db.close(); reject(req.error); };
+        });
+      }
+
+      async function idbDeleteFile(id) {
+        try {
+          const db = await openFilesDb();
+          return new Promise((resolve) => {
+            const tx = db.transaction(FILES_STORE_NAME, "readwrite");
+            tx.objectStore(FILES_STORE_NAME).delete(id);
+            tx.oncomplete = () => { db.close(); resolve(true); };
+            tx.onerror = () => { db.close(); resolve(false); };
+          });
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function arrayBufferToBase64(buffer) {
+        const bytes = new Uint8Array(buffer);
+        const chunkSize = 8192;
+        let binary = "";
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          const sub = bytes.subarray(i, i + chunkSize);
+          binary += String.fromCharCode.apply(null, sub);
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUint8Array(b64) {
+        const clean = String(b64 || "").replace(/\s+/g, "");
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i += 1) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      function githubFileUrl(remotePath) {
+        const repo = String(syncConfig.repo || "").trim();
+        if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) return null;
+        const encoded = String(remotePath || "")
+          .replace(/^\/+/, "")
+          .split("/")
+          .map(encodeURIComponent)
+          .join("/");
+        return `https://api.github.com/repos/${repo}/contents/${encoded}`;
+      }
+
+      async function uploadAttachmentToGitHub(attMeta, blob) {
+        if (!syncConfig.enabled || !syncConfig.repo || !syncConfig.token) return false;
+        if (blob.size > MAX_GITHUB_FILE_BYTES) return false;
+        const safePath = `attachments/${attMeta.id}_${makeSafeRemoteSlug(attMeta.name)}`;
+        const url = githubFileUrl(safePath);
+        if (!url) return false;
+
+        try {
+          const buffer = await blob.arrayBuffer();
+          const b64 = arrayBufferToBase64(buffer);
+          const body = {
+            message: `Upload attachment ${attMeta.name}`,
+            content: b64
+          };
+          if (attMeta.remoteSha) body.sha = attMeta.remoteSha;
+          const res = await fetch(url, {
+            method: "PUT",
+            headers: {
+              Authorization: `Bearer ${syncConfig.token}`,
+              Accept: "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(body)
+          });
+          if (!res.ok) return false;
+          const data = await res.json();
+          attMeta.remotePath = safePath;
+          attMeta.remoteSha = data && data.content && data.content.sha ? data.content.sha : "";
+          saveState(true);
+          if (state.activeView === "library" && state.openNotebookId) {
+            renderNotebookEditor();
+          }
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      async function fetchAttachmentBlob(attMeta) {
+        try {
+          const localBlob = await idbGetFile(attMeta.id);
+          if (localBlob) return localBlob;
+        } catch (err) {
+          // continue to remote check
+        }
+
+        if (!attMeta.remotePath || !syncConfig.enabled || !syncConfig.repo || !syncConfig.token) {
+          return null;
+        }
+        const url = githubFileUrl(attMeta.remotePath);
+        if (!url) return null;
+
+        try {
+          const res = await fetch(`${url}?t=${Date.now()}`, {
+            headers: {
+              Authorization: `Bearer ${syncConfig.token}`,
+              Accept: "application/vnd.github+json"
+            }
+          });
+          if (!res.ok) return null;
+          const data = await res.json();
+          let b64 = data && data.content ? data.content : "";
+
+          // Files > 1 MB return empty content from Contents API; use Git Blobs API
+          if (!b64 && data && data.sha) {
+            const blobRes = await fetch(`https://api.github.com/repos/${syncConfig.repo.trim()}/git/blobs/${encodeURIComponent(data.sha)}`, {
+              headers: {
+                Authorization: `Bearer ${syncConfig.token}`,
+                Accept: "application/vnd.github+json"
+              }
+            });
+            if (!blobRes.ok) return null;
+            const blobData = await blobRes.json();
+            b64 = blobData && blobData.content ? blobData.content : "";
+          }
+          if (!b64) return null;
+
+          const bytes = base64ToUint8Array(b64);
+          const blob = new Blob([bytes], { type: attMeta.mime || "application/octet-stream" });
+          try {
+            await idbPutFile(attMeta.id, blob);
+          } catch (err) {
+            // cache failure non-fatal
+          }
+          return blob;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      async function deleteAttachmentFromGitHub(attMeta) {
+        if (!attMeta || !attMeta.remotePath || !attMeta.remoteSha) return;
+        if (!syncConfig.enabled || !syncConfig.repo || !syncConfig.token) return;
+        const url = githubFileUrl(attMeta.remotePath);
+        if (!url) return;
+        try {
+          await fetch(url, {
+            method: "DELETE",
+            headers: {
+              Authorization: `Bearer ${syncConfig.token}`,
+              Accept: "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              message: `Delete attachment ${attMeta.name}`,
+              sha: attMeta.remoteSha
+            })
+          });
+        } catch (err) {
+          // best-effort remote cleanup
+        }
+      }
+
       function buildSyncPayloadObject() {
         return {
           schemaVersion: 1,
           lastModified: state.lastModified || new Date().toISOString(),
           tasks: state.tasks,
           schedule: state.schedule,
-          dailyTodos: state.dailyTodos
+          dailyTodos: state.dailyTodos,
+          folders: state.folders,
+          notebooks: state.notebooks
         };
       }
 
@@ -3556,6 +4691,12 @@
               if (Array.isArray(remoteObj.dailyTodos)) {
                 state.dailyTodos = remoteObj.dailyTodos.map(sanitizeDailyTodo).filter(Boolean);
               }
+              if (Array.isArray(remoteObj.folders)) {
+                state.folders = remoteObj.folders.map(sanitizeFolder).filter(Boolean);
+              }
+              if (Array.isArray(remoteObj.notebooks)) {
+                state.notebooks = remoteObj.notebooks.map(sanitizeNotebook).filter(Boolean);
+              }
               if (remoteObj.lastModified) {
                 state.lastModified = String(remoteObj.lastModified);
               }
@@ -3609,7 +4750,9 @@
             lastModified: state.lastModified,
             tasks: state.tasks,
             schedule: state.schedule,
-            dailyTodos: state.dailyTodos
+            dailyTodos: state.dailyTodos,
+            folders: state.folders,
+            notebooks: state.notebooks
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (err) {
@@ -3627,6 +4770,9 @@
           state.tasks = createSeedTasks();
           state.schedule = createSeedSchedule();
           state.dailyTodos = createSeedDailyTodos();
+          const lib = createSeedLibrary();
+          state.folders = lib.folders;
+          state.notebooks = lib.notebooks;
           state.lastModified = new Date().toISOString();
           saveState(false);
           return;
@@ -3652,11 +4798,23 @@
             } else {
               state.dailyTodos = [];
             }
+            if (Array.isArray(parsed.folders)) {
+              state.folders = parsed.folders.map(sanitizeFolder).filter(Boolean);
+            } else {
+              state.folders = [];
+            }
+            if (Array.isArray(parsed.notebooks)) {
+              state.notebooks = parsed.notebooks.map(sanitizeNotebook).filter(Boolean);
+            } else {
+              state.notebooks = [];
+            }
           }
         } catch (err) {
           state.tasks = [];
           state.schedule = [];
           state.dailyTodos = [];
+          state.folders = [];
+          state.notebooks = [];
         }
       }
 
@@ -4415,14 +5573,425 @@
           .join("");
       }
 
+      // ---------- Library: Nested Folders & Study Notebooks Rendering ----------
+      function getFolderPath(folderId) {
+        const path = [];
+        let cur = folderId;
+        const guard = new Set();
+        while (cur && !guard.has(cur)) {
+          guard.add(cur);
+          const f = state.folders.find((x) => x.id === cur);
+          if (!f) break;
+          path.unshift(f);
+          cur = f.parentId;
+        }
+        return path;
+      }
+
+      function getDescendantFolderIds(rootId) {
+        const ids = [rootId];
+        let i = 0;
+        while (i < ids.length) {
+          const parent = ids[i];
+          state.folders.forEach((f) => {
+            if (f.parentId === parent && !ids.includes(f.id)) {
+              ids.push(f.id);
+            }
+          });
+          i += 1;
+        }
+        return ids;
+      }
+
+      function renderLibrary() {
+        const browserEl = document.getElementById("libraryBrowserView");
+        const editorEl = document.getElementById("notebookEditorView");
+        if (!browserEl || !editorEl) return;
+
+        if (state.openNotebookId) {
+          const exists = state.notebooks.find((n) => n.id === state.openNotebookId);
+          if (exists) {
+            browserEl.classList.add("hidden");
+            editorEl.classList.remove("hidden");
+            renderNotebookEditor();
+            return;
+          }
+          state.openNotebookId = null;
+        }
+
+        if (state.currentFolderId && !state.folders.some((f) => f.id === state.currentFolderId)) {
+          state.currentFolderId = null;
+        }
+
+        editorEl.classList.add("hidden");
+        browserEl.classList.remove("hidden");
+
+        // Breadcrumbs
+        const crumbsEl = document.getElementById("libraryBreadcrumbs");
+        const path = getFolderPath(state.currentFolderId);
+        const crumbHtml = [`<button type="button" class="crumb-btn ${!state.currentFolderId ? "is-current" : ""}" data-crumb-id="">Thư mục gốc</button>`];
+        path.forEach((f, idx) => {
+          const isLast = idx === path.length - 1;
+          crumbHtml.push(`<span class="crumb-sep">›</span>`);
+          crumbHtml.push(`<button type="button" class="crumb-btn ${isLast ? "is-current" : ""}" data-crumb-id="${escapeHtml(f.id)}">${escapeHtml(f.name)}</button>`);
+        });
+        crumbsEl.innerHTML = crumbHtml.join("");
+
+        document.querySelectorAll("#libraryFilterPills .daily-filter-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.libFilter === state.libraryFilter);
+        });
+
+        const q = state.activeView === "library" ? state.filters.search.trim().toLowerCase() : "";
+        const childFolders = q
+          ? state.folders.filter((f) => f.name.toLowerCase().includes(q))
+          : state.folders.filter((f) => (f.parentId || null) === (state.currentFolderId || null));
+
+        const visibleNotebooks = state.notebooks
+          .filter((nb) => {
+            if (state.libraryFilter === "starred" && !nb.starred) return false;
+            if (q) {
+              const hay = [
+                nb.title,
+                nb.content,
+                ...nb.highlights.map((h) => h.text),
+                ...nb.attachments.map((a) => a.name)
+              ].join(" ").toLowerCase();
+              return hay.includes(q);
+            }
+            if (state.libraryFilter === "starred") return true;
+            return (nb.folderId || null) === (state.currentFolderId || null);
+          })
+          .sort((a, b) => {
+            if (a.starred !== b.starred) return a.starred ? -1 : 1;
+            return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+          });
+
+        const folderSection = document.getElementById("foldersSection");
+        const folderGrid = document.getElementById("folderGrid");
+        if (state.libraryFilter === "starred" && !q) {
+          folderSection.classList.add("hidden");
+        } else {
+          folderSection.classList.remove("hidden");
+          if (childFolders.length === 0) {
+            folderGrid.innerHTML = `<div class="section-hint" style="padding:4px 6px;">Chưa có thư mục con. Nhấn <strong>+ Thư mục</strong> để tạo.</div>`;
+          } else {
+            folderGrid.innerHTML = childFolders
+              .map((f) => {
+                const subCount = state.folders.filter((x) => x.parentId === f.id).length;
+                const nbCount = state.notebooks.filter((x) => x.folderId === f.id).length;
+                return `
+                  <div class="card folder-card" data-folder-id="${escapeHtml(f.id)}">
+                    <div class="folder-icon-wrap sch-c-${escapeHtml(f.color)}" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" opacity="0.9"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
+                    </div>
+                    <div class="folder-info">
+                      <h4 class="folder-name">${escapeHtml(f.name)}</h4>
+                      <div class="folder-meta">${subCount} thư mục • ${nbCount} quyển vở</div>
+                    </div>
+                    <div class="lib-card-actions">
+                      <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;" data-lib-action="rename-folder" data-id="${escapeHtml(f.id)}" title="Đổi tên" aria-label="Đổi tên thư mục">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      </button>
+                      <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;" data-lib-action="delete-folder" data-id="${escapeHtml(f.id)}" title="Xóa thư mục" aria-label="Xóa thư mục">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("");
+          }
+        }
+
+        const nbGrid = document.getElementById("notebookGrid");
+        if (visibleNotebooks.length === 0) {
+          nbGrid.innerHTML = `<div class="empty-state" style="padding:32px 16px;">Chưa có quyển vở nào ở đây. Nhấn <strong>+ Quyển vở</strong> để bắt đầu hệ thống kiến thức!</div>`;
+        } else {
+          nbGrid.innerHTML = visibleNotebooks
+            .map((nb) => {
+              const excerpt = (nb.content || "").trim() || "Nhấn để mở vở ghi chép và tải tệp tài liệu...";
+              return `
+                <article class="card notebook-card" data-notebook-id="${escapeHtml(nb.id)}">
+                  <div class="nb-spine nb-spine-${escapeHtml(nb.color)}" aria-hidden="true"></div>
+                  <div class="nb-card-top">
+                    <h4 class="nb-card-title">${escapeHtml(nb.title)}</h4>
+                    <button type="button" class="nb-star-btn ${nb.starred ? "is-starred" : ""}" data-lib-action="toggle-nb-star" data-id="${escapeHtml(nb.id)}" title="${nb.starred ? "Bỏ đánh dấu" : "Đánh dấu quyển vở"}">${nb.starred ? "★" : "☆"}</button>
+                  </div>
+                  <p class="nb-card-excerpt">${escapeHtml(excerpt)}</p>
+                  <div class="nb-card-badges">
+                    <span class="badge badge-subject">${nb.highlights.length} ghi chú đánh dấu</span>
+                    <span class="badge">${nb.attachments.length} tệp</span>
+                  </div>
+                  <div class="nb-card-footer">
+                    <span>Cập nhật: ${formatDateTimeVi(nb.updatedAt)}</span>
+                    <div class="lib-card-actions">
+                      <button type="button" class="btn btn-ghost btn-icon" style="width:26px;height:26px;" data-lib-action="rename-notebook" data-id="${escapeHtml(nb.id)}" title="Đổi tên" aria-label="Đổi tên vở">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      </button>
+                      <button type="button" class="btn btn-ghost btn-icon" style="width:26px;height:26px;" data-lib-action="delete-notebook" data-id="${escapeHtml(nb.id)}" title="Xóa quyển vở" aria-label="Xóa quyển vở">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      function renderNotebookEditor() {
+        const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+        if (!nb) return;
+
+        const folderObj = nb.folderId ? state.folders.find((f) => f.id === nb.folderId) : null;
+        document.getElementById("nbFolderBadge").textContent = folderObj ? folderObj.name : "Thư mục gốc";
+
+        const titleEl = document.getElementById("nbTitleInput");
+        if (document.activeElement !== titleEl) titleEl.value = nb.title;
+
+        const contentEl = document.getElementById("nbContentInput");
+        if (document.activeElement !== contentEl) contentEl.value = nb.content;
+
+        document.querySelectorAll("#nbColorSwatches .swatch-btn").forEach((sw) => {
+          sw.classList.toggle("active", sw.dataset.nbColor === nb.color);
+        });
+
+        const starBtn = document.getElementById("btnNbStar");
+        starBtn.textContent = nb.starred ? "★ Đã đánh dấu" : "☆ Đánh dấu";
+        starBtn.style.color = nb.starred ? "#d97706" : "";
+
+        // Attachments
+        document.getElementById("nbAttachCount").textContent = `(${nb.attachments.length})`;
+        const attListEl = document.getElementById("nbAttachmentList");
+        if (nb.attachments.length === 0) {
+          attListEl.innerHTML = `<li class="section-hint" style="padding:4px 2px;">Chưa có tệp đính kèm nào.</li>`;
+        } else {
+          attListEl.innerHTML = nb.attachments
+            .map((att) => {
+              const extInfo = getFileExtInfo(att.name, att.mime);
+              const synced = Boolean(att.remotePath);
+              const syncLabel = synced ? "Đã đồng bộ" : "Chỉ trên máy";
+              return `
+                <li class="nb-attach-item" data-att-id="${escapeHtml(att.id)}">
+                  <div class="file-ext-badge ${extInfo.cls}">${escapeHtml(extInfo.label)}</div>
+                  <div class="nb-attach-info">
+                    <div class="nb-attach-name" title="${escapeHtml(att.name)}">${escapeHtml(att.name)}</div>
+                    <div class="nb-attach-meta">
+                      <span>${formatFileSize(att.size)}</span>
+                      <span>• ${formatDateTimeVi(att.uploadedAt)}</span>
+                      <span class="att-sync-pill ${synced ? "is-synced" : ""}">${syncLabel}</span>
+                    </div>
+                  </div>
+                  <div class="nb-attach-actions">
+                    <button type="button" class="btn btn-sm" data-att-action="preview">Xem</button>
+                    <button type="button" class="btn btn-sm" data-att-action="download">Tải về</button>
+                    <button type="button" class="btn btn-ghost btn-icon" style="width:30px;height:30px;" data-att-action="delete" title="Xóa tệp" aria-label="Xóa tệp">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    </button>
+                  </div>
+                </li>
+              `;
+            })
+            .join("");
+        }
+
+        // Highlighted notes (pinned first)
+        document.getElementById("nbHighlightCount").textContent = `${nb.highlights.length} mục`;
+        const hlListEl = document.getElementById("nbHighlightList");
+        const sortedHl = [...nb.highlights].sort((a, b) => {
+          if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        });
+        if (sortedHl.length === 0) {
+          hlListEl.innerHTML = `<li class="section-hint" style="padding:10px 4px;text-align:center;">Chưa có ghi chú nào được đánh dấu.</li>`;
+        } else {
+          hlListEl.innerHTML = sortedHl
+            .map((hl) => `
+              <li class="hl-card hl-${escapeHtml(hl.tag)}" data-hl-id="${escapeHtml(hl.id)}">
+                <div class="hl-top">
+                  <span class="hl-tag-pill">${escapeHtml(HL_TAG_LABELS[hl.tag] || "Ghi chú")}</span>
+                  <div style="display:flex;align-items:center;gap:2px;">
+                    <button type="button" class="nb-star-btn ${hl.pinned ? "is-starred" : ""}" style="color:inherit;font-size:0.95rem;" data-hl-action="pin" title="${hl.pinned ? "Bỏ ghim" : "Ghim lên đầu"}">${hl.pinned ? "★" : "☆"}</button>
+                    <button type="button" class="btn btn-ghost btn-icon" style="width:26px;height:26px;color:inherit;" data-hl-action="delete" title="Xóa ghi chú đánh dấu" aria-label="Xóa">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <p class="hl-text">${escapeHtml(hl.text)}</p>
+              </li>
+            `)
+            .join("");
+        }
+      }
+
+      async function handleUploadFilesToNotebook(fileList) {
+        const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+        if (!nb || !fileList || fileList.length === 0) return;
+
+        const files = Array.from(fileList);
+        let savedLocal = 0;
+        let uploadedCloud = 0;
+
+        for (const file of files) {
+          const attMeta = {
+            id: makeId("att"),
+            name: String(file.name || "file").slice(0, 180),
+            size: file.size || 0,
+            mime: file.type || "application/octet-stream",
+            uploadedAt: new Date().toISOString(),
+            remotePath: "",
+            remoteSha: ""
+          };
+          try {
+            await idbPutFile(attMeta.id, file);
+          } catch (err) {
+            showToast(`Không lưu được tệp "${file.name}" vào trình duyệt.`);
+            continue;
+          }
+          nb.attachments.unshift(attMeta);
+          nb.updatedAt = new Date().toISOString();
+          savedLocal += 1;
+          saveState(true);
+          renderNotebookEditor();
+
+          if (syncConfig.enabled && syncConfig.repo && syncConfig.token) {
+            if (file.size <= MAX_GITHUB_FILE_BYTES) {
+              const ok = await uploadAttachmentToGitHub(attMeta, file);
+              if (ok) uploadedCloud += 1;
+            } else {
+              showToast(`Tệp "${file.name}" > 20 MB chỉ lưu trên máy này.`);
+            }
+          }
+        }
+
+        if (savedLocal > 0) {
+          const msg = uploadedCloud > 0
+            ? `Đã tải ${savedLocal} tệp (${uploadedCloud} tệp đã đồng bộ lên GitHub).`
+            : `Đã lưu ${savedLocal} tệp vào quyển vở.`;
+          showToast(msg);
+        }
+      }
+
+      function closeFilePreview() {
+        document.getElementById("filePreviewModal").classList.remove("open");
+        document.getElementById("filePreviewBody").innerHTML = "";
+        if (activePreviewUrl) {
+          URL.revokeObjectURL(activePreviewUrl);
+          activePreviewUrl = "";
+        }
+        activePreviewAtt = null;
+      }
+
+      async function openFilePreview(attMeta) {
+        const modal = document.getElementById("filePreviewModal");
+        const titleEl = document.getElementById("filePreviewTitle");
+        const bodyEl = document.getElementById("filePreviewBody");
+        const openTabBtn = document.getElementById("btnPreviewOpenTab");
+
+        titleEl.textContent = attMeta.name;
+        bodyEl.innerHTML = `<div class="section-hint">Đang tải tệp...</div>`;
+        openTabBtn.classList.add("hidden");
+        modal.classList.add("open");
+        activePreviewAtt = attMeta;
+
+        const blob = await fetchAttachmentBlob(attMeta);
+        if (!blob) {
+          bodyEl.innerHTML = `<div class="sch-empty">Không tìm thấy tệp trên máy này. Hãy đảm bảo đã kết nối đồng bộ GitHub để tải tệp từ đám mây.</div>`;
+          return;
+        }
+
+        if (activePreviewUrl) URL.revokeObjectURL(activePreviewUrl);
+        activePreviewUrl = URL.createObjectURL(blob);
+        openTabBtn.href = activePreviewUrl;
+
+        const nameLower = String(attMeta.name || "").toLowerCase();
+        const mime = String(attMeta.mime || blob.type || "").toLowerCase();
+
+        if (mime.startsWith("image/") || /\.(jpg|jpeg|png|gif|webp|bmp|svg)$/.test(nameLower)) {
+          openTabBtn.classList.remove("hidden");
+          bodyEl.innerHTML = `<img src="${activePreviewUrl}" alt="${escapeHtml(attMeta.name)}" />`;
+        } else if (mime === "application/pdf" || nameLower.endsWith(".pdf")) {
+          openTabBtn.classList.remove("hidden");
+          bodyEl.innerHTML = `<iframe src="${activePreviewUrl}" title="${escapeHtml(attMeta.name)}"></iframe>`;
+        } else if (mime.startsWith("text/") || /\.(txt|md|csv|json|js|ts|py|html|css|xml|log)$/.test(nameLower)) {
+          const text = await blob.text();
+          const pre = document.createElement("pre");
+          pre.textContent = text;
+          bodyEl.innerHTML = "";
+          bodyEl.appendChild(pre);
+        } else {
+          bodyEl.innerHTML = `
+            <div class="sch-empty">
+              <div class="file-ext-badge ${getFileExtInfo(attMeta.name, attMeta.mime).cls}" style="width:60px;height:46px;font-size:0.8rem;">${escapeHtml(getFileExtInfo(attMeta.name, attMeta.mime).label)}</div>
+              <p style="margin:6px 0 0;font-weight:700;color:var(--text);">${escapeHtml(attMeta.name)}</p>
+              <p style="margin:0;font-size:0.82rem;">${formatFileSize(attMeta.size)} • Định dạng này mở tốt nhất sau khi tải về máy.</p>
+            </div>
+          `;
+        }
+      }
+
+      async function downloadAttachment(attMeta) {
+        showToast("Đang chuẩn bị tệp...");
+        const blob = await fetchAttachmentBlob(attMeta);
+        if (!blob) {
+          showToast("Không tải được tệp. Hãy kiểm tra đồng bộ hoặc kết nối mạng.");
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = attMeta.name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function openLibraryItemModal(kind, id) {
+        const modal = document.getElementById("libraryItemModal");
+        const errEl = document.getElementById("libItemFormError");
+        errEl.textContent = "";
+        document.getElementById("libItemKind").value = kind;
+        document.getElementById("libItemId").value = id || "";
+
+        if (kind === "folder") {
+          const existing = id ? state.folders.find((f) => f.id === id) : null;
+          document.getElementById("libraryItemModalTitle").textContent = existing ? "Đổi tên thư mục" : "Tạo thư mục mới";
+          document.getElementById("libItemNameLabel").textContent = "Tên thư mục *";
+          document.getElementById("libItemName").value = existing ? existing.name : "";
+          state.libModalColor = existing ? existing.color : "sky";
+        } else {
+          const existing = id ? state.notebooks.find((n) => n.id === id) : null;
+          document.getElementById("libraryItemModalTitle").textContent = existing ? "Đổi tên quyển vở" : "Tạo quyển vở mới";
+          document.getElementById("libItemNameLabel").textContent = "Tên quyển vở *";
+          document.getElementById("libItemName").value = existing ? existing.title : "";
+          state.libModalColor = existing ? existing.color : "sky";
+        }
+
+        document.querySelectorAll("#libItemColorSwatches .swatch-btn").forEach((sw) => {
+          sw.classList.toggle("active", sw.dataset.libColor === state.libModalColor);
+        });
+
+        modal.classList.add("open");
+        setTimeout(() => document.getElementById("libItemName").focus(), 40);
+      }
+
+      function closeLibraryItemModal() {
+        document.getElementById("libraryItemModal").classList.remove("open");
+      }
+
       function setActiveView(view) {
-        state.activeView = view === "schedule" ? "schedule" : view === "daily" ? "daily" : "tasks";
+        state.activeView =
+          view === "schedule" ? "schedule" : view === "daily" ? "daily" : view === "library" ? "library" : "tasks";
         const tasksView = document.getElementById("tasksView");
         const dailyView = document.getElementById("dailyView");
         const scheduleView = document.getElementById("scheduleView");
+        const libraryView = document.getElementById("libraryView");
         if (tasksView) tasksView.classList.toggle("hidden", state.activeView !== "tasks");
         if (dailyView) dailyView.classList.toggle("hidden", state.activeView !== "daily");
         if (scheduleView) scheduleView.classList.toggle("hidden", state.activeView !== "schedule");
+        if (libraryView) libraryView.classList.toggle("hidden", state.activeView !== "library");
 
         document.querySelectorAll("#statusPills .pill-btn").forEach((p) => {
           const st = p.dataset.status;
@@ -4431,7 +6000,9 @@
               ? st === "schedule"
               : state.activeView === "daily"
                 ? st === "daily"
-                : st !== "schedule" && st !== "daily" && st === state.filters.status;
+                : state.activeView === "library"
+                  ? st === "library"
+                  : !["schedule", "daily", "library"].includes(st) && st === state.filters.status;
           p.classList.toggle("active", active);
         });
 
@@ -4442,13 +6013,17 @@
               ? "Tìm môn học, phòng học, ghi chú lịch..."
               : state.activeView === "daily"
                 ? "Tìm việc cần làm trong ngày..."
-                : "Tìm bài làm, môn học, đầu việc...";
+                : state.activeView === "library"
+                  ? "Tìm thư mục, quyển vở, ghi chú, tệp..."
+                  : "Tìm bài làm, môn học, đầu việc...";
         }
 
         if (state.activeView === "schedule") {
           renderSchedule();
         } else if (state.activeView === "daily") {
           renderDailyTodos();
+        } else if (state.activeView === "library") {
+          renderLibrary();
         } else {
           renderAll();
         }
@@ -4569,6 +6144,7 @@
         renderTaskList();
         renderSchedule();
         renderDailyTodos();
+        renderLibrary();
       }
 
       // ---------- Modal Add / Edit ----------
@@ -4772,7 +6348,9 @@
           lastModified: state.lastModified,
           tasks: state.tasks,
           schedule: state.schedule,
-          dailyTodos: state.dailyTodos
+          dailyTodos: state.dailyTodos,
+          folders: state.folders,
+          notebooks: state.notebooks
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
         const url = URL.createObjectURL(blob);
@@ -4795,10 +6373,14 @@
             const rawTasks = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.tasks) ? parsed.tasks : [];
             const rawSchedule = parsed && Array.isArray(parsed.schedule) ? parsed.schedule : [];
             const rawTodos = parsed && Array.isArray(parsed.dailyTodos) ? parsed.dailyTodos : [];
+            const rawFolders = parsed && Array.isArray(parsed.folders) ? parsed.folders : [];
+            const rawNotebooks = parsed && Array.isArray(parsed.notebooks) ? parsed.notebooks : [];
             const cleanTasks = rawTasks.map(sanitizeTask).filter(Boolean);
             const cleanSchedule = rawSchedule.map(sanitizeScheduleItem).filter(Boolean);
             const cleanTodos = rawTodos.map(sanitizeDailyTodo).filter(Boolean);
-            if (cleanTasks.length === 0 && cleanSchedule.length === 0 && cleanTodos.length === 0) {
+            const cleanFolders = rawFolders.map(sanitizeFolder).filter(Boolean);
+            const cleanNotebooks = rawNotebooks.map(sanitizeNotebook).filter(Boolean);
+            if (cleanTasks.length === 0 && cleanSchedule.length === 0 && cleanTodos.length === 0 && cleanFolders.length === 0 && cleanNotebooks.length === 0) {
               showToast("Không có dữ liệu hợp lệ trong file đã chọn.");
               return;
             }
@@ -4807,6 +6389,8 @@
             if (cleanTasks.length > 0) summaryParts.push(`${cleanTasks.length} bài làm`);
             if (cleanSchedule.length > 0) summaryParts.push(`${cleanSchedule.length} lịch học`);
             if (cleanTodos.length > 0) summaryParts.push(`${cleanTodos.length} việc trong ngày`);
+            if (cleanFolders.length > 0) summaryParts.push(`${cleanFolders.length} thư mục`);
+            if (cleanNotebooks.length > 0) summaryParts.push(`${cleanNotebooks.length} quyển vở`);
 
             openConfirmModal(
               "Nhập dữ liệu từ JSON",
@@ -4832,6 +6416,15 @@
                       if (existingTodoIds.has(d.id)) d.id = makeId("todo");
                       state.dailyTodos.push(d);
                     });
+                    const existingFldIds = new Set(state.folders.map((f) => f.id));
+                    cleanFolders.forEach((f) => {
+                      if (!existingFldIds.has(f.id)) state.folders.push(f);
+                    });
+                    const existingNbIds = new Set(state.notebooks.map((n) => n.id));
+                    cleanNotebooks.forEach((n) => {
+                      if (existingNbIds.has(n.id)) n.id = makeId("nb");
+                      state.notebooks.push(n);
+                    });
                     saveState();
                     renderAll();
                     showToast(`Đã gộp thêm ${summaryParts.join(", ")}.`);
@@ -4849,6 +6442,12 @@
                     }
                     if (parsed && Array.isArray(parsed.dailyTodos)) {
                       state.dailyTodos = cleanTodos;
+                    }
+                    if (parsed && Array.isArray(parsed.folders)) {
+                      state.folders = cleanFolders;
+                    }
+                    if (parsed && Array.isArray(parsed.notebooks)) {
+                      state.notebooks = cleanNotebooks;
                     }
                     saveState();
                     renderAll();
@@ -5002,6 +6601,8 @@
             renderSchedule();
           } else if (state.activeView === "daily") {
             renderDailyTodos();
+          } else if (state.activeView === "library") {
+            renderLibrary();
           } else {
             renderTaskList();
           }
@@ -5026,8 +6627,407 @@
             setActiveView("daily");
             return;
           }
+          if (status === "library") {
+            state.openNotebookId = null;
+            setActiveView("library");
+            return;
+          }
           state.filters.status = status;
           setActiveView("tasks");
+        });
+
+        // ---------- Library (Folders & Notebooks) Events ----------
+        document.getElementById("btnNewFolder").addEventListener("click", () => openLibraryItemModal("folder", null));
+        document.getElementById("btnNewNotebook").addEventListener("click", () => openLibraryItemModal("notebook", null));
+        document.getElementById("btnCloseLibraryItemModal").addEventListener("click", closeLibraryItemModal);
+        document.getElementById("btnCancelLibraryItemModal").addEventListener("click", closeLibraryItemModal);
+        document.getElementById("libraryItemModal").addEventListener("click", (e) => {
+          if (e.target.id === "libraryItemModal") closeLibraryItemModal();
+        });
+        document.getElementById("libItemColorSwatches").addEventListener("click", (e) => {
+          const sw = e.target.closest(".swatch-btn");
+          if (!sw) return;
+          state.libModalColor = sw.dataset.libColor;
+          document.querySelectorAll("#libItemColorSwatches .swatch-btn").forEach((b) => {
+            b.classList.toggle("active", b === sw);
+          });
+        });
+
+        document.getElementById("libraryItemForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const kind = document.getElementById("libItemKind").value;
+          const id = document.getElementById("libItemId").value;
+          const name = document.getElementById("libItemName").value.trim();
+          const errEl = document.getElementById("libItemFormError");
+          errEl.textContent = "";
+          if (!name) {
+            errEl.textContent = kind === "folder" ? "Vui lòng nhập tên thư mục." : "Vui lòng nhập tên quyển vở.";
+            return;
+          }
+          const nowIso = new Date().toISOString();
+          if (kind === "folder") {
+            if (id) {
+              const f = state.folders.find((x) => x.id === id);
+              if (f) {
+                f.name = name.slice(0, 100);
+                f.color = state.libModalColor;
+                f.updatedAt = nowIso;
+              }
+              showToast("Đã đổi tên thư mục.");
+            } else {
+              state.folders.push({
+                id: makeId("fld"),
+                parentId: state.currentFolderId || null,
+                name: name.slice(0, 100),
+                color: state.libModalColor,
+                createdAt: nowIso,
+                updatedAt: nowIso
+              });
+              showToast("Đã tạo thư mục mới.");
+            }
+          } else {
+            if (id) {
+              const n = state.notebooks.find((x) => x.id === id);
+              if (n) {
+                n.title = name.slice(0, 120);
+                n.color = state.libModalColor;
+                n.updatedAt = nowIso;
+              }
+              showToast("Đã cập nhật quyển vở.");
+            } else {
+              const newNb = {
+                id: makeId("nb"),
+                folderId: state.currentFolderId || null,
+                title: name.slice(0, 120),
+                color: state.libModalColor,
+                starred: false,
+                content: "",
+                highlights: [],
+                attachments: [],
+                createdAt: nowIso,
+                updatedAt: nowIso
+              };
+              state.notebooks.unshift(newNb);
+              state.openNotebookId = newNb.id;
+              showToast("Đã tạo quyển vở mới.");
+            }
+          }
+          saveState(true);
+          closeLibraryItemModal();
+          renderLibrary();
+        });
+
+        document.getElementById("libraryBreadcrumbs").addEventListener("click", (e) => {
+          const btn = e.target.closest(".crumb-btn");
+          if (!btn) return;
+          state.currentFolderId = btn.dataset.crumbId || null;
+          state.libraryFilter = "all";
+          renderLibrary();
+        });
+
+        document.getElementById("libraryFilterPills").addEventListener("click", (e) => {
+          const btn = e.target.closest(".daily-filter-btn");
+          if (!btn) return;
+          state.libraryFilter = btn.dataset.libFilter;
+          renderLibrary();
+        });
+
+        document.getElementById("folderGrid").addEventListener("click", (e) => {
+          const actEl = e.target.closest("[data-lib-action]");
+          if (actEl) {
+            e.stopPropagation();
+            const act = actEl.dataset.libAction;
+            const id = actEl.dataset.id;
+            if (act === "rename-folder") {
+              openLibraryItemModal("folder", id);
+            } else if (act === "delete-folder") {
+              const f = state.folders.find((x) => x.id === id);
+              if (!f) return;
+              const descIds = getDescendantFolderIds(id);
+              const affectedNbs = state.notebooks.filter((n) => descIds.includes(n.folderId));
+              openConfirmModal(
+                "Xóa thư mục",
+                `Xóa thư mục "${f.name}" cùng ${descIds.length - 1} thư mục con và ${affectedNbs.length} quyển vở bên trong?`,
+                [
+                  { label: "Hủy", className: "btn" },
+                  {
+                    label: "Xóa tất cả",
+                    className: "btn btn-danger",
+                    onClick: async () => {
+                      for (const nb of affectedNbs) {
+                        for (const att of nb.attachments) {
+                          await idbDeleteFile(att.id);
+                          deleteAttachmentFromGitHub(att);
+                        }
+                      }
+                      state.folders = state.folders.filter((x) => !descIds.includes(x.id));
+                      state.notebooks = state.notebooks.filter((n) => !descIds.includes(n.folderId));
+                      if (descIds.includes(state.currentFolderId)) state.currentFolderId = null;
+                      saveState(true);
+                      renderLibrary();
+                      showToast("Đã xóa thư mục.");
+                    }
+                  }
+                ]
+              );
+            }
+            return;
+          }
+          const card = e.target.closest(".folder-card");
+          if (card) {
+            state.currentFolderId = card.dataset.folderId;
+            state.libraryFilter = "all";
+            renderLibrary();
+          }
+        });
+
+        document.getElementById("notebookGrid").addEventListener("click", (e) => {
+          const actEl = e.target.closest("[data-lib-action]");
+          if (actEl) {
+            e.stopPropagation();
+            const act = actEl.dataset.libAction;
+            const id = actEl.dataset.id;
+            const nb = state.notebooks.find((n) => n.id === id);
+            if (!nb) return;
+            if (act === "toggle-nb-star") {
+              nb.starred = !nb.starred;
+              nb.updatedAt = new Date().toISOString();
+              saveState(true);
+              renderLibrary();
+            } else if (act === "rename-notebook") {
+              openLibraryItemModal("notebook", id);
+            } else if (act === "delete-notebook") {
+              openConfirmModal(
+                "Xóa quyển vở",
+                `Bạn có muốn xóa quyển vở "${nb.title}" cùng ${nb.attachments.length} tệp đính kèm?`,
+                [
+                  { label: "Hủy", className: "btn" },
+                  {
+                    label: "Xóa",
+                    className: "btn btn-danger",
+                    onClick: async () => {
+                      for (const att of nb.attachments) {
+                        await idbDeleteFile(att.id);
+                        deleteAttachmentFromGitHub(att);
+                      }
+                      state.notebooks = state.notebooks.filter((x) => x.id !== id);
+                      saveState(true);
+                      renderLibrary();
+                      showToast("Đã xóa quyển vở.");
+                    }
+                  }
+                ]
+              );
+            }
+            return;
+          }
+          const card = e.target.closest(".notebook-card");
+          if (card) {
+            state.openNotebookId = card.dataset.notebookId;
+            renderLibrary();
+          }
+        });
+
+        // Notebook Editor Events
+        document.getElementById("btnNbBack").addEventListener("click", () => {
+          state.openNotebookId = null;
+          renderLibrary();
+        });
+
+        function scheduleNotebookSave() {
+          const statusEl = document.getElementById("nbSaveStatus");
+          if (statusEl) statusEl.textContent = "Đang lưu...";
+          clearTimeout(nbSaveDebounceTimer);
+          nbSaveDebounceTimer = setTimeout(() => {
+            saveState(true);
+            if (statusEl) statusEl.textContent = "Đã lưu";
+          }, 700);
+        }
+
+        document.getElementById("nbTitleInput").addEventListener("input", (e) => {
+          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+          if (!nb) return;
+          nb.title = e.target.value.slice(0, 120) || "Không tên";
+          nb.updatedAt = new Date().toISOString();
+          scheduleNotebookSave();
+        });
+
+        document.getElementById("nbContentInput").addEventListener("input", (e) => {
+          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+          if (!nb) return;
+          nb.content = e.target.value;
+          nb.updatedAt = new Date().toISOString();
+          scheduleNotebookSave();
+        });
+
+        document.getElementById("nbColorSwatches").addEventListener("click", (e) => {
+          const sw = e.target.closest(".swatch-btn");
+          if (!sw) return;
+          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+          if (!nb) return;
+          nb.color = sw.dataset.nbColor;
+          nb.updatedAt = new Date().toISOString();
+          saveState(true);
+          renderNotebookEditor();
+        });
+
+        document.getElementById("btnNbStar").addEventListener("click", () => {
+          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+          if (!nb) return;
+          nb.starred = !nb.starred;
+          nb.updatedAt = new Date().toISOString();
+          saveState(true);
+          renderNotebookEditor();
+        });
+
+        function insertSnippetIntoNotebook(snippet) {
+          const ta = document.getElementById("nbContentInput");
+          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+          if (!ta || !nb) return;
+          const prefix = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
+          const pos = ta.selectionStart ?? ta.value.length;
+          const before = ta.value.slice(0, pos);
+          const after = ta.value.slice(ta.selectionEnd ?? pos);
+          const ins = (before && !before.endsWith("\n") ? "\n" : prefix) + snippet;
+          ta.value = before + ins + after;
+          nb.content = ta.value;
+          nb.updatedAt = new Date().toISOString();
+          ta.focus();
+          scheduleNotebookSave();
+        }
+
+        document.getElementById("btnInsertDate").addEventListener("click", () => {
+          insertSnippetIntoNotebook(`— ${formatDailyDateLabel(getTodayFileStamp())} —\n`);
+        });
+        document.getElementById("btnInsertSection").addEventListener("click", () => {
+          insertSnippetIntoNotebook("## Mục mới\n• ");
+        });
+        document.getElementById("btnInsertNote").addEventListener("click", () => {
+          insertSnippetIntoNotebook("★ Lưu ý / Công thức: ");
+        });
+
+        // Attachments (All file formats)
+        const nbFileInput = document.getElementById("nbFileInput");
+        const nbDropzone = document.getElementById("nbDropzone");
+        document.getElementById("btnNbUploadFile").addEventListener("click", () => {
+          nbFileInput.value = "";
+          nbFileInput.click();
+        });
+        nbDropzone.addEventListener("click", () => {
+          nbFileInput.value = "";
+          nbFileInput.click();
+        });
+        nbFileInput.addEventListener("change", (e) => {
+          if (e.target.files && e.target.files.length > 0) {
+            handleUploadFilesToNotebook(e.target.files);
+          }
+        });
+        nbDropzone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          nbDropzone.classList.add("is-dragover");
+        });
+        nbDropzone.addEventListener("dragleave", () => nbDropzone.classList.remove("is-dragover"));
+        nbDropzone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          nbDropzone.classList.remove("is-dragover");
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            handleUploadFilesToNotebook(e.dataTransfer.files);
+          }
+        });
+
+        document.getElementById("nbAttachmentList").addEventListener("click", async (e) => {
+          const itemEl = e.target.closest(".nb-attach-item");
+          if (!itemEl) return;
+          const actBtn = e.target.closest("[data-att-action]");
+          if (!actBtn) return;
+          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+          if (!nb) return;
+          const att = nb.attachments.find((a) => a.id === itemEl.dataset.attId);
+          if (!att) return;
+          const act = actBtn.dataset.attAction;
+
+          if (act === "preview") {
+            await openFilePreview(att);
+          } else if (act === "download") {
+            await downloadAttachment(att);
+          } else if (act === "delete") {
+            openConfirmModal(
+              "Xóa tệp đính kèm",
+              `Xóa tệp "${att.name}" khỏi quyển vở này?`,
+              [
+                { label: "Hủy", className: "btn" },
+                {
+                  label: "Xóa",
+                  className: "btn btn-danger",
+                  onClick: async () => {
+                    await idbDeleteFile(att.id);
+                    deleteAttachmentFromGitHub(att);
+                    nb.attachments = nb.attachments.filter((a) => a.id !== att.id);
+                    nb.updatedAt = new Date().toISOString();
+                    saveState(true);
+                    renderNotebookEditor();
+                    showToast("Đã xóa tệp đính kèm.");
+                  }
+                }
+              ]
+            );
+          }
+        });
+
+        // File Preview Modal Events
+        document.getElementById("btnCloseFilePreview").addEventListener("click", closeFilePreview);
+        document.getElementById("filePreviewModal").addEventListener("click", (e) => {
+          if (e.target.id === "filePreviewModal") closeFilePreview();
+        });
+        document.getElementById("btnPreviewDownload").addEventListener("click", () => {
+          if (activePreviewAtt) downloadAttachment(activePreviewAtt);
+        });
+
+        // Highlighted / Bookmarked Notes Events
+        document.getElementById("nbHighlightForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+          if (!nb) return;
+          const textEl = document.getElementById("hlTextInput");
+          const tagEl = document.getElementById("hlTagSelect");
+          const text = textEl.value.trim();
+          if (!text) {
+            textEl.focus();
+            return;
+          }
+          nb.highlights.unshift({
+            id: makeId("hl"),
+            tag: Object.prototype.hasOwnProperty.call(HL_TAG_LABELS, tagEl.value) ? tagEl.value : "important",
+            text: text.slice(0, 500),
+            pinned: false,
+            createdAt: new Date().toISOString()
+          });
+          nb.updatedAt = new Date().toISOString();
+          textEl.value = "";
+          saveState(true);
+          renderNotebookEditor();
+        });
+
+        document.getElementById("nbHighlightList").addEventListener("click", (e) => {
+          const card = e.target.closest(".hl-card");
+          if (!card) return;
+          const actBtn = e.target.closest("[data-hl-action]");
+          if (!actBtn) return;
+          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+          if (!nb) return;
+          const hl = nb.highlights.find((h) => h.id === card.dataset.hlId);
+          if (!hl) return;
+          if (actBtn.dataset.hlAction === "pin") {
+            hl.pinned = !hl.pinned;
+            nb.updatedAt = new Date().toISOString();
+            saveState(true);
+            renderNotebookEditor();
+          } else if (actBtn.dataset.hlAction === "delete") {
+            nb.highlights = nb.highlights.filter((h) => h.id !== hl.id);
+            nb.updatedAt = new Date().toISOString();
+            saveState(true);
+            renderNotebookEditor();
+          }
         });
 
         // Daily Plan (To-Do) Events
@@ -5504,6 +7504,8 @@
           if (e.key === "Escape") {
             closeTaskModal();
             closeScheduleModal();
+            closeLibraryItemModal();
+            closeFilePreview();
             document.getElementById("syncModal").classList.remove("open");
             document.getElementById("confirmModal").classList.remove("open");
             document.getElementById("lightPanel").classList.add("hidden");
