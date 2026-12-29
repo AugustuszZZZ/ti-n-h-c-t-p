@@ -1425,6 +1425,99 @@
       gap: 8px;
     }
 
+    .week-nav-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .week-nav-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .week-nav-btn:hover {
+      background: var(--surface-strong);
+      border-color: var(--border);
+    }
+
+    .week-range-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .week-range-pill input[type="date"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+    }
+
+    .btn-exam {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.14), rgba(251, 146, 60, 0.18));
+      border-color: rgba(244, 63, 94, 0.34);
+      color: #be123c;
+    }
+
+    .btn-exam:hover {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(251, 146, 60, 0.26));
+      border-color: rgba(244, 63, 94, 0.52);
+    }
+
+    [data-theme="dark"] .btn-exam {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.24), rgba(251, 146, 60, 0.22));
+      border-color: rgba(251, 113, 133, 0.42);
+      color: #fecdd3;
+    }
+
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .inline-check input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #6366f1;
+      cursor: pointer;
+    }
+
     .timetable-card {
       padding: 14px;
       border-radius: var(--radius-lg);
@@ -1446,7 +1539,7 @@
     }
 
     .time-axis-spacer {
-      height: 44px;
+      height: 50px;
       flex-shrink: 0;
     }
 
@@ -1512,17 +1605,113 @@
     }
 
     .day-col-head {
-      height: 44px;
-      padding: 0 8px;
+      height: 50px;
+      padding: 0 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       border-bottom: 1px solid var(--border);
       background: var(--surface);
       cursor: pointer;
       user-select: none;
       flex-shrink: 0;
+    }
+
+    .day-head-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .day-head-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .day-col-date {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+
+    .day-col.is-today {
+      border-color: rgba(99, 102, 241, 0.48);
+    }
+
+    .day-col.is-today .day-col-head {
+      background: linear-gradient(180deg, rgba(129, 140, 248, 0.2), var(--surface));
+    }
+
+    .day-col.is-today .day-col-date {
+      color: var(--tier-mid);
+      font-weight: 700;
+    }
+
+    .sch-block.is-exam {
+      border-left: 3px solid #e11d48;
+    }
+
+    [data-theme="dark"] .sch-block.is-exam {
+      border-left-color: #fb7185;
+    }
+
+    .sch-detail-card.is-exam {
+      border-left: 4px solid #e11d48;
+    }
+
+    [data-theme="dark"] .sch-detail-card.is-exam {
+      border-left-color: #fb7185;
+    }
+
+    .exam-tag-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(225, 29, 72, 0.16);
+      color: #be123c;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .exam-tag-badge {
+      background: rgba(251, 113, 133, 0.28);
+      color: #ffe4e6;
+    }
+
+    .exam-shift-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.56);
+      color: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .exam-shift-pill {
+      background: rgba(15, 23, 42, 0.35);
+    }
+
+    .day-nav-date {
+      font-size: 0.68rem;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+      margin-left: 3px;
     }
 
     .day-col.is-expanded .day-col-head {
@@ -2602,7 +2791,7 @@
       min-width: 0;
     }
 
-    .nb-paper-card, .nb-attach-card, .nb-highlights-card {
+    .nb-paper-card, .nb-screenshots-card, .nb-attach-card, .nb-highlights-card {
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
@@ -2631,20 +2820,24 @@
 
     .nb-content-textarea {
       width: 100%;
-      min-height: 290px;
-      padding: 14px 16px;
+      min-height: 320px;
+      padding: 0 16px 16px;
       border-radius: 16px;
       border: 1px solid var(--border);
       background-color: var(--surface-strong);
       background-image: repeating-linear-gradient(
         to bottom,
-        transparent 0,
-        transparent 27px,
-        rgba(148, 163, 184, 0.14) 27px,
-        rgba(148, 163, 184, 0.14) 28px
+        transparent 0px,
+        transparent 31px,
+        rgba(148, 163, 184, 0.2) 31px,
+        rgba(148, 163, 184, 0.2) 32px
       );
-      line-height: 28px;
-      font-size: 0.93rem;
+      background-position: 0 0;
+      background-attachment: local;
+      background-origin: padding-box;
+      line-height: 32px;
+      font-size: 15px;
+      font-family: inherit;
       color: var(--text);
       outline: none;
       resize: vertical;
@@ -2671,6 +2864,290 @@
       border-color: rgba(129, 140, 248, 0.85);
       background: var(--primary-soft);
       color: var(--text);
+    }
+
+    .nb-paste-zone {
+      position: relative;
+      padding: 14px 16px;
+      min-height: 58px;
+      border-radius: 16px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface-2);
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      cursor: text;
+      outline: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .nb-paste-zone:empty::before {
+      content: attr(data-placeholder);
+      pointer-events: none;
+      line-height: 1.45;
+    }
+
+    .nb-paste-zone:hover,
+    .nb-paste-zone:focus,
+    .nb-paste-zone.is-dragover {
+      border-color: rgba(129, 140, 248, 0.85);
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+
+    .nb-paste-zone:focus {
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 12px;
+    }
+
+    .shot-card {
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .shot-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] .shot-card:hover {
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+
+    .shot-thumb-btn {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      padding: 0;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--text-subtle);
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .shot-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.22s ease;
+    }
+
+    .shot-thumb-btn:hover img {
+      transform: scale(1.03);
+    }
+
+    .shot-thumb-placeholder {
+      padding: 10px;
+      font-size: 0.74rem;
+      text-align: center;
+      line-height: 1.35;
+      color: var(--text-subtle);
+    }
+
+    .shot-body {
+      padding: 9px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .shot-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .shot-name {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .day-folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .day-folder-card {
+      position: relative;
+      padding: 14px 16px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .day-folder-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(129, 140, 248, 0.58);
+      box-shadow: 0 12px 26px var(--glass-shadow-soft);
+    }
+
+    .day-folder-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .day-date-badge {
+      width: 56px;
+      min-width: 56px;
+      padding: 7px 4px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .day-date-badge strong {
+      font-size: 0.92rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-date-badge span {
+      font-size: 0.66rem;
+      font-weight: 700;
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .day-folder-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .day-folder-weekday {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .day-folder-title {
+      margin: 2px 0 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .day-folder-excerpt {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.3em;
+    }
+
+    .day-folder-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+    }
+
+    .day-folder-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+    }
+
+    .day-folder-toolbar h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .nb-step-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shot-caption-input {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--text);
+      font-size: 0.78rem;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .shot-caption-input:focus {
+      border-color: rgba(129, 140, 248, 0.75);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .shot-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 0.69rem;
+      color: var(--text-subtle);
+    }
+
+    .shot-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
     }
 
     .nb-attach-list {
@@ -3154,11 +3631,24 @@
       <section id="scheduleView" class="schedule-view hidden" aria-label="Thời khóa biểu tuần">
         <div class="card schedule-header">
           <div class="schedule-title-block">
-            <h2>Lịch học trong tuần</h2>
+            <h2>Thời khóa biểu &amp; Lịch thi</h2>
             <p id="scheduleSubtitle">0 buổi học • Nhấn chọn một ngày bên dưới để mở rộng chi tiết</p>
+          </div>
+          <div class="week-nav-bar" aria-label="Điều hướng tuần theo lịch vạn niên">
+            <button type="button" class="week-nav-btn" id="btnPrevWeek" title="Tuần trước">‹ Tuần trước</button>
+            <label class="week-range-pill" title="Nhấn để nhảy nhanh tới ngày bất kỳ">
+              <span id="schWeekLabel">Tuần --</span>
+              <input type="date" id="schWeekPicker" aria-label="Chọn ngày để mở tuần tương ứng" />
+            </label>
+            <button type="button" class="week-nav-btn" id="btnNextWeek" title="Tuần sau">Tuần sau ›</button>
+            <button type="button" class="week-nav-btn" id="btnThisWeek" title="Quay về tuần hiện tại">Tuần này</button>
           </div>
           <div class="schedule-header-actions">
             <button type="button" class="btn btn-sm hidden" id="btnCollapseDay">Xem cả 7 ngày</button>
+            <button type="button" class="btn btn-exam" id="btnAddExam">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              + Thêm môn thi
+            </button>
             <button type="button" class="btn btn-primary" id="btnAddSchedule">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               Thêm lịch
@@ -3179,9 +3669,9 @@
         <nav class="card schedule-bottom-bar" id="scheduleDayBar" aria-label="Chọn ngày xem chi tiết"></nav>
       </section>
 
-      <!-- Library View: Nested Folders, Study Notebooks & File Attachments -->
+      <!-- Library View: 3-Step Flow (Notebooks -> Day Folders -> Daily Workspace) -->
       <section id="libraryView" class="library-view hidden" aria-label="Thư mục và quyển vở kiến thức">
-        <!-- Browser Sub-View -->
+        <!-- Step 1: Notebook List (with optional grouping folders) -->
         <div id="libraryBrowserView" class="library-view">
           <div class="card library-header">
             <div class="library-header-left">
@@ -3193,28 +3683,28 @@
                 <button type="button" class="daily-filter-btn active" data-lib-filter="all">Tất cả</button>
                 <button type="button" class="daily-filter-btn" data-lib-filter="starred">★ Đã đánh dấu</button>
               </div>
-              <button type="button" class="btn btn-sm" id="btnNewFolder">+ Thư mục</button>
-              <button type="button" class="btn btn-primary" style="height:36px;padding:0 15px;" id="btnNewNotebook">+ Quyển vở</button>
+              <button type="button" class="btn btn-sm" id="btnNewFolder">+ Nhóm thư mục</button>
+              <button type="button" class="btn btn-primary" style="height:36px;padding:0 15px;" id="btnNewNotebook">+ Tạo quyển vở</button>
             </div>
-          </div>
-
-          <div class="lib-section" id="foldersSection">
-            <h3 class="lib-section-title">Thư mục con</h3>
-            <div class="folder-grid" id="folderGrid"></div>
           </div>
 
           <div class="lib-section" id="notebooksSection">
             <h3 class="lib-section-title">Quyển vở kiến thức</h3>
             <div class="notebook-grid" id="notebookGrid"></div>
           </div>
+
+          <div class="lib-section" id="foldersSection">
+            <h3 class="lib-section-title">Nhóm thư mục phân loại</h3>
+            <div class="folder-grid" id="folderGrid"></div>
+          </div>
         </div>
 
-        <!-- Notebook Editor Sub-View -->
-        <div id="notebookEditorView" class="nb-editor-view hidden">
+        <!-- Step 2: Inside Notebook — Day Folders -->
+        <div id="notebookDaysView" class="nb-editor-view hidden">
           <div class="card nb-topbar">
             <div class="nb-topbar-row">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-sm" id="btnNbBack">&lsaquo; Quay lại</button>
+                <button type="button" class="btn btn-sm" id="btnNbBackToList">&lsaquo; Danh sách quyển vở</button>
                 <span class="badge badge-subject" id="nbFolderBadge">Thư mục gốc</span>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -3234,6 +3724,38 @@
             </div>
           </div>
 
+          <div class="card day-folder-toolbar">
+            <div>
+              <h3>Thư mục theo ngày <span class="section-hint" id="nbDaysCount">(0 ngày)</span></h3>
+              <span class="section-hint">Mỗi ngày là một thư mục riêng chứa ghi chép, ảnh chụp và mọi định dạng tệp.</span>
+            </div>
+            <div class="nb-quick-tools">
+              <button type="button" class="btn btn-sm" id="btnQuickTodayFolder">+ Hôm nay</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnNewDayFolder">+ Tạo ngày mới</button>
+            </div>
+          </div>
+
+          <div class="day-folder-grid" id="dayFolderGrid"></div>
+        </div>
+
+        <!-- Step 3: Inside Day Folder — Notes, Screenshot Paste/Rename & Attachments -->
+        <div id="dayFolderWorkspace" class="nb-editor-view hidden">
+          <div class="card nb-topbar">
+            <div class="nb-topbar-row">
+              <div class="nb-step-head">
+                <button type="button" class="btn btn-sm" id="btnDayBackToNb">&lsaquo; Quay lại quyển vở</button>
+                <span class="badge badge-subject" id="dayBreadcrumb">Quyển vở / Ngày</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <input type="date" id="dayDateInput" class="input" style="height:32px;padding:0 10px;width:auto;font-size:0.82rem;font-weight:600;" aria-label="Ngày của thư mục" />
+                <span class="nb-save-status" id="daySaveStatus">Đã lưu</span>
+              </div>
+            </div>
+            <div class="nb-title-row">
+              <input type="text" id="dayTitleInput" class="nb-title-input" placeholder="Chủ đề / Tiêu đề ngày học (tùy chọn)..." maxlength="120" aria-label="Chủ đề ngày học" />
+            </div>
+          </div>
+
           <div class="nb-workspace">
             <div class="nb-left-col">
               <!-- Daily Knowledge Notes -->
@@ -3247,6 +3769,20 @@
                   </div>
                 </div>
                 <textarea id="nbContentInput" class="nb-content-textarea" placeholder="Ghi chép lại kiến thức trọng tâm sau mỗi ngày học..."></textarea>
+              </div>
+
+              <!-- Screenshots / Paste Gallery -->
+              <div class="card nb-screenshots-card">
+                <div class="nb-card-head">
+                  <h3>Ảnh chụp &amp; Dán ảnh <span class="section-hint" id="nbShotCount">(0)</span></h3>
+                  <div class="nb-quick-tools">
+                    <button type="button" class="btn btn-primary btn-sm" id="btnPasteScreenshot">Dán ảnh</button>
+                    <button type="button" class="btn btn-sm" id="btnPickScreenshot">+ Chọn ảnh</button>
+                    <input type="file" id="nbImageInput" accept="image/*" multiple class="hidden" />
+                  </div>
+                </div>
+                <div class="nb-paste-zone" id="nbPasteZone" contenteditable="true" spellcheck="false" role="textbox" aria-label="Vùng dán ảnh chụp màn hình" data-placeholder="Nhấn vào đây rồi bấm Ctrl + V để tự nhận diện &amp; tải ảnh lên (hoặc chạm giữ → Dán trên iPad / kéo thả ảnh). Có thể đổi tên từng ảnh ngay bên dưới!"></div>
+                <div class="shot-grid" id="nbScreenshotGrid"></div>
               </div>
 
               <!-- Universal File Attachments -->
@@ -3492,7 +4028,12 @@
             <input type="text" id="schTitle" class="input" list="subjectSuggestions" placeholder="Ví dụ: Giải tích 1" maxlength="100" required />
           </div>
 
-          <div class="field field-full">
+          <div class="field">
+            <label for="schDate">Ngày cụ thể (Ngày/Tháng/Năm)</label>
+            <input type="date" id="schDate" class="input" />
+          </div>
+
+          <div class="field">
             <label for="schDay">Thứ trong tuần</label>
             <select id="schDay" class="select">
               <option value="0">Thứ 2</option>
@@ -3503,6 +4044,13 @@
               <option value="5">Thứ 7</option>
               <option value="6">Chủ nhật</option>
             </select>
+          </div>
+
+          <div class="field field-full">
+            <label class="inline-check">
+              <input type="checkbox" id="schRepeatWeekly" />
+              <span>Lặp lại hàng tuần vào thứ này (nếu bỏ chọn sẽ chỉ hiện đúng ngày đã chọn)</span>
+            </label>
           </div>
 
           <div class="field">
@@ -3547,6 +4095,83 @@
     </div>
   </div>
 
+  <!-- Add / Edit Exam Modal (Dedicated) -->
+  <div class="modal-backdrop" id="examModal" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="examModalTitle">Thêm lịch thi</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="btnCloseExamModal" aria-label="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="examForm" novalidate>
+        <input type="hidden" id="examId" />
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="examSubject">Tên môn thi *</label>
+            <input type="text" id="examSubject" class="input" list="subjectSuggestions" placeholder="Ví dụ: Giải tích 1, Tin học đại cương..." maxlength="100" required />
+          </div>
+
+          <div class="field">
+            <label for="examDate">Ngày thi *</label>
+            <input type="date" id="examDate" class="input" required />
+          </div>
+
+          <div class="field">
+            <label for="examShift">Kíp thi *</label>
+            <select id="examShift" class="select">
+              <option value="Kíp 1">Kíp 1 (07:00 – 09:00)</option>
+              <option value="Kíp 2">Kíp 2 (09:30 – 11:30)</option>
+              <option value="Kíp 3">Kíp 3 (12:30 – 14:30)</option>
+              <option value="Kíp 4">Kíp 4 (15:00 – 17:00)</option>
+              <option value="Kíp tối">Kíp tối (18:00 – 20:00)</option>
+              <option value="Tùy chỉnh">Tùy chỉnh giờ</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="examStart">Giờ bắt đầu *</label>
+            <input type="time" id="examStart" class="input" value="07:00" required />
+          </div>
+
+          <div class="field">
+            <label for="examEnd">Giờ kết thúc *</label>
+            <input type="time" id="examEnd" class="input" value="09:00" required />
+          </div>
+
+          <div class="field field-full">
+            <label for="examRoom">Phòng thi *</label>
+            <input type="text" id="examRoom" class="input" placeholder="Ví dụ: D9-301, TC-204" maxlength="60" required />
+          </div>
+
+          <div class="field field-full">
+            <label>Màu thẻ lịch thi</label>
+            <div class="color-swatches" id="examColorSwatches">
+              <button type="button" class="swatch-btn" data-exam-color="sky" style="background:#bae6fd; color:#7dd3fc;" title="Xanh pastel"></button>
+              <button type="button" class="swatch-btn" data-exam-color="lavender" style="background:#ddd6fe; color:#a5b4fc;" title="Tím oải hương"></button>
+              <button type="button" class="swatch-btn active" data-exam-color="sakura" style="background:#fbcfe8; color:#f9a8d4;" title="Hồng sakura"></button>
+              <button type="button" class="swatch-btn" data-exam-color="mint" style="background:#a7f3d0; color:#6ee7b7;" title="Xanh bạc hà"></button>
+              <button type="button" class="swatch-btn" data-exam-color="amber" style="background:#fde68a; color:#fcd34d;" title="Vàng kem"></button>
+            </div>
+          </div>
+
+          <div class="field field-full">
+            <label for="examNote">Ghi chú thêm</label>
+            <textarea id="examNote" class="textarea" rows="3" placeholder="SBD, hình thức thi (tự luận/trắc nghiệm), tài liệu được mang..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-error" id="examFormError" role="alert"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btnCancelExamModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu lịch thi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Create / Rename Folder or Notebook Modal -->
   <div class="modal-backdrop" id="libraryItemModal" role="dialog" aria-modal="true" aria-labelledby="libraryItemModalTitle">
     <div class="modal modal-sm">
@@ -3577,6 +4202,70 @@
         <div class="modal-actions">
           <button type="button" class="btn" id="btnCancelLibraryItemModal">Hủy</button>
           <button type="submit" class="btn btn-primary" style="height:38px;padding:0 16px;">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create / Edit Day Folder Modal -->
+  <div class="modal-backdrop" id="dayFolderModal" role="dialog" aria-modal="true" aria-labelledby="dayFolderModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2 class="modal-title" id="dayFolderModalTitle">Tạo thư mục ngày mới</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="btnCloseDayFolderModal" aria-label="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="dayFolderForm" novalidate>
+        <input type="hidden" id="dayModalId" value="" />
+        <div class="field">
+          <label for="dayModalDate">Ngày học (Ngày/Tháng/Năm) *</label>
+          <input type="date" id="dayModalDate" class="input" required />
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label for="dayModalTitle">Chủ đề / Tên thư mục ngày (tùy chọn)</label>
+          <input type="text" id="dayModalTitle" class="input" placeholder="Ví dụ: Chương 2 - Tích phân" maxlength="120" />
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label>Màu thẻ ngày</label>
+          <div class="color-swatches" id="dayModalColorSwatches">
+            <button type="button" class="swatch-btn active" data-day-color="sky" style="background:#bae6fd;color:#7dd3fc;" title="Xanh pastel"></button>
+            <button type="button" class="swatch-btn" data-day-color="lavender" style="background:#ddd6fe;color:#a5b4fc;" title="Tím oải hương"></button>
+            <button type="button" class="swatch-btn" data-day-color="sakura" style="background:#fbcfe8;color:#f9a8d4;" title="Hồng sakura"></button>
+            <button type="button" class="swatch-btn" data-day-color="mint" style="background:#a7f3d0;color:#6ee7b7;" title="Xanh bạc hà"></button>
+            <button type="button" class="swatch-btn" data-day-color="amber" style="background:#fde68a;color:#fcd34d;" title="Vàng kem"></button>
+          </div>
+        </div>
+        <div class="form-error" id="dayModalFormError" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btnCancelDayFolderModal">Hủy</button>
+          <button type="submit" class="btn btn-primary" style="height:38px;padding:0 16px;">Lưu ngày</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rename Screenshot / Attachment Modal -->
+  <div class="modal-backdrop" id="renameAssetModal" role="dialog" aria-modal="true" aria-labelledby="renameAssetModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2 class="modal-title" id="renameAssetModalTitle">Đổi tên tệp</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="btnCloseRenameAssetModal" aria-label="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="renameAssetForm" novalidate>
+        <input type="hidden" id="renameAssetKind" value="shot" />
+        <input type="hidden" id="renameAssetId" value="" />
+        <div class="field">
+          <label for="renameAssetInput">Tên mới *</label>
+          <input type="text" id="renameAssetInput" class="input" placeholder="Nhập tên dễ nhớ..." maxlength="160" required />
+          <div class="section-hint" id="renameAssetExtHint" style="margin-top:6px;"></div>
+        </div>
+        <div class="form-error" id="renameAssetError" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btnCancelRenameAssetModal">Hủy</button>
+          <button type="submit" class="btn btn-primary" style="height:38px;padding:0 16px;">Lưu tên mới</button>
         </div>
       </form>
     </div>
@@ -3711,6 +4400,13 @@
       const TIMELINE_END_MIN = 22 * 60;   // 22:00
       const TIMELINE_SPAN_MIN = TIMELINE_END_MIN - TIMELINE_START_MIN;
       const SCH_COLORS = ["sky", "lavender", "sakura", "mint", "amber"];
+      const EXAM_SHIFTS = {
+        "Kíp 1": { start: "07:00", end: "09:00" },
+        "Kíp 2": { start: "09:30", end: "11:30" },
+        "Kíp 3": { start: "12:30", end: "14:30" },
+        "Kíp 4": { start: "15:00", end: "17:00" },
+        "Kíp tối": { start: "18:00", end: "20:00" }
+      };
 
       const state = {
         schemaVersion: 1,
@@ -3718,7 +4414,9 @@
         lighting: { ...DEFAULT_LIGHTING },
         activeView: "tasks",
         selectedScheduleDay: null,
+        selectedWeekStart: "",
         editingScheduleColor: "sky",
+        editingExamColor: "sakura",
         tasks: [],
         schedule: [],
         dailyTodos: [],
@@ -3726,6 +4424,8 @@
         notebooks: [],
         currentFolderId: null,
         openNotebookId: null,
+        openDayFolderId: null,
+        dayModalColor: "sky",
         libraryFilter: "all",
         libModalColor: "sky",
         selectedDailyDate: "",
@@ -3754,6 +4454,8 @@
       let activePreviewUrl = "";
       let activePreviewAtt = null;
       let nbSaveDebounceTimer = 0;
+      const shotThumbUrls = new Map();
+      const shotThumbLoading = new Set();
 
       const SYNC_STORAGE_KEY = "study_progress_sync_v1";
       const DEFAULT_SYNC = {
@@ -4023,11 +4725,77 @@
         return `${m} phút`;
       }
 
+      function formatIsoDateLocal(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function getWeekdayIdxFromIso(isoDate) {
+        const d = parseLocalDate(isoDate);
+        if (!d) return 0;
+        const jsDay = d.getDay(); // 0=Sun .. 6=Sat
+        return jsDay === 0 ? 6 : jsDay - 1; // 0=Mon .. 6=Sun
+      }
+
+      function getMondayOfIsoDate(isoDate) {
+        const d = parseLocalDate(isoDate) || getTodayLocal();
+        const jsDay = d.getDay();
+        const offsetToMon = jsDay === 0 ? -6 : 1 - jsDay;
+        const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() + offsetToMon);
+        return formatIsoDateLocal(mon);
+      }
+
+      function getWeekDates(mondayIso) {
+        const start = parseLocalDate(mondayIso) || parseLocalDate(getMondayOfIsoDate(getTodayFileStamp()));
+        const arr = [];
+        for (let i = 0; i < 7; i += 1) {
+          const cur = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+          arr.push(formatIsoDateLocal(cur));
+        }
+        return arr;
+      }
+
+      function formatDdMm(isoDate) {
+        const d = parseLocalDate(isoDate);
+        if (!d) return "";
+        const dd = String(d.getDate()).padStart(2, "0");
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        return `${dd}/${mm}`;
+      }
+
+      function formatDdMmYyyy(isoDate) {
+        const d = parseLocalDate(isoDate);
+        if (!d) return "";
+        const dd = String(d.getDate()).padStart(2, "0");
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        return `${dd}/${mm}/${d.getFullYear()}`;
+      }
+
+      function getIsoWeekInfo(isoDate) {
+        const d = parseLocalDate(isoDate) || getTodayLocal();
+        const target = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+        const dayNr = (target.getUTCDay() + 6) % 7;
+        target.setUTCDate(target.getUTCDate() - dayNr + 3);
+        const firstThursday = new Date(Date.UTC(target.getUTCFullYear(), 0, 4));
+        const firstDayNr = (firstThursday.getUTCDay() + 6) % 7;
+        firstThursday.setUTCDate(firstThursday.getUTCDate() - firstDayNr + 3);
+        const week = 1 + Math.round((target - firstThursday) / (7 * 86400000));
+        return { week, year: target.getUTCFullYear() };
+      }
+
       function sanitizeScheduleItem(raw) {
         if (!raw || typeof raw !== "object") return null;
         const title = String(raw.title || "").trim();
         if (!title) return null;
-        const day = Number(raw.day);
+        const type = raw.type === "exam" ? "exam" : "class";
+        const rawDate = typeof raw.date === "string" ? raw.date.trim() : "";
+        const validDate = rawDate && parseLocalDate(rawDate) ? rawDate : "";
+        let day = Number(raw.day);
+        if (validDate) {
+          day = getWeekdayIdxFromIso(validDate);
+        }
         if (!Number.isInteger(day) || day < 0 || day > 6) return null;
         const sMins = parseTimeToMins(raw.startTime);
         const eMins = parseTimeToMins(raw.endTime);
@@ -4035,13 +4803,16 @@
         const pad = (n) => String(n).padStart(2, "0");
         const startTime = `${pad(Math.floor(sMins / 60))}:${pad(sMins % 60)}`;
         const endTime = `${pad(Math.floor(eMins / 60))}:${pad(eMins % 60)}`;
-        const color = SCH_COLORS.includes(raw.color) ? raw.color : "sky";
+        const color = SCH_COLORS.includes(raw.color) ? raw.color : (type === "exam" ? "sakura" : "sky");
         return {
           id: String(raw.id || makeId("sch")),
+          type,
+          date: validDate,
           day,
           title: title.slice(0, 100),
           startTime,
           endTime,
+          examShift: String(raw.examShift || "").trim().slice(0, 40),
           room: String(raw.room || "").trim().slice(0, 60),
           note: String(raw.note || "").trim().slice(0, 500),
           color
@@ -4269,6 +5040,22 @@
         };
       }
 
+      function sanitizeScreenshotMeta(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const id = String(raw.id || "").trim() || makeId("shot");
+        const name = String(raw.name || "screenshot.png").trim() || "screenshot.png";
+        return {
+          id,
+          name: name.slice(0, 180),
+          size: Math.max(0, Number(raw.size) || 0),
+          mime: String(raw.mime || "image/png").slice(0, 120),
+          caption: String(raw.caption || "").slice(0, 200),
+          uploadedAt: typeof raw.uploadedAt === "string" && raw.uploadedAt ? raw.uploadedAt : new Date().toISOString(),
+          remotePath: String(raw.remotePath || ""),
+          remoteSha: String(raw.remoteSha || "")
+        };
+      }
+
       function sanitizeFolder(raw) {
         if (!raw || typeof raw !== "object") return null;
         const name = String(raw.name || "").trim();
@@ -4284,20 +5071,69 @@
         };
       }
 
+      function sanitizeDayFolder(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const nowIso = new Date().toISOString();
+        const rawDate = typeof raw.date === "string" ? raw.date.trim() : "";
+        const date = rawDate && parseLocalDate(rawDate) ? rawDate : getTodayFileStamp();
+        return {
+          id: String(raw.id || makeId("day")),
+          date,
+          title: String(raw.title || "").trim().slice(0, 120),
+          color: SCH_COLORS.includes(raw.color) ? raw.color : "sky",
+          content: String(raw.content || ""),
+          highlights: Array.isArray(raw.highlights) ? raw.highlights.map(sanitizeHighlight).filter(Boolean) : [],
+          attachments: Array.isArray(raw.attachments) ? raw.attachments.map(sanitizeAttachmentMeta).filter(Boolean) : [],
+          screenshots: Array.isArray(raw.screenshots) ? raw.screenshots.map(sanitizeScreenshotMeta).filter(Boolean) : [],
+          createdAt: typeof raw.createdAt === "string" && raw.createdAt ? raw.createdAt : nowIso,
+          updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt ? raw.updatedAt : nowIso
+        };
+      }
+
       function sanitizeNotebook(raw) {
         if (!raw || typeof raw !== "object") return null;
         const title = String(raw.title || "").trim();
         if (!title) return null;
         const nowIso = new Date().toISOString();
+        const dayFolders = Array.isArray(raw.dayFolders)
+          ? raw.dayFolders.map(sanitizeDayFolder).filter(Boolean)
+          : [];
+
+        // Lossless migration from flat legacy notebook into a day folder
+        const hasLegacy =
+          (typeof raw.content === "string" && raw.content.trim().length > 0) ||
+          (Array.isArray(raw.highlights) && raw.highlights.length > 0) ||
+          (Array.isArray(raw.attachments) && raw.attachments.length > 0) ||
+          (Array.isArray(raw.screenshots) && raw.screenshots.length > 0);
+        if (dayFolders.length === 0 && hasLegacy) {
+          const legacyStamp =
+            (typeof raw.updatedAt === "string" && raw.updatedAt.slice(0, 10)) ||
+            (typeof raw.createdAt === "string" && raw.createdAt.slice(0, 10)) ||
+            getTodayFileStamp();
+          const validDate = parseLocalDate(legacyStamp) ? legacyStamp : getTodayFileStamp();
+          dayFolders.push(
+            sanitizeDayFolder({
+              id: makeId("day"),
+              date: validDate,
+              title: "Ghi chép đã lưu",
+              color: SCH_COLORS.includes(raw.color) ? raw.color : "sky",
+              content: String(raw.content || ""),
+              highlights: Array.isArray(raw.highlights) ? raw.highlights : [],
+              attachments: Array.isArray(raw.attachments) ? raw.attachments : [],
+              screenshots: Array.isArray(raw.screenshots) ? raw.screenshots : [],
+              createdAt: typeof raw.createdAt === "string" && raw.createdAt ? raw.createdAt : nowIso,
+              updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt ? raw.updatedAt : nowIso
+            })
+          );
+        }
+
         return {
           id: String(raw.id || makeId("nb")),
           folderId: raw.folderId ? String(raw.folderId) : null,
           title: title.slice(0, 120),
           color: SCH_COLORS.includes(raw.color) ? raw.color : "sky",
           starred: Boolean(raw.starred),
-          content: String(raw.content || ""),
-          highlights: Array.isArray(raw.highlights) ? raw.highlights.map(sanitizeHighlight).filter(Boolean) : [],
-          attachments: Array.isArray(raw.attachments) ? raw.attachments.map(sanitizeAttachmentMeta).filter(Boolean) : [],
+          dayFolders,
           createdAt: typeof raw.createdAt === "string" && raw.createdAt ? raw.createdAt : nowIso,
           updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt ? raw.updatedAt : nowIso
         };
@@ -4305,41 +5141,84 @@
 
       function createSeedLibrary() {
         const now = new Date().toISOString();
-        const fldId = makeId("fld");
+        const today = getTodayFileStamp();
         return {
-          folders: [
-            {
-              id: fldId,
-              parentId: null,
-              name: "Tổng hợp kiến thức",
-              color: "lavender",
-              createdAt: now,
-              updatedAt: now
-            }
-          ],
+          folders: [],
           notebooks: [
             {
               id: makeId("nb"),
-              folderId: fldId,
+              folderId: null,
               title: "Vở ghi chép mẫu",
               color: "sky",
               starred: true,
-              content: "— " + getTodayFileStamp() + " —\n• Hệ thống lại các ý quan trọng sau mỗi buổi học.\n• Có thể tải lên PDF, Excel, Word, JPG và mọi định dạng tệp ở mục bên dưới.",
-              highlights: [
+              dayFolders: [
                 {
-                  id: makeId("hl"),
-                  tag: "important",
-                  text: "Ôn lại kiến thức trong vòng 24 giờ sau buổi học để nhớ lâu hơn.",
-                  pinned: true,
-                  createdAt: now
+                  id: makeId("day"),
+                  date: today,
+                  title: "Buổi học mở đầu",
+                  color: "sky",
+                  content: "— " + formatDdMmYyyy(today) + " —\n• Hệ thống lại các ý quan trọng sau mỗi buổi học.\n• Dán trực tiếp ảnh chụp màn hình bằng Ctrl + V hoặc kéo thả tệp mọi định dạng bên dưới.",
+                  highlights: [
+                    {
+                      id: makeId("hl"),
+                      tag: "important",
+                      text: "Ôn lại kiến thức trong vòng 24 giờ sau buổi học để nhớ lâu hơn.",
+                      pinned: true,
+                      createdAt: now
+                    }
+                  ],
+                  attachments: [],
+                  screenshots: [],
+                  createdAt: now,
+                  updatedAt: now
                 }
               ],
-              attachments: [],
               createdAt: now,
               updatedAt: now
             }
           ]
         };
+      }
+
+      function getActiveNotebook() {
+        if (!state.openNotebookId) return null;
+        return state.notebooks.find((n) => n.id === state.openNotebookId) || null;
+      }
+
+      function getActiveDayFolder() {
+        const nb = getActiveNotebook();
+        if (!nb || !state.openDayFolderId) return null;
+        if (!Array.isArray(nb.dayFolders)) nb.dayFolders = [];
+        return nb.dayFolders.find((d) => d.id === state.openDayFolderId) || null;
+      }
+
+      function getNotebookTotals(nb) {
+        const days = Array.isArray(nb && nb.dayFolders) ? nb.dayFolders : [];
+        let highlights = 0;
+        let screenshots = 0;
+        let attachments = 0;
+        days.forEach((d) => {
+          highlights += Array.isArray(d.highlights) ? d.highlights.length : 0;
+          screenshots += Array.isArray(d.screenshots) ? d.screenshots.length : 0;
+          attachments += Array.isArray(d.attachments) ? d.attachments.length : 0;
+        });
+        return { days: days.length, highlights, screenshots, attachments };
+      }
+
+      function getDayFolderDisplayTitle(df) {
+        if (!df) return "";
+        return df.title && df.title.trim() ? df.title.trim() : `Ghi chép ngày ${formatDdMmYyyy(df.date)}`;
+      }
+
+      function collectNotebookAssets(nb) {
+        const attachments = [];
+        const screenshots = [];
+        const days = Array.isArray(nb && nb.dayFolders) ? nb.dayFolders : [];
+        days.forEach((d) => {
+          if (Array.isArray(d.attachments)) attachments.push(...d.attachments);
+          if (Array.isArray(d.screenshots)) screenshots.push(...d.screenshots);
+        });
+        return { attachments, screenshots };
       }
 
       function formatFileSize(bytes) {
@@ -4492,8 +5371,12 @@
           attMeta.remotePath = safePath;
           attMeta.remoteSha = data && data.content && data.content.sha ? data.content.sha : "";
           saveState(true);
-          if (state.activeView === "library" && state.openNotebookId) {
-            renderNotebookEditor();
+          if (state.activeView === "library") {
+            if (state.openDayFolderId && state.openNotebookId) {
+              renderDayFolderEditor();
+            } else if (state.openNotebookId) {
+              renderNotebookDays();
+            }
           }
           return true;
         } catch (err) {
@@ -4765,6 +5648,7 @@
 
       function loadState() {
         state.selectedDailyDate = getTodayFileStamp();
+        state.selectedWeekStart = getMondayOfIsoDate(state.selectedDailyDate);
         const rawStr = localStorage.getItem(STORAGE_KEY);
         if (rawStr === null) {
           state.tasks = createSeedTasks();
@@ -5310,28 +6194,53 @@
         axisEl.innerHTML = marks.join("");
       }
 
-      function getFilteredSchedule() {
+      function getFilteredSchedule(weekDates) {
         const q = state.activeView === "schedule" ? state.filters.search.trim().toLowerCase() : "";
         return state.schedule.filter((item) => {
+          const inWeek = item.date
+            ? (Array.isArray(weekDates) ? weekDates.includes(item.date) : true)
+            : true;
+          if (!inWeek) return false;
           if (!q) return true;
-          const hay = `${item.title} ${item.room} ${item.note} ${DAY_LABELS[item.day]}`.toLowerCase();
+          const dateStr = item.date ? formatDdMmYyyy(item.date) : "hàng tuần";
+          const typeStr = item.type === "exam" ? "thi lịch thi môn thi" : "học lịch học";
+          const hay = `${item.title} ${item.room} ${item.note} ${item.examShift || ""} ${dateStr} ${typeStr} ${DAY_LABELS[item.day]}`.toLowerCase();
           return hay.includes(q);
         });
       }
 
       function renderSchedule() {
         renderTimeAxis();
-        const items = getFilteredSchedule();
+        if (!state.selectedWeekStart || !parseLocalDate(state.selectedWeekStart)) {
+          state.selectedWeekStart = getMondayOfIsoDate(getTodayFileStamp());
+        }
+        const weekDates = getWeekDates(state.selectedWeekStart);
+        const todayIso = getTodayFileStamp();
+        const wkInfo = getIsoWeekInfo(weekDates[0]);
+        const items = getFilteredSchedule(weekDates);
         const selected = state.selectedScheduleDay;
-        const totalCount = state.schedule.length;
+        const examCount = items.filter((i) => i.type === "exam").length;
+        const classCount = items.length - examCount;
+
+        const wkLabelEl = document.getElementById("schWeekLabel");
+        if (wkLabelEl) {
+          wkLabelEl.textContent = `Tuần ${wkInfo.week} • ${formatDdMmYyyy(weekDates[0])} – ${formatDdMmYyyy(weekDates[6])}`;
+        }
+        const wkPickerEl = document.getElementById("schWeekPicker");
+        if (wkPickerEl) {
+          wkPickerEl.value = weekDates[0];
+        }
 
         const subEl = document.getElementById("scheduleSubtitle");
         if (subEl) {
+          const countSummary = examCount > 0
+            ? `${classCount} buổi học • ${examCount} môn thi`
+            : `${classCount} buổi học`;
           if (selected !== null) {
             const cnt = items.filter((i) => i.day === selected).length;
-            subEl.textContent = `Đang phóng to ${DAY_LABELS[selected]} (${cnt} buổi) • Nhấn ngày khác hoặc "Cả 7 ngày" để thu gọn`;
+            subEl.textContent = `Đang phóng to ${DAY_LABELS[selected]} (${formatDdMmYyyy(weekDates[selected])}) • ${cnt} mục`;
           } else {
-            subEl.textContent = `${totalCount} buổi học trong tuần • Chọn ngày bên dưới để phóng to tại chỗ`;
+            subEl.textContent = `${countSummary} trong tuần này • Chọn ngày bên dưới để phóng to tại chỗ`;
           }
         }
 
@@ -5347,6 +6256,8 @@
 
           DAY_LABELS.forEach((label, dayIdx) => {
             const colEl = trackEl.children[dayIdx];
+            const dateIso = weekDates[dayIdx];
+            const isToday = dateIso === todayIso;
             const dayItems = items
               .filter((i) => i.day === dayIdx)
               .sort((a, b) => (parseTimeToMins(a.startTime) || 0) - (parseTimeToMins(b.startTime) || 0));
@@ -5355,36 +6266,47 @@
 
             colEl.classList.toggle("is-expanded", isExpanded);
             colEl.classList.toggle("is-pushed", isPushed);
+            colEl.classList.toggle("is-today", isToday);
 
             if (isExpanded) {
               colEl.removeAttribute("data-sch-action");
               colEl.removeAttribute("title");
               const cardsHtml = dayItems.length === 0
                 ? `<div class="sch-empty">
-                    <p style="margin:0;font-size:0.9rem;">Chưa có lịch học cho ${label}.</p>
-                    <button type="button" class="btn btn-sm" data-sch-action="add-for-day" data-day="${dayIdx}">+ Thêm lịch cho ${label}</button>
+                    <p style="margin:0;font-size:0.9rem;">Chưa có lịch học hoặc lịch thi cho ${label} (${formatDdMmYyyy(dateIso)}).</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+                      <button type="button" class="btn btn-sm" data-sch-action="add-for-day" data-day="${dayIdx}">+ Thêm lịch</button>
+                      <button type="button" class="btn btn-exam btn-sm" data-sch-action="add-exam-for-day" data-day="${dayIdx}">+ Thêm môn thi</button>
+                    </div>
                   </div>`
                 : dayItems
                     .map((it) => {
                       const dur = formatDurationVi(it.startTime, it.endTime);
+                      const isExam = it.type === "exam";
+                      const dateBadgeText = it.date ? formatDdMmYyyy(it.date) : "Hàng tuần";
                       return `
-                        <article class="sch-detail-card sch-c-${escapeHtml(it.color)}">
+                        <article class="sch-detail-card sch-c-${escapeHtml(it.color)} ${isExam ? "is-exam" : ""}">
                           <div class="sch-detail-top">
                             <div class="sch-detail-time">
+                              ${isExam ? `<span class="exam-tag-badge">LỊCH THI</span>` : ""}
                               <span>${escapeHtml(it.startTime)} – ${escapeHtml(it.endTime)}</span>
                               ${dur ? `<span class="sch-duration-pill">${dur}</span>` : ""}
                             </div>
                             <div class="sch-detail-actions">
-                              <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;color:inherit;" data-sch-action="edit" data-sch-id="${escapeHtml(it.id)}" title="Sửa lịch" aria-label="Sửa lịch">
+                              <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;color:inherit;" data-sch-action="edit" data-sch-id="${escapeHtml(it.id)}" title="${isExam ? "Sửa lịch thi" : "Sửa lịch"}" aria-label="Sửa">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                               </button>
-                              <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;color:inherit;" data-sch-action="delete" data-sch-id="${escapeHtml(it.id)}" title="Xóa lịch" aria-label="Xóa lịch">
+                              <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;color:inherit;" data-sch-action="delete" data-sch-id="${escapeHtml(it.id)}" title="${isExam ? "Xóa lịch thi" : "Xóa lịch"}" aria-label="Xóa">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
                               </button>
                             </div>
                           </div>
                           <h3 class="sch-detail-title">${escapeHtml(it.title)}</h3>
-                          ${it.room ? `<div class="sch-detail-meta"><span class="sch-room-pill">Phòng: ${escapeHtml(it.room)}</span></div>` : ""}
+                          <div class="sch-detail-meta">
+                            ${isExam && it.examShift ? `<span class="exam-shift-pill">${escapeHtml(it.examShift)}</span>` : ""}
+                            ${it.room ? `<span class="sch-room-pill">${isExam ? "Phòng thi" : "Phòng"}: ${escapeHtml(it.room)}</span>` : ""}
+                            <span class="sch-duration-pill">${escapeHtml(dateBadgeText)}</span>
+                          </div>
                           ${it.note ? `<p class="sch-detail-note">${escapeHtml(it.note)}</p>` : ""}
                         </article>
                       `;
@@ -5395,9 +6317,11 @@
                 <div class="day-col-head">
                   <div class="day-head-left">
                     <span class="day-name-full">${label}</span>
+                    <span class="day-col-date">${formatDdMmYyyy(dateIso)}${isToday ? " • Hôm nay" : ""}</span>
                     <span class="day-count-pill">${dayItems.length}</span>
                   </div>
                   <div class="day-head-actions">
+                    <button type="button" class="btn btn-exam btn-sm" data-sch-action="add-exam-for-day" data-day="${dayIdx}">+ Lịch thi</button>
                     <button type="button" class="btn btn-sm" data-sch-action="add-for-day" data-day="${dayIdx}">+ Thêm buổi</button>
                     <button type="button" class="btn btn-ghost btn-sm" data-sch-action="collapse">Thu gọn</button>
                   </div>
@@ -5406,14 +6330,15 @@
               `;
             } else if (isPushed) {
               colEl.setAttribute("data-sch-action", "select-day");
-              colEl.setAttribute("title", `Nhấn để phóng to ${label}`);
+              colEl.setAttribute("title", `Nhấn để phóng to ${label} (${formatDdMmYyyy(dateIso)})`);
               const miniBars = dayItems
                 .map((it) => {
                   const s = clamp(parseTimeToMins(it.startTime) ?? TIMELINE_START_MIN, TIMELINE_START_MIN, TIMELINE_END_MIN);
                   const e = clamp(parseTimeToMins(it.endTime) ?? (s + 60), s + 25, TIMELINE_END_MIN);
                   const topPct = ((s - TIMELINE_START_MIN) / TIMELINE_SPAN_MIN) * 100;
                   const hPct = Math.max(((e - s) / TIMELINE_SPAN_MIN) * 100, 3.6);
-                  const tip = `${it.startTime}–${it.endTime} · ${it.title}${it.room ? " (" + it.room + ")" : ""}`;
+                  const prefix = it.type === "exam" ? "[THI] " : "";
+                  const tip = `${prefix}${it.startTime}–${it.endTime} · ${it.title}${it.room ? " (" + it.room + ")" : ""}`;
                   return `<div class="day-mini-bar sch-c-${escapeHtml(it.color)}" style="top:${topPct.toFixed(2)}%;height:${hPct.toFixed(2)}%;" title="${escapeHtml(tip)}" data-sch-action="select-day" data-day="${dayIdx}"></div>`;
                 })
                 .join("");
@@ -5422,6 +6347,7 @@
                 <div class="day-col-head">
                   <span class="day-name-full">${label}</span>
                   <span class="day-name-short">${DAY_SHORT[dayIdx]}</span>
+                  <span class="day-col-date">${formatDdMm(dateIso)}</span>
                   ${dayItems.length ? `<span class="day-count-pill">${dayItems.length}</span>` : ""}
                 </div>
                 <div class="day-timeline">${miniBars}</div>
@@ -5435,10 +6361,11 @@
                   const e = clamp(parseTimeToMins(it.endTime) ?? (s + 60), s + 40, TIMELINE_END_MIN);
                   const topPct = ((s - TIMELINE_START_MIN) / TIMELINE_SPAN_MIN) * 100;
                   const hPct = Math.max(((e - s) / TIMELINE_SPAN_MIN) * 100, 6.8);
-                  const tip = `${it.startTime}–${it.endTime} · ${it.title}${it.room ? " (" + it.room + ")" : ""}`;
+                  const isExam = it.type === "exam";
+                  const tip = `${isExam ? "[LỊCH THI] " : ""}${it.startTime}–${it.endTime} · ${it.title}${it.examShift ? " · " + it.examShift : ""}${it.room ? " (" + it.room + ")" : ""}`;
                   return `
-                    <div class="sch-block sch-c-${escapeHtml(it.color)}" style="top:${topPct.toFixed(2)}%;height:${hPct.toFixed(2)}%;" title="${escapeHtml(tip)}" data-sch-action="select-day" data-day="${dayIdx}">
-                      <span class="sch-block-time">${escapeHtml(it.startTime)}–${escapeHtml(it.endTime)}</span>
+                    <div class="sch-block sch-c-${escapeHtml(it.color)} ${isExam ? "is-exam" : ""}" style="top:${topPct.toFixed(2)}%;height:${hPct.toFixed(2)}%;" title="${escapeHtml(tip)}" data-sch-action="select-day" data-day="${dayIdx}">
+                      <span class="sch-block-time">${isExam ? "THI • " : ""}${escapeHtml(it.startTime)}–${escapeHtml(it.endTime)}</span>
                       <span class="sch-block-title">${escapeHtml(it.title)}</span>
                     </div>
                   `;
@@ -5446,9 +6373,14 @@
                 .join("");
 
               colEl.innerHTML = `
-                <div class="day-col-head" data-sch-action="select-day" data-day="${dayIdx}" title="Nhấn để phóng to ${label}">
-                  <span class="day-name-full">${label}</span>
-                  ${dayItems.length ? `<span class="day-count-pill">${dayItems.length}</span>` : ""}
+                <div class="day-col-head" data-sch-action="select-day" data-day="${dayIdx}" title="Nhấn để phóng to ${label} (${formatDdMmYyyy(dateIso)})">
+                  <div class="day-head-stack">
+                    <div class="day-head-line">
+                      <span class="day-name-full">${label}</span>
+                      ${dayItems.length ? `<span class="day-count-pill">${dayItems.length}</span>` : ""}
+                    </div>
+                    <span class="day-col-date">${formatDdMm(dateIso)}</span>
+                  </div>
                 </div>
                 <div class="day-timeline" data-sch-action="select-day" data-day="${dayIdx}">${blocksHtml}</div>
               `;
@@ -5461,7 +6393,7 @@
           const btns = DAY_LABELS.map((label, dayIdx) => {
             const cnt = items.filter((i) => i.day === dayIdx).length;
             const active = selected === dayIdx;
-            return `<button type="button" class="day-nav-btn ${active ? "active" : ""}" data-day="${dayIdx}">${label}${cnt ? ` <span class="day-dot-count">(${cnt})</span>` : ""}</button>`;
+            return `<button type="button" class="day-nav-btn ${active ? "active" : ""}" data-day="${dayIdx}">${label}<span class="day-nav-date">${formatDdMm(weekDates[dayIdx])}</span>${cnt ? ` <span class="day-dot-count">(${cnt})</span>` : ""}</button>`;
           }).join("");
           barEl.innerHTML =
             btns +
@@ -5605,31 +6537,48 @@
 
       function renderLibrary() {
         const browserEl = document.getElementById("libraryBrowserView");
-        const editorEl = document.getElementById("notebookEditorView");
-        if (!browserEl || !editorEl) return;
+        const daysEl = document.getElementById("notebookDaysView");
+        const dayWorkEl = document.getElementById("dayFolderWorkspace");
+        if (!browserEl || !daysEl || !dayWorkEl) return;
 
+        // Validate open notebook & day folder
         if (state.openNotebookId) {
-          const exists = state.notebooks.find((n) => n.id === state.openNotebookId);
-          if (exists) {
+          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+          if (!nb) {
+            state.openNotebookId = null;
+            state.openDayFolderId = null;
+          } else if (state.openDayFolderId) {
+            const df = Array.isArray(nb.dayFolders) && nb.dayFolders.find((d) => d.id === state.openDayFolderId);
+            if (df) {
+              browserEl.classList.add("hidden");
+              daysEl.classList.add("hidden");
+              dayWorkEl.classList.remove("hidden");
+              renderDayFolderEditor();
+              return;
+            }
+            state.openDayFolderId = null;
+          }
+          if (state.openNotebookId) {
             browserEl.classList.add("hidden");
-            editorEl.classList.remove("hidden");
-            renderNotebookEditor();
+            dayWorkEl.classList.add("hidden");
+            daysEl.classList.remove("hidden");
+            renderNotebookDays();
             return;
           }
-          state.openNotebookId = null;
         }
 
         if (state.currentFolderId && !state.folders.some((f) => f.id === state.currentFolderId)) {
           state.currentFolderId = null;
         }
 
-        editorEl.classList.add("hidden");
+        daysEl.classList.add("hidden");
+        dayWorkEl.classList.add("hidden");
         browserEl.classList.remove("hidden");
 
         // Breadcrumbs
         const crumbsEl = document.getElementById("libraryBreadcrumbs");
         const path = getFolderPath(state.currentFolderId);
-        const crumbHtml = [`<button type="button" class="crumb-btn ${!state.currentFolderId ? "is-current" : ""}" data-crumb-id="">Thư mục gốc</button>`];
+        const crumbHtml = [`<button type="button" class="crumb-btn ${!state.currentFolderId ? "is-current" : ""}" data-crumb-id="">Tất cả quyển vở</button>`];
         path.forEach((f, idx) => {
           const isLast = idx === path.length - 1;
           crumbHtml.push(`<span class="crumb-sep">›</span>`);
@@ -5650,12 +6599,19 @@
           .filter((nb) => {
             if (state.libraryFilter === "starred" && !nb.starred) return false;
             if (q) {
-              const hay = [
-                nb.title,
-                nb.content,
-                ...nb.highlights.map((h) => h.text),
-                ...nb.attachments.map((a) => a.name)
-              ].join(" ").toLowerCase();
+              const dfParts = [];
+              (nb.dayFolders || []).forEach((d) => {
+                dfParts.push(
+                  d.date,
+                  formatDdMmYyyy(d.date),
+                  d.title || "",
+                  d.content || "",
+                  ...(d.highlights || []).map((h) => h.text),
+                  ...(d.attachments || []).map((a) => a.name),
+                  ...(d.screenshots || []).map((s) => `${s.caption || ""} ${s.name || ""}`)
+                );
+              });
+              const hay = [nb.title, ...dfParts].join(" ").toLowerCase();
               return hay.includes(q);
             }
             if (state.libraryFilter === "starred") return true;
@@ -5666,50 +6622,20 @@
             return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
           });
 
-        const folderSection = document.getElementById("foldersSection");
-        const folderGrid = document.getElementById("folderGrid");
-        if (state.libraryFilter === "starred" && !q) {
-          folderSection.classList.add("hidden");
-        } else {
-          folderSection.classList.remove("hidden");
-          if (childFolders.length === 0) {
-            folderGrid.innerHTML = `<div class="section-hint" style="padding:4px 6px;">Chưa có thư mục con. Nhấn <strong>+ Thư mục</strong> để tạo.</div>`;
-          } else {
-            folderGrid.innerHTML = childFolders
-              .map((f) => {
-                const subCount = state.folders.filter((x) => x.parentId === f.id).length;
-                const nbCount = state.notebooks.filter((x) => x.folderId === f.id).length;
-                return `
-                  <div class="card folder-card" data-folder-id="${escapeHtml(f.id)}">
-                    <div class="folder-icon-wrap sch-c-${escapeHtml(f.color)}" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" opacity="0.9"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
-                    </div>
-                    <div class="folder-info">
-                      <h4 class="folder-name">${escapeHtml(f.name)}</h4>
-                      <div class="folder-meta">${subCount} thư mục • ${nbCount} quyển vở</div>
-                    </div>
-                    <div class="lib-card-actions">
-                      <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;" data-lib-action="rename-folder" data-id="${escapeHtml(f.id)}" title="Đổi tên" aria-label="Đổi tên thư mục">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                      </button>
-                      <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;" data-lib-action="delete-folder" data-id="${escapeHtml(f.id)}" title="Xóa thư mục" aria-label="Xóa thư mục">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-                      </button>
-                    </div>
-                  </div>
-                `;
-              })
-              .join("");
-          }
-        }
-
+        // Step 1: Notebooks first!
         const nbGrid = document.getElementById("notebookGrid");
         if (visibleNotebooks.length === 0) {
-          nbGrid.innerHTML = `<div class="empty-state" style="padding:32px 16px;">Chưa có quyển vở nào ở đây. Nhấn <strong>+ Quyển vở</strong> để bắt đầu hệ thống kiến thức!</div>`;
+          nbGrid.innerHTML = `<div class="empty-state" style="padding:34px 16px;">Chưa có quyển vở nào. Nhấn <strong>+ Tạo quyển vở</strong> để bắt đầu, sau đó tạo từng thư mục ngày bên trong!</div>`;
         } else {
           nbGrid.innerHTML = visibleNotebooks
             .map((nb) => {
-              const excerpt = (nb.content || "").trim() || "Nhấn để mở vở ghi chép và tải tệp tài liệu...";
+              const totals = getNotebookTotals(nb);
+              const latestDay = Array.isArray(nb.dayFolders) && nb.dayFolders.length > 0
+                ? [...nb.dayFolders].sort((a, b) => b.date.localeCompare(a.date))[0]
+                : null;
+              const excerpt = latestDay
+                ? `Mới nhất: ${formatDdMmYyyy(latestDay.date)} — ${latestDay.title || (latestDay.content || "").trim() || "Mở để xem ghi chép & tệp"}`
+                : "Nhấn để mở quyển vở và tạo thư mục theo ngày...";
               return `
                 <article class="card notebook-card" data-notebook-id="${escapeHtml(nb.id)}">
                   <div class="nb-spine nb-spine-${escapeHtml(nb.color)}" aria-hidden="true"></div>
@@ -5719,8 +6645,10 @@
                   </div>
                   <p class="nb-card-excerpt">${escapeHtml(excerpt)}</p>
                   <div class="nb-card-badges">
-                    <span class="badge badge-subject">${nb.highlights.length} ghi chú đánh dấu</span>
-                    <span class="badge">${nb.attachments.length} tệp</span>
+                    <span class="badge badge-subject">${totals.days} ngày</span>
+                    <span class="badge">${totals.screenshots} ảnh</span>
+                    <span class="badge">${totals.attachments} tệp</span>
+                    <span class="badge">${totals.highlights} ghi chú</span>
                   </div>
                   <div class="nb-card-footer">
                     <span>Cập nhật: ${formatDateTimeVi(nb.updatedAt)}</span>
@@ -5738,20 +6666,53 @@
             })
             .join("");
         }
+
+        // Optional grouping folders (hidden when empty)
+        const folderSection = document.getElementById("foldersSection");
+        const folderGrid = document.getElementById("folderGrid");
+        if ((state.libraryFilter === "starred" && !q) || childFolders.length === 0) {
+          folderSection.classList.add("hidden");
+          folderGrid.innerHTML = "";
+        } else {
+          folderSection.classList.remove("hidden");
+          folderGrid.innerHTML = childFolders
+            .map((f) => {
+              const subCount = state.folders.filter((x) => x.parentId === f.id).length;
+              const nbCount = state.notebooks.filter((x) => x.folderId === f.id).length;
+              return `
+                <div class="card folder-card" data-folder-id="${escapeHtml(f.id)}">
+                  <div class="folder-icon-wrap sch-c-${escapeHtml(f.color)}" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" opacity="0.9"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
+                  </div>
+                  <div class="folder-info">
+                    <h4 class="folder-name">${escapeHtml(f.name)}</h4>
+                    <div class="folder-meta">${subCount} nhóm • ${nbCount} quyển vở</div>
+                  </div>
+                  <div class="lib-card-actions">
+                    <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;" data-lib-action="rename-folder" data-id="${escapeHtml(f.id)}" title="Đổi tên" aria-label="Đổi tên thư mục">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    </button>
+                    <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;" data-lib-action="delete-folder" data-id="${escapeHtml(f.id)}" title="Xóa thư mục" aria-label="Xóa thư mục">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    </button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+        }
       }
 
-      function renderNotebookEditor() {
-        const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+      function renderNotebookDays() {
+        const nb = getActiveNotebook();
         if (!nb) return;
+        if (!Array.isArray(nb.dayFolders)) nb.dayFolders = [];
 
         const folderObj = nb.folderId ? state.folders.find((f) => f.id === nb.folderId) : null;
         document.getElementById("nbFolderBadge").textContent = folderObj ? folderObj.name : "Thư mục gốc";
 
         const titleEl = document.getElementById("nbTitleInput");
         if (document.activeElement !== titleEl) titleEl.value = nb.title;
-
-        const contentEl = document.getElementById("nbContentInput");
-        if (document.activeElement !== contentEl) contentEl.value = nb.content;
 
         document.querySelectorAll("#nbColorSwatches .swatch-btn").forEach((sw) => {
           sw.classList.toggle("active", sw.dataset.nbColor === nb.color);
@@ -5761,13 +6722,171 @@
         starBtn.textContent = nb.starred ? "★ Đã đánh dấu" : "☆ Đánh dấu";
         starBtn.style.color = nb.starred ? "#d97706" : "";
 
-        // Attachments
-        document.getElementById("nbAttachCount").textContent = `(${nb.attachments.length})`;
-        const attListEl = document.getElementById("nbAttachmentList");
-        if (nb.attachments.length === 0) {
-          attListEl.innerHTML = `<li class="section-hint" style="padding:4px 2px;">Chưa có tệp đính kèm nào.</li>`;
+        const q = state.activeView === "library" ? state.filters.search.trim().toLowerCase() : "";
+        const sortedDays = [...nb.dayFolders]
+          .filter((d) => {
+            if (!q) return true;
+            const hay = [
+              d.date,
+              formatDdMmYyyy(d.date),
+              d.title || "",
+              d.content || "",
+              ...(d.highlights || []).map((h) => h.text),
+              ...(d.attachments || []).map((a) => a.name),
+              ...(d.screenshots || []).map((s) => `${s.caption || ""} ${s.name || ""}`)
+            ].join(" ").toLowerCase();
+            return hay.includes(q);
+          })
+          .sort((a, b) => {
+            const cmp = String(b.date || "").localeCompare(String(a.date || ""));
+            if (cmp !== 0) return cmp;
+            return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+          });
+
+        document.getElementById("nbDaysCount").textContent = `(${nb.dayFolders.length} ngày)`;
+        const gridEl = document.getElementById("dayFolderGrid");
+        if (sortedDays.length === 0) {
+          gridEl.innerHTML = `<div class="empty-state" style="grid-column:1 / -1;padding:34px 16px;">Chưa có thư mục ngày nào trong quyển vở này.<br />Nhấn <strong>+ Hôm nay</strong> hoặc <strong>+ Tạo ngày mới</strong> để bắt đầu!</div>`;
         } else {
-          attListEl.innerHTML = nb.attachments
+          gridEl.innerHTML = sortedDays
+            .map((df) => {
+              const dt = parseLocalDate(df.date);
+              const ddmm = formatDdMm(df.date) || "--/--";
+              const yyyy = dt ? dt.getFullYear() : "";
+              const wd = dt ? DAY_LABELS[getWeekdayIdxFromIso(df.date)] : "";
+              const displayTitle = getDayFolderDisplayTitle(df);
+              const excerpt = (df.content || "").trim() || "Mở thư mục ngày để ghi chép, dán ảnh Ctrl + V và tải tệp...";
+              const shotCount = (df.screenshots || []).length;
+              const attCount = (df.attachments || []).length;
+              const hlCount = (df.highlights || []).length;
+              return `
+                <article class="card day-folder-card" data-day-folder-id="${escapeHtml(df.id)}">
+                  <div class="day-folder-top">
+                    <div class="day-date-badge sch-c-${escapeHtml(df.color)}">
+                      <strong>${escapeHtml(ddmm)}</strong>
+                      <span>${escapeHtml(String(yyyy))}</span>
+                    </div>
+                    <div class="day-folder-info">
+                      <div class="day-folder-weekday">${escapeHtml(wd)}</div>
+                      <h4 class="day-folder-title" title="${escapeHtml(displayTitle)}">${escapeHtml(displayTitle)}</h4>
+                    </div>
+                  </div>
+                  <p class="day-folder-excerpt">${escapeHtml(excerpt)}</p>
+                  <div class="nb-card-badges">
+                    <span class="badge">${shotCount} ảnh</span>
+                    <span class="badge">${attCount} tệp</span>
+                    <span class="badge badge-subject">${hlCount} ghi chú</span>
+                  </div>
+                  <div class="day-folder-footer">
+                    <span>Sửa: ${formatDateTimeVi(df.updatedAt)}</span>
+                    <div class="lib-card-actions">
+                      <button type="button" class="btn btn-ghost btn-icon" style="width:26px;height:26px;" data-day-action="edit" data-id="${escapeHtml(df.id)}" title="Đổi ngày / tiêu đề" aria-label="Sửa thư mục ngày">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      </button>
+                      <button type="button" class="btn btn-ghost btn-icon" style="width:26px;height:26px;" data-day-action="delete" data-id="${escapeHtml(df.id)}" title="Xóa thư mục ngày" aria-label="Xóa thư mục ngày">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      function renderDayFolderEditor() {
+        const nb = getActiveNotebook();
+        const df = getActiveDayFolder();
+        if (!nb || !df) return;
+
+        document.getElementById("dayBreadcrumb").textContent = `${nb.title} / ${formatDdMmYyyy(df.date)}`;
+
+        const dateEl = document.getElementById("dayDateInput");
+        if (document.activeElement !== dateEl) dateEl.value = df.date;
+
+        const dayTitleEl = document.getElementById("dayTitleInput");
+        if (document.activeElement !== dayTitleEl) dayTitleEl.value = df.title || "";
+
+        const contentEl = document.getElementById("nbContentInput");
+        if (document.activeElement !== contentEl) contentEl.value = df.content || "";
+
+        // Screenshots Gallery
+        if (!Array.isArray(df.screenshots)) df.screenshots = [];
+        document.getElementById("nbShotCount").textContent = `(${df.screenshots.length})`;
+        const shotGridEl = document.getElementById("nbScreenshotGrid");
+        const activeCapEl = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("shot-caption-input")
+          ? document.activeElement
+          : null;
+        const activeCapShotId = activeCapEl && activeCapEl.closest(".shot-card")
+          ? activeCapEl.closest(".shot-card").dataset.shotId
+          : "";
+        const activeCapSelStart = activeCapEl ? activeCapEl.selectionStart : null;
+        const activeCapSelEnd = activeCapEl ? activeCapEl.selectionEnd : null;
+
+        if (df.screenshots.length === 0) {
+          shotGridEl.innerHTML = `<div class="section-hint" style="grid-column:1 / -1;padding:4px 2px;">Chưa có ảnh chụp màn hình nào trong ngày này.</div>`;
+        } else {
+          shotGridEl.innerHTML = df.screenshots
+            .map((shot) => {
+              const cachedUrl = shotThumbUrls.get(shot.id) || "";
+              const synced = Boolean(shot.remotePath);
+              const syncLabel = synced ? "Đã đồng bộ" : "Chỉ trên máy";
+              const thumbInner = cachedUrl
+                ? `<img src="${cachedUrl}" alt="${escapeHtml(shot.caption || shot.name)}" loading="lazy" />`
+                : `<span class="shot-thumb-placeholder">Đang tải ảnh...</span>`;
+              return `
+                <article class="shot-card" data-shot-id="${escapeHtml(shot.id)}">
+                  <button type="button" class="shot-thumb-btn" data-shot-action="preview" data-shot-thumb="${escapeHtml(shot.id)}" title="Nhấn để phóng to xem ảnh">
+                    ${thumbInner}
+                  </button>
+                  <div class="shot-body">
+                    <div class="shot-name-row">
+                      <span class="shot-name" title="${escapeHtml(shot.name)}">${escapeHtml(shot.name)}</span>
+                      <button type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:0.7rem;height:24px;flex-shrink:0;" data-shot-action="rename" title="Đổi tên ảnh">Đổi tên</button>
+                    </div>
+                    <input type="text" class="shot-caption-input" value="${escapeHtml(shot.caption || "")}" placeholder="Thêm chú thích ảnh..." maxlength="200" aria-label="Chú thích ảnh" />
+                    <div class="shot-meta">
+                      <span class="att-sync-pill ${synced ? "is-synced" : ""}">${syncLabel}</span>
+                      <span>${formatFileSize(shot.size)}</span>
+                    </div>
+                    <div class="shot-actions">
+                      <button type="button" class="btn btn-sm" style="padding:4px 9px;font-size:0.74rem;" data-shot-action="download">Tải về</button>
+                      <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;" data-shot-action="delete" title="Xóa ảnh" aria-label="Xóa ảnh">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+
+          if (activeCapShotId) {
+            const nextCap = shotGridEl.querySelector(`.shot-card[data-shot-id="${CSS.escape(activeCapShotId)}"] .shot-caption-input`);
+            if (nextCap) {
+              nextCap.focus();
+              if (activeCapSelStart !== null && activeCapSelEnd !== null) {
+                try { nextCap.setSelectionRange(activeCapSelStart, activeCapSelEnd); } catch (err) {}
+              }
+            }
+          }
+
+          df.screenshots.forEach((shot) => {
+            if (!shotThumbUrls.has(shot.id)) {
+              ensureShotThumbnailLoaded(shot);
+            }
+          });
+        }
+
+        // Attachments
+        if (!Array.isArray(df.attachments)) df.attachments = [];
+        document.getElementById("nbAttachCount").textContent = `(${df.attachments.length})`;
+        const attListEl = document.getElementById("nbAttachmentList");
+        if (df.attachments.length === 0) {
+          attListEl.innerHTML = `<li class="section-hint" style="padding:4px 2px;">Chưa có tệp đính kèm nào trong ngày này.</li>`;
+        } else {
+          attListEl.innerHTML = df.attachments
             .map((att) => {
               const extInfo = getFileExtInfo(att.name, att.mime);
               const synced = Boolean(att.remotePath);
@@ -5785,6 +6904,7 @@
                   </div>
                   <div class="nb-attach-actions">
                     <button type="button" class="btn btn-sm" data-att-action="preview">Xem</button>
+                    <button type="button" class="btn btn-sm" data-att-action="rename">Đổi tên</button>
                     <button type="button" class="btn btn-sm" data-att-action="download">Tải về</button>
                     <button type="button" class="btn btn-ghost btn-icon" style="width:30px;height:30px;" data-att-action="delete" title="Xóa tệp" aria-label="Xóa tệp">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
@@ -5797,9 +6917,10 @@
         }
 
         // Highlighted notes (pinned first)
-        document.getElementById("nbHighlightCount").textContent = `${nb.highlights.length} mục`;
+        if (!Array.isArray(df.highlights)) df.highlights = [];
+        document.getElementById("nbHighlightCount").textContent = `${df.highlights.length} mục`;
         const hlListEl = document.getElementById("nbHighlightList");
-        const sortedHl = [...nb.highlights].sort((a, b) => {
+        const sortedHl = [...df.highlights].sort((a, b) => {
           if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
           return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
         });
@@ -5825,9 +6946,164 @@
         }
       }
 
+      function revokeShotThumbUrl(shotId) {
+        const oldUrl = shotThumbUrls.get(shotId);
+        if (oldUrl) {
+          URL.revokeObjectURL(oldUrl);
+          shotThumbUrls.delete(shotId);
+        }
+      }
+
+      async function ensureShotThumbnailLoaded(shot) {
+        if (!shot || !shot.id || shotThumbUrls.has(shot.id) || shotThumbLoading.has(shot.id)) return;
+        shotThumbLoading.add(shot.id);
+        try {
+          const blob = await fetchAttachmentBlob(shot);
+          if (!blob) {
+            const ph = document.querySelector(`[data-shot-thumb="${CSS.escape(shot.id)}"] .shot-thumb-placeholder`);
+            if (ph) ph.textContent = "Chưa có ảnh trên máy (kiểm tra đồng bộ)";
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          shotThumbUrls.set(shot.id, url);
+          const btn = document.querySelector(`[data-shot-thumb="${CSS.escape(shot.id)}"]`);
+          if (btn) {
+            btn.innerHTML = `<img src="${url}" alt="${escapeHtml(shot.caption || shot.name)}" loading="lazy" />`;
+          }
+        } catch (err) {
+          const ph = document.querySelector(`[data-shot-thumb="${CSS.escape(shot.id)}"] .shot-thumb-placeholder`);
+          if (ph) ph.textContent = "Không tải được ảnh";
+        } finally {
+          shotThumbLoading.delete(shot.id);
+        }
+      }
+
+      function isImageFileOrBlob(item) {
+        if (!item) return false;
+        const mime = String(item.type || "").toLowerCase();
+        if (mime.startsWith("image/")) return true;
+        const name = String(item.name || "").toLowerCase();
+        return /\.(jpg|jpeg|png|gif|webp|bmp|svg|heic|heif)$/.test(name);
+      }
+
+      function makeScreenshotFilename(fileOrBlob, index) {
+        const rawName = String(fileOrBlob && fileOrBlob.name ? fileOrBlob.name : "").trim();
+        const isGeneric = !rawName || /^(image|blob|screenshot|pasted[-_ ]?image)(\.[a-z0-9]+)?$/i.test(rawName);
+        if (!isGeneric) return rawName.slice(0, 180);
+
+        const mime = String(fileOrBlob && fileOrBlob.type ? fileOrBlob.type : "image/png").toLowerCase();
+        let ext = "png";
+        if (mime.includes("jpeg") || mime.includes("jpg")) ext = "jpg";
+        else if (mime.includes("webp")) ext = "webp";
+        else if (mime.includes("gif")) ext = "gif";
+        else if (mime.includes("bmp")) ext = "bmp";
+        else if (mime.includes("svg")) ext = "svg";
+        else if (mime.includes("heic")) ext = "heic";
+        else if (mime.includes("heif")) ext = "heif";
+
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        const stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+        const suffix = index > 0 ? `-${index + 1}` : "";
+        return `screenshot-${stamp}${suffix}.${ext}`;
+      }
+
+      function extractImagesFromDataTransfer(dt) {
+        if (!dt) return [];
+        const found = [];
+        const seen = new Set();
+        if (dt.items && dt.items.length > 0) {
+          for (const item of dt.items) {
+            if (item.kind === "file" && String(item.type || "").toLowerCase().startsWith("image/")) {
+              const f = item.getAsFile();
+              if (f) {
+                const sig = `${f.name}|${f.size}|${f.type}`;
+                if (!seen.has(sig)) {
+                  seen.add(sig);
+                  found.push(f);
+                }
+              }
+            }
+          }
+        }
+        if (found.length === 0 && dt.files && dt.files.length > 0) {
+          for (const f of dt.files) {
+            if (isImageFileOrBlob(f)) {
+              found.push(f);
+            }
+          }
+        }
+        return found;
+      }
+
+      async function handlePasteOrAddScreenshots(fileOrBlobList) {
+        const nb = getActiveNotebook();
+        const df = getActiveDayFolder();
+        if (!nb || !df || !fileOrBlobList || fileOrBlobList.length === 0) return 0;
+        if (!Array.isArray(df.screenshots)) df.screenshots = [];
+
+        const imgs = Array.from(fileOrBlobList).filter(isImageFileOrBlob);
+        if (imgs.length === 0) {
+          showToast("Không tìm thấy tệp ảnh hợp lệ (PNG, JPG, WebP, GIF...).");
+          return 0;
+        }
+
+        let savedLocal = 0;
+        let uploadedCloud = 0;
+
+        for (let i = 0; i < imgs.length; i += 1) {
+          const item = imgs[i];
+          const shotName = makeScreenshotFilename(item, i);
+          const shotMime = item.type || "image/png";
+          const shotMeta = {
+            id: makeId("shot"),
+            name: shotName,
+            size: item.size || 0,
+            mime: shotMime,
+            caption: "",
+            uploadedAt: new Date().toISOString(),
+            remotePath: "",
+            remoteSha: ""
+          };
+          try {
+            await idbPutFile(shotMeta.id, item);
+            shotThumbUrls.set(shotMeta.id, URL.createObjectURL(item));
+          } catch (err) {
+            showToast(`Không lưu được ảnh "${shotName}" vào trình duyệt.`);
+            continue;
+          }
+          df.screenshots.unshift(shotMeta);
+          const nowIso = new Date().toISOString();
+          df.updatedAt = nowIso;
+          nb.updatedAt = nowIso;
+          savedLocal += 1;
+          saveState(true);
+          renderDayFolderEditor();
+
+          if (syncConfig.enabled && syncConfig.repo && syncConfig.token) {
+            if ((item.size || 0) <= MAX_GITHUB_FILE_BYTES) {
+              const ok = await uploadAttachmentToGitHub(shotMeta, item);
+              if (ok) uploadedCloud += 1;
+            } else {
+              showToast(`Ảnh "${shotName}" > 20 MB chỉ lưu trên máy này.`);
+            }
+          }
+        }
+
+        if (savedLocal > 0) {
+          const msg = uploadedCloud > 0
+            ? `Đã thêm ${savedLocal} ảnh chụp (${uploadedCloud} ảnh đã đồng bộ lên GitHub).`
+            : `Đã nhận diện & lưu ${savedLocal} ảnh chụp vào thư mục ngày.`;
+          showToast(msg);
+        }
+        return savedLocal;
+      }
+
       async function handleUploadFilesToNotebook(fileList) {
-        const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
-        if (!nb || !fileList || fileList.length === 0) return;
+        const nb = getActiveNotebook();
+        const df = getActiveDayFolder();
+        if (!nb || !df || !fileList || fileList.length === 0) return;
+        if (!Array.isArray(df.attachments)) df.attachments = [];
 
         const files = Array.from(fileList);
         let savedLocal = 0;
@@ -5849,11 +7125,13 @@
             showToast(`Không lưu được tệp "${file.name}" vào trình duyệt.`);
             continue;
           }
-          nb.attachments.unshift(attMeta);
-          nb.updatedAt = new Date().toISOString();
+          df.attachments.unshift(attMeta);
+          const nowIso = new Date().toISOString();
+          df.updatedAt = nowIso;
+          nb.updatedAt = nowIso;
           savedLocal += 1;
           saveState(true);
-          renderNotebookEditor();
+          renderDayFolderEditor();
 
           if (syncConfig.enabled && syncConfig.repo && syncConfig.token) {
             if (file.size <= MAX_GITHUB_FILE_BYTES) {
@@ -5868,7 +7146,7 @@
         if (savedLocal > 0) {
           const msg = uploadedCloud > 0
             ? `Đã tải ${savedLocal} tệp (${uploadedCloud} tệp đã đồng bộ lên GitHub).`
-            : `Đã lưu ${savedLocal} tệp vào quyển vở.`;
+            : `Đã lưu ${savedLocal} tệp vào thư mục ngày.`;
           showToast(msg);
         }
       }
@@ -5981,6 +7259,61 @@
         document.getElementById("libraryItemModal").classList.remove("open");
       }
 
+      function openDayFolderModal(dayId) {
+        const nb = getActiveNotebook();
+        if (!nb) return;
+        const modal = document.getElementById("dayFolderModal");
+        document.getElementById("dayModalFormError").textContent = "";
+        const existing = dayId && Array.isArray(nb.dayFolders) ? nb.dayFolders.find((d) => d.id === dayId) : null;
+        document.getElementById("dayFolderModalTitle").textContent = existing ? "Chỉnh sửa thư mục ngày" : "Tạo thư mục ngày mới";
+        document.getElementById("dayModalId").value = existing ? existing.id : "";
+        document.getElementById("dayModalDate").value = existing ? existing.date : getTodayFileStamp();
+        document.getElementById("dayModalTitle").value = existing ? (existing.title || "") : "";
+        state.dayModalColor = existing ? existing.color : nb.color || "sky";
+        document.querySelectorAll("#dayModalColorSwatches .swatch-btn").forEach((sw) => {
+          sw.classList.toggle("active", sw.dataset.dayColor === state.dayModalColor);
+        });
+        modal.classList.add("open");
+        setTimeout(() => document.getElementById("dayModalTitle").focus(), 40);
+      }
+
+      function closeDayFolderModal() {
+        document.getElementById("dayFolderModal").classList.remove("open");
+      }
+
+      function openRenameAssetModal(kind, assetId) {
+        const df = getActiveDayFolder();
+        if (!df) return;
+        const list = kind === "shot" ? (df.screenshots || []) : (df.attachments || []);
+        const asset = list.find((a) => a.id === assetId);
+        if (!asset) return;
+        const modal = document.getElementById("renameAssetModal");
+        document.getElementById("renameAssetError").textContent = "";
+        document.getElementById("renameAssetKind").value = kind;
+        document.getElementById("renameAssetId").value = assetId;
+        document.getElementById("renameAssetModalTitle").textContent = kind === "shot" ? "Đổi tên ảnh chụp" : "Đổi tên tệp đính kèm";
+        const inputEl = document.getElementById("renameAssetInput");
+        inputEl.value = asset.name;
+        const dotIdx = asset.name.lastIndexOf(".");
+        const ext = dotIdx > 0 ? asset.name.slice(dotIdx) : "";
+        document.getElementById("renameAssetExtHint").textContent = ext
+          ? `Đuôi tệp hiện tại: ${ext} (sẽ tự động giữ nguyên nếu bạn không nhập đuôi).`
+          : "";
+        modal.classList.add("open");
+        setTimeout(() => {
+          inputEl.focus();
+          if (dotIdx > 0) {
+            try { inputEl.setSelectionRange(0, dotIdx); } catch (err) { inputEl.select(); }
+          } else {
+            inputEl.select();
+          }
+        }, 40);
+      }
+
+      function closeRenameAssetModal() {
+        document.getElementById("renameAssetModal").classList.remove("open");
+      }
+
       function setActiveView(view) {
         state.activeView =
           view === "schedule" ? "schedule" : view === "daily" ? "daily" : view === "library" ? "library" : "tasks";
@@ -6036,10 +7369,13 @@
         });
       }
 
-      function openScheduleModal(scheduleId, defaultDay) {
+      function openScheduleModal(scheduleId, defaultDay, defaultDate) {
         const modal = document.getElementById("scheduleModal");
         const errorEl = document.getElementById("schFormError");
         errorEl.textContent = "";
+        const repeatEl = document.getElementById("schRepeatWeekly");
+        const dateEl = document.getElementById("schDate");
+        const dayEl = document.getElementById("schDay");
 
         if (scheduleId) {
           const item = state.schedule.find((s) => s.id === scheduleId);
@@ -6047,7 +7383,12 @@
           document.getElementById("scheduleModalTitle").textContent = "Chỉnh sửa lịch học";
           document.getElementById("schId").value = item.id;
           document.getElementById("schTitle").value = item.title;
-          document.getElementById("schDay").value = String(item.day);
+          const isWeekly = !item.date;
+          repeatEl.checked = isWeekly;
+          dateEl.value = item.date || getWeekDates(state.selectedWeekStart || getMondayOfIsoDate(getTodayFileStamp()))[item.day] || getTodayFileStamp();
+          dateEl.disabled = isWeekly;
+          dayEl.value = String(item.day);
+          dayEl.disabled = !isWeekly;
           document.getElementById("schStart").value = item.startTime;
           document.getElementById("schEnd").value = item.endTime;
           document.getElementById("schRoom").value = item.room;
@@ -6062,7 +7403,13 @@
             : state.selectedScheduleDay !== null
               ? state.selectedScheduleDay
               : 0;
-          document.getElementById("schDay").value = String(preDay);
+          const wkDates = getWeekDates(state.selectedWeekStart || getMondayOfIsoDate(getTodayFileStamp()));
+          const preDate = defaultDate && parseLocalDate(defaultDate) ? defaultDate : (wkDates[preDay] || getTodayFileStamp());
+          repeatEl.checked = false;
+          dateEl.value = preDate;
+          dateEl.disabled = false;
+          dayEl.value = String(getWeekdayIdxFromIso(preDate));
+          dayEl.disabled = true;
           document.getElementById("schStart").value = "07:30";
           document.getElementById("schEnd").value = "09:15";
           document.getElementById("schRoom").value = "";
@@ -6085,7 +7432,9 @@
 
         const id = document.getElementById("schId").value.trim();
         const title = document.getElementById("schTitle").value.trim();
-        const day = Number(document.getElementById("schDay").value);
+        const repeatWeekly = document.getElementById("schRepeatWeekly").checked;
+        const dateVal = document.getElementById("schDate").value.trim();
+        const day = repeatWeekly ? Number(document.getElementById("schDay").value) : getWeekdayIdxFromIso(dateVal);
         const startTime = document.getElementById("schStart").value;
         const endTime = document.getElementById("schEnd").value;
         const room = document.getElementById("schRoom").value.trim();
@@ -6094,6 +7443,11 @@
         if (!title) {
           errorEl.textContent = "Vui lòng nhập tên môn hoặc buổi học.";
           document.getElementById("schTitle").focus();
+          return;
+        }
+        if (!repeatWeekly && !parseLocalDate(dateVal)) {
+          errorEl.textContent = "Vui lòng chọn ngày cụ thể hoặc tích Lặp lại hàng tuần.";
+          document.getElementById("schDate").focus();
           return;
         }
         const sMins = parseTimeToMins(startTime);
@@ -6110,10 +7464,13 @@
 
         const sanitized = sanitizeScheduleItem({
           id: id || makeId("sch"),
+          type: "class",
+          date: repeatWeekly ? "" : dateVal,
           day,
           title,
           startTime,
           endTime,
+          examShift: "",
           room,
           note,
           color: state.editingScheduleColor
@@ -6129,11 +7486,138 @@
           showToast("Đã cập nhật lịch học.");
         } else {
           state.schedule.push(sanitized);
-          showToast(`Đã thêm lịch cho ${DAY_LABELS[day]}.`);
+          showToast(repeatWeekly ? `Đã thêm lịch lặp lại mỗi ${DAY_LABELS[day]}.` : `Đã thêm lịch ngày ${formatDdMmYyyy(dateVal)}.`);
         }
 
+        if (!repeatWeekly && dateVal) {
+          state.selectedWeekStart = getMondayOfIsoDate(dateVal);
+        }
         saveState();
         closeScheduleModal();
+        if (state.activeView === "schedule") {
+          renderSchedule();
+        }
+      }
+
+      function setExamModalColor(color) {
+        state.editingExamColor = SCH_COLORS.includes(color) ? color : "sakura";
+        document.querySelectorAll("#examColorSwatches .swatch-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.examColor === state.editingExamColor);
+        });
+      }
+
+      function openExamModal(scheduleId, defaultDate) {
+        const modal = document.getElementById("examModal");
+        const errorEl = document.getElementById("examFormError");
+        errorEl.textContent = "";
+
+        if (scheduleId) {
+          const item = state.schedule.find((s) => s.id === scheduleId);
+          if (!item) return;
+          document.getElementById("examModalTitle").textContent = "Chỉnh sửa lịch thi";
+          document.getElementById("examId").value = item.id;
+          document.getElementById("examSubject").value = item.title;
+          document.getElementById("examDate").value = item.date || getTodayFileStamp();
+          const shiftEl = document.getElementById("examShift");
+          shiftEl.value = Object.prototype.hasOwnProperty.call(EXAM_SHIFTS, item.examShift) ? item.examShift : "Tùy chỉnh";
+          document.getElementById("examStart").value = item.startTime;
+          document.getElementById("examEnd").value = item.endTime;
+          document.getElementById("examRoom").value = item.room;
+          document.getElementById("examNote").value = item.note;
+          setExamModalColor(item.color || "sakura");
+        } else {
+          document.getElementById("examModalTitle").textContent = "Thêm lịch thi";
+          document.getElementById("examId").value = "";
+          document.getElementById("examSubject").value = "";
+          const preDate = defaultDate && parseLocalDate(defaultDate)
+            ? defaultDate
+            : (state.selectedScheduleDay !== null
+              ? getWeekDates(state.selectedWeekStart || getMondayOfIsoDate(getTodayFileStamp()))[state.selectedScheduleDay]
+              : getTodayFileStamp());
+          document.getElementById("examDate").value = preDate;
+          document.getElementById("examShift").value = "Kíp 1";
+          document.getElementById("examStart").value = EXAM_SHIFTS["Kíp 1"].start;
+          document.getElementById("examEnd").value = EXAM_SHIFTS["Kíp 1"].end;
+          document.getElementById("examRoom").value = "";
+          document.getElementById("examNote").value = "";
+          setExamModalColor("sakura");
+        }
+
+        modal.classList.add("open");
+        setTimeout(() => document.getElementById("examSubject").focus(), 40);
+      }
+
+      function closeExamModal() {
+        document.getElementById("examModal").classList.remove("open");
+      }
+
+      function handleSaveExam(e) {
+        e.preventDefault();
+        const errorEl = document.getElementById("examFormError");
+        errorEl.textContent = "";
+
+        const id = document.getElementById("examId").value.trim();
+        const title = document.getElementById("examSubject").value.trim();
+        const dateVal = document.getElementById("examDate").value.trim();
+        const examShift = document.getElementById("examShift").value;
+        const startTime = document.getElementById("examStart").value;
+        const endTime = document.getElementById("examEnd").value;
+        const room = document.getElementById("examRoom").value.trim();
+        const note = document.getElementById("examNote").value.trim();
+
+        if (!title) {
+          errorEl.textContent = "Vui lòng nhập tên môn thi.";
+          document.getElementById("examSubject").focus();
+          return;
+        }
+        if (!parseLocalDate(dateVal)) {
+          errorEl.textContent = "Vui lòng chọn ngày thi hợp lệ.";
+          document.getElementById("examDate").focus();
+          return;
+        }
+        const sMins = parseTimeToMins(startTime);
+        const eMins = parseTimeToMins(endTime);
+        if (sMins === null || eMins === null || eMins <= sMins) {
+          errorEl.textContent = "Giờ kết thúc thi phải sau giờ bắt đầu.";
+          document.getElementById("examEnd").focus();
+          return;
+        }
+        if (!room) {
+          errorEl.textContent = "Vui lòng nhập phòng thi.";
+          document.getElementById("examRoom").focus();
+          return;
+        }
+
+        const sanitized = sanitizeScheduleItem({
+          id: id || makeId("exam"),
+          type: "exam",
+          date: dateVal,
+          day: getWeekdayIdxFromIso(dateVal),
+          title,
+          startTime,
+          endTime,
+          examShift: examShift === "Tùy chỉnh" ? `${startTime}–${endTime}` : examShift,
+          room,
+          note,
+          color: state.editingExamColor
+        });
+        if (!sanitized) {
+          errorEl.textContent = "Dữ liệu lịch thi chưa hợp lệ.";
+          return;
+        }
+
+        if (id) {
+          const idx = state.schedule.findIndex((s) => s.id === id);
+          if (idx !== -1) state.schedule[idx] = sanitized;
+          showToast("Đã cập nhật lịch thi.");
+        } else {
+          state.schedule.push(sanitized);
+          showToast(`Đã thêm lịch thi môn "${title}" ngày ${formatDdMmYyyy(dateVal)}.`);
+        }
+
+        state.selectedWeekStart = getMondayOfIsoDate(dateVal);
+        saveState();
+        closeExamModal();
         if (state.activeView === "schedule") {
           renderSchedule();
         }
@@ -6701,15 +8185,14 @@
                 title: name.slice(0, 120),
                 color: state.libModalColor,
                 starred: false,
-                content: "",
-                highlights: [],
-                attachments: [],
+                dayFolders: [],
                 createdAt: nowIso,
                 updatedAt: nowIso
               };
               state.notebooks.unshift(newNb);
               state.openNotebookId = newNb.id;
-              showToast("Đã tạo quyển vở mới.");
+              state.openDayFolderId = null;
+              showToast("Đã tạo quyển vở mới. Hãy tạo thư mục ngày đầu tiên!");
             }
           }
           saveState(true);
@@ -6755,9 +8238,15 @@
                     className: "btn btn-danger",
                     onClick: async () => {
                       for (const nb of affectedNbs) {
-                        for (const att of nb.attachments) {
+                        const assets = collectNotebookAssets(nb);
+                        for (const att of assets.attachments) {
                           await idbDeleteFile(att.id);
                           deleteAttachmentFromGitHub(att);
+                        }
+                        for (const shot of assets.screenshots) {
+                          revokeShotThumbUrl(shot.id);
+                          await idbDeleteFile(shot.id);
+                          deleteAttachmentFromGitHub(shot);
                         }
                       }
                       state.folders = state.folders.filter((x) => !descIds.includes(x.id));
@@ -6797,20 +8286,31 @@
             } else if (act === "rename-notebook") {
               openLibraryItemModal("notebook", id);
             } else if (act === "delete-notebook") {
+              const assets = collectNotebookAssets(nb);
+              const totalAssets = assets.attachments.length + assets.screenshots.length;
               openConfirmModal(
                 "Xóa quyển vở",
-                `Bạn có muốn xóa quyển vở "${nb.title}" cùng ${nb.attachments.length} tệp đính kèm?`,
+                `Bạn có muốn xóa quyển vở "${nb.title}" cùng ${(nb.dayFolders || []).length} thư mục ngày và ${totalAssets} ảnh/tệp đính kèm?`,
                 [
                   { label: "Hủy", className: "btn" },
                   {
                     label: "Xóa",
                     className: "btn btn-danger",
                     onClick: async () => {
-                      for (const att of nb.attachments) {
+                      for (const att of assets.attachments) {
                         await idbDeleteFile(att.id);
                         deleteAttachmentFromGitHub(att);
                       }
+                      for (const shot of assets.screenshots) {
+                        revokeShotThumbUrl(shot.id);
+                        await idbDeleteFile(shot.id);
+                        deleteAttachmentFromGitHub(shot);
+                      }
                       state.notebooks = state.notebooks.filter((x) => x.id !== id);
+                      if (state.openNotebookId === id) {
+                        state.openNotebookId = null;
+                        state.openDayFolderId = null;
+                      }
                       saveState(true);
                       renderLibrary();
                       showToast("Đã xóa quyển vở.");
@@ -6824,38 +8324,35 @@
           const card = e.target.closest(".notebook-card");
           if (card) {
             state.openNotebookId = card.dataset.notebookId;
+            state.openDayFolderId = null;
             renderLibrary();
           }
         });
 
-        // Notebook Editor Events
-        document.getElementById("btnNbBack").addEventListener("click", () => {
+        // Step 2: Inside Notebook — Day Folders Events
+        document.getElementById("btnNbBackToList").addEventListener("click", () => {
           state.openNotebookId = null;
+          state.openDayFolderId = null;
           renderLibrary();
         });
 
         function scheduleNotebookSave() {
           const statusEl = document.getElementById("nbSaveStatus");
+          const dayStatusEl = document.getElementById("daySaveStatus");
           if (statusEl) statusEl.textContent = "Đang lưu...";
+          if (dayStatusEl) dayStatusEl.textContent = "Đang lưu...";
           clearTimeout(nbSaveDebounceTimer);
           nbSaveDebounceTimer = setTimeout(() => {
             saveState(true);
             if (statusEl) statusEl.textContent = "Đã lưu";
+            if (dayStatusEl) dayStatusEl.textContent = "Đã lưu";
           }, 700);
         }
 
         document.getElementById("nbTitleInput").addEventListener("input", (e) => {
-          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+          const nb = getActiveNotebook();
           if (!nb) return;
           nb.title = e.target.value.slice(0, 120) || "Không tên";
-          nb.updatedAt = new Date().toISOString();
-          scheduleNotebookSave();
-        });
-
-        document.getElementById("nbContentInput").addEventListener("input", (e) => {
-          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
-          if (!nb) return;
-          nb.content = e.target.value;
           nb.updatedAt = new Date().toISOString();
           scheduleNotebookSave();
         });
@@ -6863,35 +8360,268 @@
         document.getElementById("nbColorSwatches").addEventListener("click", (e) => {
           const sw = e.target.closest(".swatch-btn");
           if (!sw) return;
-          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+          const nb = getActiveNotebook();
           if (!nb) return;
           nb.color = sw.dataset.nbColor;
           nb.updatedAt = new Date().toISOString();
           saveState(true);
-          renderNotebookEditor();
+          renderNotebookDays();
         });
 
         document.getElementById("btnNbStar").addEventListener("click", () => {
-          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
+          const nb = getActiveNotebook();
           if (!nb) return;
           nb.starred = !nb.starred;
           nb.updatedAt = new Date().toISOString();
           saveState(true);
-          renderNotebookEditor();
+          renderNotebookDays();
+        });
+
+        document.getElementById("btnNewDayFolder").addEventListener("click", () => openDayFolderModal(null));
+        document.getElementById("btnQuickTodayFolder").addEventListener("click", () => {
+          const nb = getActiveNotebook();
+          if (!nb) return;
+          if (!Array.isArray(nb.dayFolders)) nb.dayFolders = [];
+          const today = getTodayFileStamp();
+          let df = nb.dayFolders.find((d) => d.date === today);
+          if (!df) {
+            const nowIso = new Date().toISOString();
+            df = {
+              id: makeId("day"),
+              date: today,
+              title: "",
+              color: nb.color || "sky",
+              content: "",
+              highlights: [],
+              attachments: [],
+              screenshots: [],
+              createdAt: nowIso,
+              updatedAt: nowIso
+            };
+            nb.dayFolders.unshift(df);
+            nb.updatedAt = nowIso;
+            saveState(true);
+            showToast(`Đã tạo thư mục ngày ${formatDdMmYyyy(today)}.`);
+          }
+          state.openDayFolderId = df.id;
+          renderLibrary();
+        });
+
+        document.getElementById("dayFolderGrid").addEventListener("click", (e) => {
+          const actEl = e.target.closest("[data-day-action]");
+          const nb = getActiveNotebook();
+          if (!nb) return;
+          if (actEl) {
+            e.stopPropagation();
+            const act = actEl.dataset.dayAction;
+            const id = actEl.dataset.id;
+            const df = (nb.dayFolders || []).find((d) => d.id === id);
+            if (!df) return;
+            if (act === "edit") {
+              openDayFolderModal(id);
+            } else if (act === "delete") {
+              const cntAssets = (df.attachments || []).length + (df.screenshots || []).length;
+              openConfirmModal(
+                "Xóa thư mục ngày",
+                `Xóa "${getDayFolderDisplayTitle(df)}" (${formatDdMmYyyy(df.date)}) cùng ${cntAssets} ảnh và tệp bên trong?`,
+                [
+                  { label: "Hủy", className: "btn" },
+                  {
+                    label: "Xóa",
+                    className: "btn btn-danger",
+                    onClick: async () => {
+                      for (const att of (df.attachments || [])) {
+                        await idbDeleteFile(att.id);
+                        deleteAttachmentFromGitHub(att);
+                      }
+                      for (const shot of (df.screenshots || [])) {
+                        revokeShotThumbUrl(shot.id);
+                        await idbDeleteFile(shot.id);
+                        deleteAttachmentFromGitHub(shot);
+                      }
+                      nb.dayFolders = nb.dayFolders.filter((d) => d.id !== id);
+                      nb.updatedAt = new Date().toISOString();
+                      saveState(true);
+                      renderNotebookDays();
+                      showToast("Đã xóa thư mục ngày.");
+                    }
+                  }
+                ]
+              );
+            }
+            return;
+          }
+          const card = e.target.closest(".day-folder-card");
+          if (card) {
+            state.openDayFolderId = card.dataset.dayFolderId;
+            renderLibrary();
+          }
+        });
+
+        // Day Folder Modal Events
+        document.getElementById("btnCloseDayFolderModal").addEventListener("click", closeDayFolderModal);
+        document.getElementById("btnCancelDayFolderModal").addEventListener("click", closeDayFolderModal);
+        document.getElementById("dayFolderModal").addEventListener("click", (e) => {
+          if (e.target.id === "dayFolderModal") closeDayFolderModal();
+        });
+        document.getElementById("dayModalColorSwatches").addEventListener("click", (e) => {
+          const sw = e.target.closest(".swatch-btn");
+          if (!sw) return;
+          state.dayModalColor = sw.dataset.dayColor;
+          document.querySelectorAll("#dayModalColorSwatches .swatch-btn").forEach((b) => {
+            b.classList.toggle("active", b === sw);
+          });
+        });
+        document.getElementById("dayFolderForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nb = getActiveNotebook();
+          if (!nb) return;
+          if (!Array.isArray(nb.dayFolders)) nb.dayFolders = [];
+          const errEl = document.getElementById("dayModalFormError");
+          errEl.textContent = "";
+          const id = document.getElementById("dayModalId").value.trim();
+          const dateVal = document.getElementById("dayModalDate").value.trim();
+          const titleVal = document.getElementById("dayModalTitle").value.trim();
+          if (!parseLocalDate(dateVal)) {
+            errEl.textContent = "Vui lòng chọn ngày hợp lệ.";
+            return;
+          }
+          const nowIso = new Date().toISOString();
+          if (id) {
+            const existing = nb.dayFolders.find((d) => d.id === id);
+            if (existing) {
+              existing.date = dateVal;
+              existing.title = titleVal.slice(0, 120);
+              existing.color = state.dayModalColor;
+              existing.updatedAt = nowIso;
+            }
+            nb.updatedAt = nowIso;
+            saveState(true);
+            closeDayFolderModal();
+            renderLibrary();
+            showToast("Đã cập nhật thư mục ngày.");
+          } else {
+            const newDay = {
+              id: makeId("day"),
+              date: dateVal,
+              title: titleVal.slice(0, 120),
+              color: state.dayModalColor,
+              content: "",
+              highlights: [],
+              attachments: [],
+              screenshots: [],
+              createdAt: nowIso,
+              updatedAt: nowIso
+            };
+            nb.dayFolders.unshift(newDay);
+            nb.updatedAt = nowIso;
+            state.openDayFolderId = newDay.id;
+            saveState(true);
+            closeDayFolderModal();
+            renderLibrary();
+            showToast(`Đã tạo thư mục ngày ${formatDdMmYyyy(dateVal)}.`);
+          }
+        });
+
+        // Rename Screenshot / Attachment Modal Events
+        document.getElementById("btnCloseRenameAssetModal").addEventListener("click", closeRenameAssetModal);
+        document.getElementById("btnCancelRenameAssetModal").addEventListener("click", closeRenameAssetModal);
+        document.getElementById("renameAssetModal").addEventListener("click", (e) => {
+          if (e.target.id === "renameAssetModal") closeRenameAssetModal();
+        });
+        document.getElementById("renameAssetForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nb = getActiveNotebook();
+          const df = getActiveDayFolder();
+          if (!nb || !df) return;
+          const errEl = document.getElementById("renameAssetError");
+          errEl.textContent = "";
+          const kind = document.getElementById("renameAssetKind").value;
+          const assetId = document.getElementById("renameAssetId").value;
+          let newName = document.getElementById("renameAssetInput").value.trim();
+          if (!newName) {
+            errEl.textContent = "Vui lòng nhập tên mới.";
+            return;
+          }
+          const list = kind === "shot" ? (df.screenshots || []) : (df.attachments || []);
+          const asset = list.find((a) => a.id === assetId);
+          if (!asset) {
+            closeRenameAssetModal();
+            return;
+          }
+          const oldDot = asset.name.lastIndexOf(".");
+          const oldExt = oldDot > 0 ? asset.name.slice(oldDot) : "";
+          if (oldExt && newName.lastIndexOf(".") === -1) {
+            newName += oldExt;
+          }
+          asset.name = newName.slice(0, 180);
+          const nowIso = new Date().toISOString();
+          df.updatedAt = nowIso;
+          nb.updatedAt = nowIso;
+          saveState(true);
+          closeRenameAssetModal();
+          renderDayFolderEditor();
+          showToast(`Đã đổi tên thành "${asset.name}".`);
+        });
+
+        // Step 3: Inside Day Folder Editor Events
+        document.getElementById("btnDayBackToNb").addEventListener("click", () => {
+          state.openDayFolderId = null;
+          renderLibrary();
+        });
+
+        document.getElementById("dayTitleInput").addEventListener("input", (e) => {
+          const nb = getActiveNotebook();
+          const df = getActiveDayFolder();
+          if (!nb || !df) return;
+          df.title = e.target.value.slice(0, 120);
+          const nowIso = new Date().toISOString();
+          df.updatedAt = nowIso;
+          nb.updatedAt = nowIso;
+          scheduleNotebookSave();
+        });
+
+        document.getElementById("dayDateInput").addEventListener("change", (e) => {
+          const nb = getActiveNotebook();
+          const df = getActiveDayFolder();
+          if (!nb || !df) return;
+          const val = e.target.value.trim();
+          if (!parseLocalDate(val)) return;
+          df.date = val;
+          const nowIso = new Date().toISOString();
+          df.updatedAt = nowIso;
+          nb.updatedAt = nowIso;
+          document.getElementById("dayBreadcrumb").textContent = `${nb.title} / ${formatDdMmYyyy(df.date)}`;
+          saveState(true);
+          showToast(`Đã đổi ngày thư mục sang ${formatDdMmYyyy(val)}.`);
+        });
+
+        document.getElementById("nbContentInput").addEventListener("input", (e) => {
+          const nb = getActiveNotebook();
+          const df = getActiveDayFolder();
+          if (!nb || !df) return;
+          df.content = e.target.value;
+          const nowIso = new Date().toISOString();
+          df.updatedAt = nowIso;
+          nb.updatedAt = nowIso;
+          scheduleNotebookSave();
         });
 
         function insertSnippetIntoNotebook(snippet) {
           const ta = document.getElementById("nbContentInput");
-          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
-          if (!ta || !nb) return;
+          const nb = getActiveNotebook();
+          const df = getActiveDayFolder();
+          if (!ta || !nb || !df) return;
           const prefix = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
           const pos = ta.selectionStart ?? ta.value.length;
           const before = ta.value.slice(0, pos);
           const after = ta.value.slice(ta.selectionEnd ?? pos);
           const ins = (before && !before.endsWith("\n") ? "\n" : prefix) + snippet;
           ta.value = before + ins + after;
-          nb.content = ta.value;
-          nb.updatedAt = new Date().toISOString();
+          df.content = ta.value;
+          const nowIso = new Date().toISOString();
+          df.updatedAt = nowIso;
+          nb.updatedAt = nowIso;
           ta.focus();
           scheduleNotebookSave();
         }
@@ -6904,6 +8634,146 @@
         });
         document.getElementById("btnInsertNote").addEventListener("click", () => {
           insertSnippetIntoNotebook("★ Lưu ý / Công thức: ");
+        });
+
+        // Screenshots / Paste Gallery (3 ways: Global Ctrl+V, Paste Zone, Button)
+        const nbPasteZone = document.getElementById("nbPasteZone");
+        const nbImageInput = document.getElementById("nbImageInput");
+
+        document.getElementById("btnPickScreenshot").addEventListener("click", () => {
+          nbImageInput.value = "";
+          nbImageInput.click();
+        });
+        nbImageInput.addEventListener("change", (e) => {
+          if (e.target.files && e.target.files.length > 0) {
+            handlePasteOrAddScreenshots(e.target.files);
+          }
+        });
+
+        document.getElementById("btnPasteScreenshot").addEventListener("click", async () => {
+          if (navigator.clipboard && typeof navigator.clipboard.read === "function") {
+            try {
+              const items = await navigator.clipboard.read();
+              const blobs = [];
+              for (const ci of items) {
+                const imgType = ci.types.find((t) => t.startsWith("image/"));
+                if (imgType) {
+                  blobs.push(await ci.getType(imgType));
+                }
+              }
+              if (blobs.length > 0) {
+                await handlePasteOrAddScreenshots(blobs);
+                return;
+              }
+              showToast("Clipboard chưa có ảnh. Hãy chụp màn hình hoặc sao chép ảnh trước.");
+              return;
+            } catch (err) {
+              // Permission denied or unsupported — fall through to paste zone guidance
+            }
+          }
+          nbPasteZone.focus();
+          showToast("Hãy nhấn Ctrl + V (hoặc chạm giữ ô dán ảnh → Dán trên iPad).");
+        });
+
+        nbPasteZone.addEventListener("paste", (e) => {
+          e.preventDefault();
+          const imgs = extractImagesFromDataTransfer(e.clipboardData);
+          nbPasteZone.innerHTML = "";
+          if (imgs.length > 0) {
+            handlePasteOrAddScreenshots(imgs);
+          } else {
+            showToast("Clipboard hiện chưa có ảnh. Hãy chụp màn hình hoặc sao chép ảnh trước.");
+          }
+        });
+        nbPasteZone.addEventListener("input", () => {
+          if (nbPasteZone.innerHTML) nbPasteZone.innerHTML = "";
+        });
+        nbPasteZone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          nbPasteZone.classList.add("is-dragover");
+        });
+        nbPasteZone.addEventListener("dragleave", () => nbPasteZone.classList.remove("is-dragover"));
+        nbPasteZone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          nbPasteZone.classList.remove("is-dragover");
+          const imgs = extractImagesFromDataTransfer(e.dataTransfer);
+          if (imgs.length > 0) {
+            handlePasteOrAddScreenshots(imgs);
+          } else if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            showToast("Ô này chỉ nhận ảnh chụp màn hình. Tệp khác hãy kéo vào mục Tệp đính kèm.");
+          }
+        });
+
+        document.addEventListener("paste", (e) => {
+          if (state.activeView !== "library" || !state.openNotebookId || !state.openDayFolderId) return;
+          if (nbPasteZone.contains(e.target)) return;
+          if (document.querySelector(".modal-backdrop.open")) return;
+          const imgs = extractImagesFromDataTransfer(e.clipboardData);
+          if (imgs.length > 0) {
+            e.preventDefault();
+            handlePasteOrAddScreenshots(imgs);
+          }
+        });
+
+        document.getElementById("nbScreenshotGrid").addEventListener("click", async (e) => {
+          const cardEl = e.target.closest(".shot-card");
+          if (!cardEl) return;
+          const actBtn = e.target.closest("[data-shot-action]");
+          if (!actBtn) return;
+          const nb = getActiveNotebook();
+          const df = getActiveDayFolder();
+          if (!nb || !df || !Array.isArray(df.screenshots)) return;
+          const shot = df.screenshots.find((s) => s.id === cardEl.dataset.shotId);
+          if (!shot) return;
+          const act = actBtn.dataset.shotAction;
+
+          if (act === "preview") {
+            await openFilePreview(shot);
+          } else if (act === "rename") {
+            openRenameAssetModal("shot", shot.id);
+          } else if (act === "download") {
+            await downloadAttachment(shot);
+          } else if (act === "delete") {
+            openConfirmModal(
+              "Xóa ảnh chụp màn hình",
+              `Xóa ảnh "${shot.caption || shot.name}" khỏi thư mục ngày này?`,
+              [
+                { label: "Hủy", className: "btn" },
+                {
+                  label: "Xóa",
+                  className: "btn btn-danger",
+                  onClick: async () => {
+                    revokeShotThumbUrl(shot.id);
+                    await idbDeleteFile(shot.id);
+                    deleteAttachmentFromGitHub(shot);
+                    df.screenshots = df.screenshots.filter((s) => s.id !== shot.id);
+                    const nowIso = new Date().toISOString();
+                    df.updatedAt = nowIso;
+                    nb.updatedAt = nowIso;
+                    saveState(true);
+                    renderDayFolderEditor();
+                    showToast("Đã xóa ảnh chụp màn hình.");
+                  }
+                }
+              ]
+            );
+          }
+        });
+
+        document.getElementById("nbScreenshotGrid").addEventListener("input", (e) => {
+          if (!e.target.classList.contains("shot-caption-input")) return;
+          const cardEl = e.target.closest(".shot-card");
+          if (!cardEl) return;
+          const nb = getActiveNotebook();
+          const df = getActiveDayFolder();
+          if (!nb || !df || !Array.isArray(df.screenshots)) return;
+          const shot = df.screenshots.find((s) => s.id === cardEl.dataset.shotId);
+          if (!shot) return;
+          shot.caption = e.target.value.slice(0, 200);
+          const nowIso = new Date().toISOString();
+          df.updatedAt = nowIso;
+          nb.updatedAt = nowIso;
+          scheduleNotebookSave();
         });
 
         // Attachments (All file formats)
@@ -6940,20 +8810,23 @@
           if (!itemEl) return;
           const actBtn = e.target.closest("[data-att-action]");
           if (!actBtn) return;
-          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
-          if (!nb) return;
-          const att = nb.attachments.find((a) => a.id === itemEl.dataset.attId);
+          const nb = getActiveNotebook();
+          const df = getActiveDayFolder();
+          if (!nb || !df || !Array.isArray(df.attachments)) return;
+          const att = df.attachments.find((a) => a.id === itemEl.dataset.attId);
           if (!att) return;
           const act = actBtn.dataset.attAction;
 
           if (act === "preview") {
             await openFilePreview(att);
+          } else if (act === "rename") {
+            openRenameAssetModal("att", att.id);
           } else if (act === "download") {
             await downloadAttachment(att);
           } else if (act === "delete") {
             openConfirmModal(
               "Xóa tệp đính kèm",
-              `Xóa tệp "${att.name}" khỏi quyển vở này?`,
+              `Xóa tệp "${att.name}" khỏi thư mục ngày này?`,
               [
                 { label: "Hủy", className: "btn" },
                 {
@@ -6962,10 +8835,12 @@
                   onClick: async () => {
                     await idbDeleteFile(att.id);
                     deleteAttachmentFromGitHub(att);
-                    nb.attachments = nb.attachments.filter((a) => a.id !== att.id);
-                    nb.updatedAt = new Date().toISOString();
+                    df.attachments = df.attachments.filter((a) => a.id !== att.id);
+                    const nowIso = new Date().toISOString();
+                    df.updatedAt = nowIso;
+                    nb.updatedAt = nowIso;
                     saveState(true);
-                    renderNotebookEditor();
+                    renderDayFolderEditor();
                     showToast("Đã xóa tệp đính kèm.");
                   }
                 }
@@ -6986,8 +8861,10 @@
         // Highlighted / Bookmarked Notes Events
         document.getElementById("nbHighlightForm").addEventListener("submit", (e) => {
           e.preventDefault();
-          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
-          if (!nb) return;
+          const nb = getActiveNotebook();
+          const df = getActiveDayFolder();
+          if (!nb || !df) return;
+          if (!Array.isArray(df.highlights)) df.highlights = [];
           const textEl = document.getElementById("hlTextInput");
           const tagEl = document.getElementById("hlTagSelect");
           const text = textEl.value.trim();
@@ -6995,17 +8872,19 @@
             textEl.focus();
             return;
           }
-          nb.highlights.unshift({
+          const nowIso = new Date().toISOString();
+          df.highlights.unshift({
             id: makeId("hl"),
             tag: Object.prototype.hasOwnProperty.call(HL_TAG_LABELS, tagEl.value) ? tagEl.value : "important",
             text: text.slice(0, 500),
             pinned: false,
-            createdAt: new Date().toISOString()
+            createdAt: nowIso
           });
-          nb.updatedAt = new Date().toISOString();
+          df.updatedAt = nowIso;
+          nb.updatedAt = nowIso;
           textEl.value = "";
           saveState(true);
-          renderNotebookEditor();
+          renderDayFolderEditor();
         });
 
         document.getElementById("nbHighlightList").addEventListener("click", (e) => {
@@ -7013,20 +8892,24 @@
           if (!card) return;
           const actBtn = e.target.closest("[data-hl-action]");
           if (!actBtn) return;
-          const nb = state.notebooks.find((n) => n.id === state.openNotebookId);
-          if (!nb) return;
-          const hl = nb.highlights.find((h) => h.id === card.dataset.hlId);
+          const nb = getActiveNotebook();
+          const df = getActiveDayFolder();
+          if (!nb || !df || !Array.isArray(df.highlights)) return;
+          const hl = df.highlights.find((h) => h.id === card.dataset.hlId);
           if (!hl) return;
+          const nowIso = new Date().toISOString();
           if (actBtn.dataset.hlAction === "pin") {
             hl.pinned = !hl.pinned;
-            nb.updatedAt = new Date().toISOString();
+            df.updatedAt = nowIso;
+            nb.updatedAt = nowIso;
             saveState(true);
-            renderNotebookEditor();
+            renderDayFolderEditor();
           } else if (actBtn.dataset.hlAction === "delete") {
-            nb.highlights = nb.highlights.filter((h) => h.id !== hl.id);
-            nb.updatedAt = new Date().toISOString();
+            df.highlights = df.highlights.filter((h) => h.id !== hl.id);
+            df.updatedAt = nowIso;
+            nb.updatedAt = nowIso;
             saveState(true);
-            renderNotebookEditor();
+            renderDayFolderEditor();
           }
         });
 
@@ -7295,7 +9178,27 @@
           showToast("Đã ngắt kết nối đồng bộ trên thiết bị này.");
         });
 
-        // Schedule Events
+        // Schedule Events (Perpetual Weekly Calendar + Dedicated Exam Modal)
+        document.getElementById("btnPrevWeek").addEventListener("click", () => {
+          state.selectedWeekStart = shiftIsoDate(state.selectedWeekStart || getMondayOfIsoDate(getTodayFileStamp()), -7);
+          renderSchedule();
+        });
+        document.getElementById("btnNextWeek").addEventListener("click", () => {
+          state.selectedWeekStart = shiftIsoDate(state.selectedWeekStart || getMondayOfIsoDate(getTodayFileStamp()), 7);
+          renderSchedule();
+        });
+        document.getElementById("btnThisWeek").addEventListener("click", () => {
+          state.selectedWeekStart = getMondayOfIsoDate(getTodayFileStamp());
+          renderSchedule();
+        });
+        document.getElementById("schWeekPicker").addEventListener("change", (e) => {
+          const val = e.target.value.trim();
+          if (!parseLocalDate(val)) return;
+          state.selectedWeekStart = getMondayOfIsoDate(val);
+          state.selectedScheduleDay = getWeekdayIdxFromIso(val);
+          renderSchedule();
+        });
+
         document.getElementById("btnAddSchedule").addEventListener("click", () => openScheduleModal(null));
         document.getElementById("btnCloseScheduleModal").addEventListener("click", closeScheduleModal);
         document.getElementById("btnCancelScheduleModal").addEventListener("click", closeScheduleModal);
@@ -7303,10 +9206,42 @@
         document.getElementById("scheduleModal").addEventListener("click", (e) => {
           if (e.target.id === "scheduleModal") closeScheduleModal();
         });
+        document.getElementById("schRepeatWeekly").addEventListener("change", (e) => {
+          const isWeekly = e.target.checked;
+          document.getElementById("schDate").disabled = isWeekly;
+          document.getElementById("schDay").disabled = !isWeekly;
+        });
+        document.getElementById("schDate").addEventListener("change", (e) => {
+          const val = e.target.value.trim();
+          if (parseLocalDate(val)) {
+            document.getElementById("schDay").value = String(getWeekdayIdxFromIso(val));
+          }
+        });
         document.getElementById("schColorSwatches").addEventListener("click", (e) => {
           const sw = e.target.closest(".swatch-btn");
           if (sw) setScheduleModalColor(sw.dataset.schColor);
         });
+
+        // Dedicated Exam Modal Events
+        document.getElementById("btnAddExam").addEventListener("click", () => openExamModal(null));
+        document.getElementById("btnCloseExamModal").addEventListener("click", closeExamModal);
+        document.getElementById("btnCancelExamModal").addEventListener("click", closeExamModal);
+        document.getElementById("examForm").addEventListener("submit", handleSaveExam);
+        document.getElementById("examModal").addEventListener("click", (e) => {
+          if (e.target.id === "examModal") closeExamModal();
+        });
+        document.getElementById("examShift").addEventListener("change", (e) => {
+          const preset = EXAM_SHIFTS[e.target.value];
+          if (preset) {
+            document.getElementById("examStart").value = preset.start;
+            document.getElementById("examEnd").value = preset.end;
+          }
+        });
+        document.getElementById("examColorSwatches").addEventListener("click", (e) => {
+          const sw = e.target.closest(".swatch-btn");
+          if (sw) setExamModalColor(sw.dataset.examColor);
+        });
+
         document.getElementById("btnCollapseDay").addEventListener("click", () => {
           state.selectedScheduleDay = null;
           renderSchedule();
@@ -7329,6 +9264,7 @@
           const actionEl = e.target.closest("[data-sch-action]");
           if (!actionEl) return;
           const action = actionEl.dataset.schAction;
+          const weekDates = getWeekDates(state.selectedWeekStart || getMondayOfIsoDate(getTodayFileStamp()));
           if (action === "select-day") {
             const d = Number(actionEl.dataset.day);
             state.selectedScheduleDay = state.selectedScheduleDay === d ? null : d;
@@ -7337,16 +9273,27 @@
             state.selectedScheduleDay = null;
             renderSchedule();
           } else if (action === "add-for-day") {
-            openScheduleModal(null, Number(actionEl.dataset.day));
+            const d = Number(actionEl.dataset.day);
+            openScheduleModal(null, d, weekDates[d]);
+          } else if (action === "add-exam-for-day") {
+            const d = Number(actionEl.dataset.day);
+            openExamModal(null, weekDates[d]);
           } else if (action === "edit") {
-            openScheduleModal(actionEl.dataset.schId);
+            const item = state.schedule.find((s) => s.id === actionEl.dataset.schId);
+            if (item && item.type === "exam") {
+              openExamModal(item.id);
+            } else {
+              openScheduleModal(actionEl.dataset.schId);
+            }
           } else if (action === "delete") {
             const id = actionEl.dataset.schId;
             const item = state.schedule.find((s) => s.id === id);
             if (!item) return;
+            const isExam = item.type === "exam";
+            const dateTxt = item.date ? formatDdMmYyyy(item.date) : DAY_LABELS[item.day];
             openConfirmModal(
-              "Xóa lịch học",
-              `Bạn có muốn xóa buổi "${item.title}" (${item.startTime}–${item.endTime}, ${DAY_LABELS[item.day]}) không?`,
+              isExam ? "Xóa lịch thi" : "Xóa lịch học",
+              `Bạn có muốn xóa ${isExam ? "lịch thi" : "buổi"} "${item.title}" (${item.startTime}–${item.endTime}, ${dateTxt}) không?`,
               [
                 { label: "Hủy", className: "btn" },
                 {
@@ -7356,7 +9303,7 @@
                     state.schedule = state.schedule.filter((s) => s.id !== id);
                     saveState();
                     renderSchedule();
-                    showToast("Đã xóa lịch học.");
+                    showToast(isExam ? "Đã xóa lịch thi." : "Đã xóa lịch học.");
                   }
                 }
               ]
@@ -7504,7 +9451,10 @@
           if (e.key === "Escape") {
             closeTaskModal();
             closeScheduleModal();
+            closeExamModal();
             closeLibraryItemModal();
+            closeDayFolderModal();
+            closeRenameAssetModal();
             closeFilePreview();
             document.getElementById("syncModal").classList.remove("open");
             document.getElementById("confirmModal").classList.remove("open");
