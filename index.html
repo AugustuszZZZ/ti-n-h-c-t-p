@@ -2791,7 +2791,7 @@
       min-width: 0;
     }
 
-    .nb-paper-card, .nb-screenshots-card, .nb-attach-card, .nb-highlights-card {
+    .nb-screenshots-card, .nb-attach-card, .nb-highlights-card {
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
@@ -3011,6 +3011,16 @@
       transform: translateY(-2px);
       border-color: rgba(129, 140, 248, 0.58);
       box-shadow: 0 12px 26px var(--glass-shadow-soft);
+    }
+
+    .day-folder-card.is-starred {
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.12);
+    }
+
+    [data-theme="dark"] .day-folder-card.is-starred {
+      border-color: rgba(251, 191, 36, 0.52);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.16);
     }
 
     .day-folder-top {
@@ -3727,9 +3737,13 @@
           <div class="card day-folder-toolbar">
             <div>
               <h3>Thư mục theo ngày <span class="section-hint" id="nbDaysCount">(0 ngày)</span></h3>
-              <span class="section-hint">Mỗi ngày là một thư mục riêng chứa ghi chép, ảnh chụp và mọi định dạng tệp.</span>
+              <span class="section-hint">Mỗi ngày là một thư mục riêng chứa tệp tạo mới/tải lên, ảnh chụp và ghi chú đánh dấu.</span>
             </div>
             <div class="nb-quick-tools">
+              <div class="daily-filter-pills" id="dayFolderFilterPills">
+                <button type="button" class="daily-filter-btn active" data-day-filter="all">Tất cả</button>
+                <button type="button" class="daily-filter-btn" data-day-filter="starred">★ Ngày quan trọng</button>
+              </div>
               <button type="button" class="btn btn-sm" id="btnQuickTodayFolder">+ Hôm nay</button>
               <button type="button" class="btn btn-primary btn-sm" id="btnNewDayFolder">+ Tạo ngày mới</button>
             </div>
@@ -3738,7 +3752,7 @@
           <div class="day-folder-grid" id="dayFolderGrid"></div>
         </div>
 
-        <!-- Step 3: Inside Day Folder — Notes, Screenshot Paste/Rename & Attachments -->
+        <!-- Step 3: Inside Day Folder — Create/Upload Files, Screenshot Paste/Rename & Notes -->
         <div id="dayFolderWorkspace" class="nb-editor-view hidden">
           <div class="card nb-topbar">
             <div class="nb-topbar-row">
@@ -3748,6 +3762,7 @@
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <input type="date" id="dayDateInput" class="input" style="height:32px;padding:0 10px;width:auto;font-size:0.82rem;font-weight:600;" aria-label="Ngày của thư mục" />
+                <button type="button" class="btn btn-sm" id="btnDayStar">☆ Ngày quan trọng</button>
                 <span class="nb-save-status" id="daySaveStatus">Đã lưu</span>
               </div>
             </div>
@@ -3758,17 +3773,21 @@
 
           <div class="nb-workspace">
             <div class="nb-left-col">
-              <!-- Daily Knowledge Notes -->
-              <div class="card nb-paper-card">
+              <!-- Create & Upload Files (replaces ruled textarea) -->
+              <div class="card nb-attach-card">
                 <div class="nb-card-head">
-                  <h3>Nội dung hệ thống kiến thức</h3>
+                  <h3>Tạo &amp; Tải tệp <span class="section-hint" id="nbAttachCount">(0)</span></h3>
                   <div class="nb-quick-tools">
-                    <button type="button" class="btn btn-sm" id="btnInsertDate">+ Ngày hôm nay</button>
-                    <button type="button" class="btn btn-sm" id="btnInsertSection">+ Mục mới</button>
-                    <button type="button" class="btn btn-sm" id="btnInsertNote">+ Lưu ý</button>
+                    <button type="button" class="btn btn-sm" id="btnCreateNewFile">+ Tạo file mới</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btnNbUploadFile">+ Tải tệp lên</button>
+                    <input type="file" id="nbFileInput" multiple class="hidden" />
                   </div>
                 </div>
-                <textarea id="nbContentInput" class="nb-content-textarea" placeholder="Ghi chép lại kiến thức trọng tâm sau mỗi ngày học..."></textarea>
+                <div class="nb-dropzone" id="nbDropzone" role="button" tabindex="0">
+                  Kéo thả tệp vào đây, bấm <strong>+ Tải tệp lên</strong> hoặc <strong>+ Tạo file mới</strong><br />
+                  <span style="font-size:0.76rem;opacity:0.85;">Hỗ trợ PDF, Excel, Word, JPG, PNG, PPTX, ZIP và tất cả định dạng khác</span>
+                </div>
+                <ul class="nb-attach-list" id="nbAttachmentList"></ul>
               </div>
 
               <!-- Screenshots / Paste Gallery -->
@@ -3784,26 +3803,12 @@
                 <div class="nb-paste-zone" id="nbPasteZone" contenteditable="true" spellcheck="false" role="textbox" aria-label="Vùng dán ảnh chụp màn hình" data-placeholder="Nhấn vào đây rồi bấm Ctrl + V để tự nhận diện &amp; tải ảnh lên (hoặc chạm giữ → Dán trên iPad / kéo thả ảnh). Có thể đổi tên từng ảnh ngay bên dưới!"></div>
                 <div class="shot-grid" id="nbScreenshotGrid"></div>
               </div>
-
-              <!-- Universal File Attachments -->
-              <div class="card nb-attach-card">
-                <div class="nb-card-head">
-                  <h3>Tệp đính kèm <span class="section-hint" id="nbAttachCount">(0)</span></h3>
-                  <button type="button" class="btn btn-primary btn-sm" id="btnNbUploadFile">+ Tải tệp lên</button>
-                  <input type="file" id="nbFileInput" multiple class="hidden" />
-                </div>
-                <div class="nb-dropzone" id="nbDropzone" role="button" tabindex="0">
-                  Kéo thả tệp vào đây hoặc bấm <strong>Tải tệp lên</strong><br />
-                  <span style="font-size:0.76rem;opacity:0.85;">Hỗ trợ PDF, Excel, Word, JPG, PNG, PPTX, ZIP và tất cả định dạng khác</span>
-                </div>
-                <ul class="nb-attach-list" id="nbAttachmentList"></ul>
-              </div>
             </div>
 
             <!-- Marked / Highlighted Notes -->
             <div class="card nb-highlights-card">
               <div class="nb-card-head">
-                <h3>Đánh dấu ghi chú</h3>
+                <h3>Ghi chú &amp; Đánh dấu</h3>
                 <span class="section-hint" id="nbHighlightCount">0 mục</span>
               </div>
               <form class="hl-form" id="nbHighlightForm" novalidate>
@@ -4271,6 +4276,45 @@
     </div>
   </div>
 
+  <!-- Create New Text/Markdown/CSV/HTML/JSON File Modal -->
+  <div class="modal-backdrop" id="createFileModal" role="dialog" aria-modal="true" aria-labelledby="createFileModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="createFileModalTitle">Tạo file mới</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="btnCloseCreateFileModal" aria-label="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="createFileForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="newFileName">Tên file *</label>
+            <input type="text" id="newFileName" class="input" placeholder="Ví dụ: Tom-tat-chuong-1" maxlength="120" required />
+          </div>
+          <div class="field">
+            <label for="newFileExt">Định dạng</label>
+            <select id="newFileExt" class="select">
+              <option value=".txt">Văn bản (.txt)</option>
+              <option value=".md">Markdown (.md)</option>
+              <option value=".csv">Bảng dữ liệu (.csv)</option>
+              <option value=".html">Trang web (.html)</option>
+              <option value=".json">Dữ liệu (.json)</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="newFileContent">Nội dung file</label>
+            <textarea id="newFileContent" class="textarea" rows="8" placeholder="Nhập nội dung cho file mới..."></textarea>
+          </div>
+        </div>
+        <div class="form-error" id="createFileError" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btnCancelCreateFileModal">Hủy</button>
+          <button type="submit" class="btn btn-primary" style="height:38px;padding:0 16px;">Tạo &amp; Lưu file</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- File Preview Modal -->
   <div class="modal-backdrop" id="filePreviewModal" role="dialog" aria-modal="true" aria-labelledby="filePreviewTitle">
     <div class="modal preview-modal">
@@ -4425,6 +4469,7 @@
         currentFolderId: null,
         openNotebookId: null,
         openDayFolderId: null,
+        dayFolderFilter: "all",
         dayModalColor: "sky",
         libraryFilter: "all",
         libModalColor: "sky",
@@ -5081,6 +5126,7 @@
           date,
           title: String(raw.title || "").trim().slice(0, 120),
           color: SCH_COLORS.includes(raw.color) ? raw.color : "sky",
+          starred: Boolean(raw.starred),
           content: String(raw.content || ""),
           highlights: Array.isArray(raw.highlights) ? raw.highlights.map(sanitizeHighlight).filter(Boolean) : [],
           attachments: Array.isArray(raw.attachments) ? raw.attachments.map(sanitizeAttachmentMeta).filter(Boolean) : [],
@@ -5157,7 +5203,8 @@
                   date: today,
                   title: "Buổi học mở đầu",
                   color: "sky",
-                  content: "— " + formatDdMmYyyy(today) + " —\n• Hệ thống lại các ý quan trọng sau mỗi buổi học.\n• Dán trực tiếp ảnh chụp màn hình bằng Ctrl + V hoặc kéo thả tệp mọi định dạng bên dưới.",
+                  starred: true,
+                  content: "",
                   highlights: [
                     {
                       id: makeId("hl"),
@@ -6633,8 +6680,14 @@
               const latestDay = Array.isArray(nb.dayFolders) && nb.dayFolders.length > 0
                 ? [...nb.dayFolders].sort((a, b) => b.date.localeCompare(a.date))[0]
                 : null;
+              const latestFirstHl = latestDay && Array.isArray(latestDay.highlights) && latestDay.highlights.length > 0
+                ? latestDay.highlights[0].text
+                : "";
+              const latestCountsText = latestDay
+                ? `${(latestDay.attachments || []).length} tệp • ${(latestDay.screenshots || []).length} ảnh`
+                : "";
               const excerpt = latestDay
-                ? `Mới nhất: ${formatDdMmYyyy(latestDay.date)} — ${latestDay.title || (latestDay.content || "").trim() || "Mở để xem ghi chép & tệp"}`
+                ? `Mới nhất: ${formatDdMmYyyy(latestDay.date)} — ${latestDay.title || latestFirstHl || latestCountsText || "Mở để tạo file & dán ảnh"}`
                 : "Nhấn để mở quyển vở và tạo thư mục theo ngày...";
               return `
                 <article class="card notebook-card" data-notebook-id="${escapeHtml(nb.id)}">
@@ -6722,9 +6775,14 @@
         starBtn.textContent = nb.starred ? "★ Đã đánh dấu" : "☆ Đánh dấu";
         starBtn.style.color = nb.starred ? "#d97706" : "";
 
+        document.querySelectorAll("#dayFolderFilterPills .daily-filter-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.dayFilter === state.dayFolderFilter);
+        });
+
         const q = state.activeView === "library" ? state.filters.search.trim().toLowerCase() : "";
         const sortedDays = [...nb.dayFolders]
           .filter((d) => {
+            if (state.dayFolderFilter === "starred" && !d.starred) return false;
             if (!q) return true;
             const hay = [
               d.date,
@@ -6738,6 +6796,7 @@
             return hay.includes(q);
           })
           .sort((a, b) => {
+            if (Boolean(a.starred) !== Boolean(b.starred)) return a.starred ? -1 : 1;
             const cmp = String(b.date || "").localeCompare(String(a.date || ""));
             if (cmp !== 0) return cmp;
             return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
@@ -6746,7 +6805,9 @@
         document.getElementById("nbDaysCount").textContent = `(${nb.dayFolders.length} ngày)`;
         const gridEl = document.getElementById("dayFolderGrid");
         if (sortedDays.length === 0) {
-          gridEl.innerHTML = `<div class="empty-state" style="grid-column:1 / -1;padding:34px 16px;">Chưa có thư mục ngày nào trong quyển vở này.<br />Nhấn <strong>+ Hôm nay</strong> hoặc <strong>+ Tạo ngày mới</strong> để bắt đầu!</div>`;
+          gridEl.innerHTML = state.dayFolderFilter === "starred"
+            ? `<div class="empty-state" style="grid-column:1 / -1;padding:34px 16px;">Chưa có ngày nào được đánh dấu sao.<br />Nhấn biểu tượng <strong>☆</strong> trên thẻ ngày để đánh dấu ngày quan trọng!</div>`
+            : `<div class="empty-state" style="grid-column:1 / -1;padding:34px 16px;">Chưa có thư mục ngày nào trong quyển vở này.<br />Nhấn <strong>+ Hôm nay</strong> hoặc <strong>+ Tạo ngày mới</strong> để bắt đầu!</div>`;
         } else {
           gridEl.innerHTML = sortedDays
             .map((df) => {
@@ -6755,12 +6816,15 @@
               const yyyy = dt ? dt.getFullYear() : "";
               const wd = dt ? DAY_LABELS[getWeekdayIdxFromIso(df.date)] : "";
               const displayTitle = getDayFolderDisplayTitle(df);
-              const excerpt = (df.content || "").trim() || "Mở thư mục ngày để ghi chép, dán ảnh Ctrl + V và tải tệp...";
+              const firstHl = Array.isArray(df.highlights) && df.highlights.length > 0 ? df.highlights[0].text : "";
+              const firstFile = Array.isArray(df.attachments) && df.attachments.length > 0 ? df.attachments[0].name : "";
+              const firstShot = Array.isArray(df.screenshots) && df.screenshots.length > 0 ? (df.screenshots[0].caption || df.screenshots[0].name) : "";
+              const excerpt = firstHl || firstFile || firstShot || "Mở ngày này để tạo file, tải/dán ảnh và ghi chú đánh dấu...";
               const shotCount = (df.screenshots || []).length;
               const attCount = (df.attachments || []).length;
               const hlCount = (df.highlights || []).length;
               return `
-                <article class="card day-folder-card" data-day-folder-id="${escapeHtml(df.id)}">
+                <article class="card day-folder-card ${df.starred ? "is-starred" : ""}" data-day-folder-id="${escapeHtml(df.id)}">
                   <div class="day-folder-top">
                     <div class="day-date-badge sch-c-${escapeHtml(df.color)}">
                       <strong>${escapeHtml(ddmm)}</strong>
@@ -6770,6 +6834,7 @@
                       <div class="day-folder-weekday">${escapeHtml(wd)}</div>
                       <h4 class="day-folder-title" title="${escapeHtml(displayTitle)}">${escapeHtml(displayTitle)}</h4>
                     </div>
+                    <button type="button" class="nb-star-btn ${df.starred ? "is-starred" : ""}" data-day-action="toggle-star" data-id="${escapeHtml(df.id)}" title="${df.starred ? "Bỏ đánh dấu ngày quan trọng" : "Đánh dấu ngày quan trọng"}">${df.starred ? "★" : "☆"}</button>
                   </div>
                   <p class="day-folder-excerpt">${escapeHtml(excerpt)}</p>
                   <div class="nb-card-badges">
@@ -6808,8 +6873,11 @@
         const dayTitleEl = document.getElementById("dayTitleInput");
         if (document.activeElement !== dayTitleEl) dayTitleEl.value = df.title || "";
 
-        const contentEl = document.getElementById("nbContentInput");
-        if (document.activeElement !== contentEl) contentEl.value = df.content || "";
+        const dayStarBtn = document.getElementById("btnDayStar");
+        if (dayStarBtn) {
+          dayStarBtn.textContent = df.starred ? "★ Ngày quan trọng" : "☆ Ngày quan trọng";
+          dayStarBtn.style.color = df.starred ? "#d97706" : "";
+        }
 
         // Screenshots Gallery
         if (!Array.isArray(df.screenshots)) df.screenshots = [];
@@ -7312,6 +7380,21 @@
 
       function closeRenameAssetModal() {
         document.getElementById("renameAssetModal").classList.remove("open");
+      }
+
+      function openCreateFileModal() {
+        const df = getActiveDayFolder();
+        if (!df) return;
+        document.getElementById("createFileError").textContent = "";
+        document.getElementById("newFileName").value = "";
+        document.getElementById("newFileExt").value = ".txt";
+        document.getElementById("newFileContent").value = "";
+        document.getElementById("createFileModal").classList.add("open");
+        setTimeout(() => document.getElementById("newFileName").focus(), 40);
+      }
+
+      function closeCreateFileModal() {
+        document.getElementById("createFileModal").classList.remove("open");
       }
 
       function setActiveView(view) {
@@ -8192,6 +8275,7 @@
               state.notebooks.unshift(newNb);
               state.openNotebookId = newNb.id;
               state.openDayFolderId = null;
+              state.dayFolderFilter = "all";
               showToast("Đã tạo quyển vở mới. Hãy tạo thư mục ngày đầu tiên!");
             }
           }
@@ -8325,6 +8409,7 @@
           if (card) {
             state.openNotebookId = card.dataset.notebookId;
             state.openDayFolderId = null;
+            state.dayFolderFilter = "all";
             renderLibrary();
           }
         });
@@ -8377,6 +8462,13 @@
           renderNotebookDays();
         });
 
+        document.getElementById("dayFolderFilterPills").addEventListener("click", (e) => {
+          const btn = e.target.closest(".daily-filter-btn");
+          if (!btn) return;
+          state.dayFolderFilter = btn.dataset.dayFilter === "starred" ? "starred" : "all";
+          renderNotebookDays();
+        });
+
         document.getElementById("btnNewDayFolder").addEventListener("click", () => openDayFolderModal(null));
         document.getElementById("btnQuickTodayFolder").addEventListener("click", () => {
           const nb = getActiveNotebook();
@@ -8391,6 +8483,7 @@
               date: today,
               title: "",
               color: nb.color || "sky",
+              starred: false,
               content: "",
               highlights: [],
               attachments: [],
@@ -8417,7 +8510,15 @@
             const id = actEl.dataset.id;
             const df = (nb.dayFolders || []).find((d) => d.id === id);
             if (!df) return;
-            if (act === "edit") {
+            if (act === "toggle-star") {
+              df.starred = !df.starred;
+              const nowIso = new Date().toISOString();
+              df.updatedAt = nowIso;
+              nb.updatedAt = nowIso;
+              saveState(true);
+              renderNotebookDays();
+              showToast(df.starred ? "Đã đánh dấu ngày quan trọng." : "Đã bỏ đánh dấu sao ngày này.");
+            } else if (act === "edit") {
               openDayFolderModal(id);
             } else if (act === "delete") {
               const cntAssets = (df.attachments || []).length + (df.screenshots || []).length;
@@ -8506,6 +8607,7 @@
               date: dateVal,
               title: titleVal.slice(0, 120),
               color: state.dayModalColor,
+              starred: false,
               content: "",
               highlights: [],
               attachments: [],
@@ -8596,44 +8698,59 @@
           showToast(`Đã đổi ngày thư mục sang ${formatDdMmYyyy(val)}.`);
         });
 
-        document.getElementById("nbContentInput").addEventListener("input", (e) => {
+        document.getElementById("btnDayStar").addEventListener("click", () => {
           const nb = getActiveNotebook();
           const df = getActiveDayFolder();
           if (!nb || !df) return;
-          df.content = e.target.value;
+          df.starred = !df.starred;
           const nowIso = new Date().toISOString();
           df.updatedAt = nowIso;
           nb.updatedAt = nowIso;
-          scheduleNotebookSave();
+          saveState(true);
+          renderDayFolderEditor();
+          showToast(df.starred ? "Đã đánh dấu ngày quan trọng." : "Đã bỏ đánh dấu sao ngày này.");
         });
 
-        function insertSnippetIntoNotebook(snippet) {
-          const ta = document.getElementById("nbContentInput");
-          const nb = getActiveNotebook();
+        // Create New File Modal Events
+        document.getElementById("btnCreateNewFile").addEventListener("click", openCreateFileModal);
+        document.getElementById("btnCloseCreateFileModal").addEventListener("click", closeCreateFileModal);
+        document.getElementById("btnCancelCreateFileModal").addEventListener("click", closeCreateFileModal);
+        document.getElementById("createFileModal").addEventListener("click", (e) => {
+          if (e.target.id === "createFileModal") closeCreateFileModal();
+        });
+        document.getElementById("createFileForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
           const df = getActiveDayFolder();
-          if (!ta || !nb || !df) return;
-          const prefix = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
-          const pos = ta.selectionStart ?? ta.value.length;
-          const before = ta.value.slice(0, pos);
-          const after = ta.value.slice(ta.selectionEnd ?? pos);
-          const ins = (before && !before.endsWith("\n") ? "\n" : prefix) + snippet;
-          ta.value = before + ins + after;
-          df.content = ta.value;
-          const nowIso = new Date().toISOString();
-          df.updatedAt = nowIso;
-          nb.updatedAt = nowIso;
-          ta.focus();
-          scheduleNotebookSave();
-        }
-
-        document.getElementById("btnInsertDate").addEventListener("click", () => {
-          insertSnippetIntoNotebook(`— ${formatDailyDateLabel(getTodayFileStamp())} —\n`);
-        });
-        document.getElementById("btnInsertSection").addEventListener("click", () => {
-          insertSnippetIntoNotebook("## Mục mới\n• ");
-        });
-        document.getElementById("btnInsertNote").addEventListener("click", () => {
-          insertSnippetIntoNotebook("★ Lưu ý / Công thức: ");
+          if (!df) return;
+          const errEl = document.getElementById("createFileError");
+          errEl.textContent = "";
+          const rawName = document.getElementById("newFileName").value.trim();
+          const ext = document.getElementById("newFileExt").value || ".txt";
+          const content = document.getElementById("newFileContent").value;
+          if (!rawName) {
+            errEl.textContent = "Vui lòng nhập tên file.";
+            document.getElementById("newFileName").focus();
+            return;
+          }
+          const finalName = rawName.toLowerCase().endsWith(ext) ? rawName : `${rawName}${ext}`;
+          const mimeMap = {
+            ".txt": "text/plain",
+            ".md": "text/markdown",
+            ".csv": "text/csv",
+            ".html": "text/html",
+            ".json": "application/json"
+          };
+          const mime = mimeMap[ext] || "text/plain";
+          let fileObj;
+          try {
+            fileObj = new File([content], finalName, { type: mime });
+          } catch (err) {
+            const b = new Blob([content], { type: mime });
+            b.name = finalName;
+            fileObj = b;
+          }
+          closeCreateFileModal();
+          await handleUploadFilesToNotebook([fileObj]);
         });
 
         // Screenshots / Paste Gallery (3 ways: Global Ctrl+V, Paste Zone, Button)
@@ -9455,6 +9572,7 @@
             closeLibraryItemModal();
             closeDayFolderModal();
             closeRenameAssetModal();
+            closeCreateFileModal();
             closeFilePreview();
             document.getElementById("syncModal").classList.remove("open");
             document.getElementById("confirmModal").classList.remove("open");
